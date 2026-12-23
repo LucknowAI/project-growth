@@ -11,7 +11,7 @@ Ad results are simulated. The ideas, reviews and decisions come from real langua
 | Lead | Holds the goal and the full context, asks the others, decides |
 | Researcher | Finds what competitors say and what nobody is saying |
 | Analyst | Explains results and proposes lessons |
-| Creatives (5) | Write ads, one style each: contradiction, rhyme, nostalgia, Indian pride, gifting |
+| Creatives (5) | Write ads, one style each: contradiction, rhyme, nostalgia, everyday ritual, gifting |
 | Critic | Looks for ways an idea or plan could fail |
 | Customer panel | Four people of different ages react to every idea |
 

@@ -6,7 +6,12 @@ import { Campaigns, NewCampaign } from './Campaigns.jsx';
 import { Campaign } from './Campaign.jsx';
 import { Brand, Lessons } from './Library.jsx';
 
-const Mark = () => <img src="/favicon.svg" width="26" height="26" alt="" />;
+const Mark = () => (
+  <svg className="mark" viewBox="3 2 27 27" width="28" height="28" aria-hidden>
+    <path d="M15.2 7.2A9.7 9.7 0 1 0 24.9 16.9H17.2" fill="none" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" />
+    <path className="leaf" d="M18.6 13.3C18.6 7.6 22 4 28 4c0 6-3.6 9.3-9.4 9.3z" />
+  </svg>
+);
 
 function Login({ onDone }) {
   const [password, setPassword] = useState('');

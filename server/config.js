@@ -9,7 +9,7 @@ export const STYLES = [
   { id: 'contradiction', name: 'Contradiction', how: 'Say the opposite of what everyone else says on this occasion.' },
   { id: 'rhyme', name: 'Rhyme', how: 'A short line with rhyme or rhythm that people repeat. Simple Hindi-English mixes are fine.' },
   { id: 'nostalgia', name: 'Nostalgia', how: 'A specific shared Indian memory: a school corridor, a landline call, the first rain.' },
-  { id: 'pride', name: 'Indian pride', how: 'Indian fragrance as an equal of French perfume, without lecturing.' },
+  { id: 'ritual', name: 'Everyday ritual', how: 'A small daily moment the perfume belongs to, rather than a grand occasion.' },
   { id: 'gifting', name: 'Gifting', how: 'The person who has to choose a gift, and what the gift says about them.' },
 ];
 export const styleName = (id) => STYLES.find((s) => s.id === id)?.name ?? id;

@@ -11,7 +11,6 @@
   --accent: #0f5f63;
   --accent-deep: #0b484b;
   --accent-soft: #e4f0ef;
-  --brass: #a8792f;
   --brass-soft: #f7eedd;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --good: #137a4c;
@@ -55,6 +54,10 @@ button:disabled { cursor: default; }
 .shell { display: grid; grid-template-columns: 216px minmax(0, 1fr); height: 100dvh; }
 .sidebar { display: flex; flex-direction: column; background: var(--rail); padding: 16px 12px; }
 .logo { display: flex; align-items: center; gap: 10px; padding: 4px 8px 20px; font-weight: 600; font-size: 16px; color: #fff; text-decoration: none; }
+.mark { color: #fff; }
+.mark .leaf { fill: #8fd6c6; }
+.login .mark { width: 36px; height: 36px; color: var(--accent); }
+.login .mark .leaf { fill: #3aa38d; }
 .sidebar nav { display: grid; gap: 2px; }
 .sidebar nav a { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 7px; text-decoration: none; font-weight: 500; color: var(--rail-text); transition: background 150ms, color 150ms; }
 .sidebar nav a:hover { background: rgba(255, 255, 255, 0.07); color: #fff; }
