@@ -15,18 +15,16 @@ export const STYLES = [
 export const styleName = (id) => STYLES.find((s) => s.id === id)?.name ?? id;
 
 // Model, temperature and reasoning effort for each role. Change a role here.
-// Chosen for cost: every model here is under $0.50 per million input tokens and $1.20 per million output tokens.
+// Chosen for cost: every model here is under $0.30 per million input tokens and $1.20 per million output tokens.
 const GLM = 'zai-org/GLM-5.3-Flash';
 const DEEPSEEK = 'deepseek-ai/DeepSeek-V4.1-Flash-1214';
-const MIMO = 'XiaomiMiMo/MiMo-V2.6-Pro';
 export const MODELS = {
   lead: { model: DEEPSEEK, backup: GLM, temperature: 0.3, effort: 'low' },
   researcher: { model: DEEPSEEK, backup: GLM, temperature: 0.3, effort: 'low' },
   analyst: { model: DEEPSEEK, backup: GLM, temperature: 0.2, effort: 'low' },
-  critic: { model: MIMO, backup: DEEPSEEK, temperature: 0.4, effort: 'low' },
+  critic: { model: DEEPSEEK, backup: GLM, temperature: 0.4, effort: 'low' },
   panel: { model: 'tencent/Hy4-flash', backup: DEEPSEEK, temperature: 0.8, effort: 'none' },
-  creativeA: { model: GLM, backup: DEEPSEEK, temperature: 0.9, effort: 'low' },
-  creativeB: { model: DEEPSEEK, backup: GLM, temperature: 0.9, effort: 'low' },
+  creative: { model: GLM, backup: DEEPSEEK, temperature: 0.9, effort: 'low' },
   wording: { model: 'MiniMaxAI/MiniMax-M3', backup: 'google/gemma-4-31B-it-turbo', temperature: 0, effort: 'none' },
 };
 // Ads are text only while this is false, and no image model is called.
@@ -37,7 +35,7 @@ export const IMAGE_MODELS = [
   { model: 'google/nano-banana-2-lite', cost: 0.034 },
 ];
 
-export const CREATIVES = STYLES.map((style, i) => ({ id: `creative-${i + 1}`, style, role: i < 3 ? 'creativeA' : 'creativeB' }));
+export const CREATIVES = STYLES.map((style, i) => ({ id: `creative-${i + 1}`, style, role: 'creative' }));
 
 export const PERSONAS = [
   { name: 'Ananya', age: '18-24', about: '21, final-year student in Pune. Lives on Instagram, splits bills, buys small things for herself.' },
