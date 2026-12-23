@@ -70,6 +70,9 @@ export function Campaign({ id }) {
   );
 }
 
+// A new key remounts the number, which replays its short entrance when the value changes.
+const Figure = ({ children }) => <strong><span className="tick" key={children}>{children}</span></strong>;
+
 function Goal({ run }) {
   const { totals, brief } = run;
   const progress = Math.min(1, (totals.roas ?? 0) / brief.targetRoas);
@@ -79,17 +82,17 @@ function Goal({ run }) {
     <dl className="goal">
       <div className="goal-main">
         <dt>ROAS</dt>
-        <dd><strong>{times(totals.roas, 2)}</strong><span>of {times(brief.targetRoas)} target</span></dd>
+        <dd><Figure>{times(totals.roas, 2)}</Figure><span>of {times(brief.targetRoas)} target</span></dd>
         <div className="bar" role="img" aria-label={`${percent(progress)} of target`}><i className={started && progress >= 1 ? 'good' : ''} style={{ width: `${progress * 100}%` }} /></div>
       </div>
       <div>
         <dt>Spend</dt>
-        <dd><strong>{rupees(totals.spend)}</strong><span>of {rupees(brief.budget)}</span></dd>
+        <dd><Figure>{rupees(totals.spend)}</Figure><span>of {rupees(brief.budget)}</span></dd>
         <div className="bar" role="img" aria-label={`${percent(spent)} of budget spent`}><i className="neutral" style={{ width: `${spent * 100}%` }} /></div>
       </div>
-      <div><dt>Sales</dt><dd><strong>{started ? rupees(totals.value) : '–'}</strong>{started && <span>{count(totals.purchases)} orders</span>}</dd></div>
-      <div><dt title="Customer acquisition cost">CAC</dt><dd><strong>{rupees(totals.cac)}</strong>{totals.cac != null && <span>per new customer</span>}</dd></div>
-      <div><dt>Day</dt><dd><strong>{run.day ? (run.round - 1) * 7 + run.day : (run.round - 1) * 7 || '–'}</strong><span>of 14</span></dd></div>
+      <div><dt>Sales</dt><dd><Figure>{started ? rupees(totals.value) : '–'}</Figure>{started && <span>{count(totals.purchases)} orders</span>}</dd></div>
+      <div><dt title="Customer acquisition cost">CAC</dt><dd><Figure>{rupees(totals.cac)}</Figure>{totals.cac != null && <span>per new customer</span>}</dd></div>
+      <div><dt>Day</dt><dd><Figure>{run.day ? (run.round - 1) * 7 + run.day : (run.round - 1) * 7 || '–'}</Figure><span>of 14</span></dd></div>
     </dl>
   );
 }
@@ -147,7 +150,7 @@ function Team({ run, open }) {
     const member = run.team[id];
     const { name } = agent(id);
     return (
-      <li key={id}>
+      <li key={id} className={member.status}>
         <button type="button" onClick={() => open({ agent: id })}>
           <Avatar id={id} />
           <span className="who"><b>{name}</b><small>{{ idle: 'Not started', failed: 'No response', done: 'Done' }[member.status] ?? member.task}</small></span>

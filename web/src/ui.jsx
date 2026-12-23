@@ -36,7 +36,7 @@ export function useAgent() {
 }
 export function Avatar({ id, size = 28 }) {
   const { Icon } = useAgent()(id);
-  return <span className={`avatar ${id === 'lead' ? 'lead' : ''} ${id === 'user' ? 'you' : ''}`} style={{ width: size, height: size }} aria-hidden><Icon size={size * 0.54} strokeWidth={1.9} /></span>;
+  return <span className={`avatar as-${ROLES[id] ? id : 'creative'}`} style={{ width: size, height: size }} aria-hidden><Icon size={size * 0.54} strokeWidth={1.9} /></span>;
 }
 
 const STATUS = {
