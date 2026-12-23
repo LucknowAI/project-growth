@@ -1,10 +1,10 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { BookOpen, LogOut, Megaphone, Tag as TagIcon } from 'lucide-react';
+import { BookOpen, LogOut, Megaphone, Tag as TagIcon, Search } from 'lucide-react';
 import { api, usePath } from './lib.js';
 import { Button, Link, Loading, Meta, Notice, Problem } from './ui.jsx';
 import { Campaigns, NewCampaign } from './Campaigns.jsx';
 import { Campaign } from './Campaign.jsx';
-import { Brand, Lessons } from './Library.jsx';
+import { Brand, Lessons, Research } from './Library.jsx';
 
 const Mark = () => (
   <svg className="mark" viewBox="3 2 27 27" width="28" height="28" aria-hidden>
@@ -39,7 +39,7 @@ function Login({ onDone }) {
   );
 }
 
-const NAV = [['/', 'Campaigns', Megaphone], ['/lessons', 'Lessons', BookOpen], ['/brand', 'Brand', TagIcon]];
+const NAV = [['/', 'Campaigns', Megaphone], ['/research', 'Research', Search], ['/lessons', 'Lessons', BookOpen], ['/brand', 'Brand', TagIcon]];
 
 export function App() {
   const path = usePath();
@@ -62,10 +62,11 @@ export function App() {
   if (!meta) return <main className="center"><Loading rows={3} /></main>;
 
   const id = path.match(/^\/campaigns\/([\w-]+)$/)?.[1];
-  const section = path.startsWith('/lessons') ? '/lessons' : path.startsWith('/brand') ? '/brand' : '/';
+  const section = ['/research', '/lessons', '/brand'].find((p) => path.startsWith(p)) ?? '/';
   let page = <Campaigns />;
   if (id === 'new') page = <NewCampaign />;
   else if (id) page = <Campaign key={id} id={id} />;
+  else if (section === '/research') page = <Research />;
   else if (section === '/lessons') page = <Lessons />;
   else if (section === '/brand') page = <Brand />;
 

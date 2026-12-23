@@ -1,5 +1,5 @@
 // Hard limits. Agents cannot override anything here.
-import { AUDIENCES, brand, competitors } from './config.js';
+import { AUDIENCES, brand, campaigns, competitors } from './config.js';
 
 const NOTES = ['jasmine', 'mogra', 'oud', 'oudh', 'agarwood', 'vetiver', 'khus', 'sandalwood', 'chandan', 'musk', 'vanilla',
   'saffron', 'kesar', 'lime', 'bergamot', 'lavender', 'patchouli', 'petrichor', 'green tea', 'cardamom', 'elaichi', 'tuberose', 'cedar'];
@@ -9,8 +9,11 @@ const BLOCKED = [
   [/\b(award|number one|best[- ]?sell(ing|er)|top[- ]rated|clinically|dermatolog\w*)\b|#1\b|\bno\. ?1\b|\b[\d,]+\+? (customers|reviews|people|orders)\b/i, 'uses an unproven award, review or sales claim'],
   [/\b\d+\s?%|\bdiscount|\bcashback\b|\bfree (shipping|delivery|gift)|\bbuy one\b|\bflat off\b/i, 'mentions an offer that does not exist'],
   [/\b(arrives?|deliver(s|ed|y)?|ships?|shipped|reach(es)?)\b[^.!?]{0,60}\b(in time|by|before|within|overnight|tomorrow|same[- ]day)\b/i, 'promises a delivery date'],
+  [/\bhttps?:|\bwww\.|\b[\w-]+\.(com|in|co|net|org|shop|store|example)\b|\b\d{5}[ -]?\d{5}\b/i, 'contains a web address or phone number'],
 ];
-const names = [...new Set(competitors.flatMap((c) => c.brand.split(' by ')))];
+const names = [...new Set([...competitors.flatMap((c) => c.brand.split(' by ')), ...campaigns.flatMap((c) => c.brand.split(' and ')), 'Cadbury', 'Titan', 'Coke'])];
+const simple = (text) => ` ${text.toLowerCase().replace(/[^\p{L}\p{N}\p{M}]+/gu, ' ').trim()} `;
+const famousLines = campaigns.filter((c) => c.line).map((c) => simple(c.line));
 
 export function checkIdea(idea) {
   const problems = [];
@@ -28,7 +31,8 @@ export function checkIdea(idea) {
   for (const note of NOTES) {
     if (new RegExp(`\\b${note}\\b`, 'i').test(copy) && !product.notes.includes(note)) problems.push(`mentions ${note}, which is not in ${product.name}`);
   }
-  for (const name of names) if (new RegExp(`\\b${name}\\b`).test(copy)) problems.push('names a competitor');
+  for (const name of names) if (new RegExp(`\\b${name}\\b`).test(copy)) problems.push('names another brand');
+  if (famousLines.some((line) => simple(copy).includes(line))) problems.push('reuses a famous advertising line');
   const known = new Set([...brand.facts, ...product.facts].map((f) => f.id));
   if (idea.facts.some((f) => !known.has(f))) problems.push('cites a fact that is not in the brand file');
   return [...new Set(problems)];

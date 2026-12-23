@@ -1,5 +1,6 @@
 import { createApp } from './server/app.js';
 import { createLlm } from './server/llm.js';
+import { createNews } from './server/news.js';
 import { memoryStore, mysqlStore } from './server/store.js';
 
 const { DEEPINFRA_API_KEY, APP_PASSWORD, SESSION_SECRET, DATABASE_URL, DATABASE_TLS, PORT = 3000 } = process.env;
@@ -41,7 +42,7 @@ async function start() {
   }
 
   const app = createApp({
-    store, llm: createLlm({ apiKey: DEEPINFRA_API_KEY.trim() }), password: APP_PASSWORD.trim(), secret: SESSION_SECRET.trim(),
+    store, llm: createLlm({ apiKey: DEEPINFRA_API_KEY.trim() }), news: createNews(), password: APP_PASSWORD.trim(), secret: SESSION_SECRET.trim(),
   });
   const server = app.listen(PORT, () => console.log(`Listening on ${PORT} (${store.kind})`));
 

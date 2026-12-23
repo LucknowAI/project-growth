@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import { randomUUID } from 'node:crypto';
-import { AD_IMAGES, AUDIENCES, CREATIVES, LIMITS, MARKETS, PERSONAS, STYLES, brand, competitors, styleName } from './config.js';
+import { AD_IMAGES, AUDIENCES, CREATIVES, LIMITS, MARKETS, PERSONAS, STYLES, brand, campaigns, competitors, styleName } from './config.js';
 import * as ask from './prompts.js';
 import { checkIdea, checkPicks } from './rules.js';
 import { rupees, summarise, times } from './metrics.js';
@@ -13,8 +13,9 @@ class Stopped extends Error {}
 class OverLimit extends Error {}
 
 export class Run {
-  constructor({ id = randomUUID(), brief, llm, store, lessons = [], dayMs = 1300, questionMs = 60000, kickoffMs = 30 * 60000, seed = hash(randomUUID()) }) {
-    Object.assign(this, { id, brief, llm, store, dayMs, questionMs, kickoffMs, seed });
+  constructor({ id = randomUUID(), brief, llm, store, lessons = [], news = async () => ({ items: [] }), dayMs = 1300, questionMs = 60000, kickoffMs = 30 * 60000, seed = hash(randomUUID()) }) {
+    Object.assign(this, { id, brief, llm, store, news, dayMs, questionMs, kickoffMs, seed });
+    this.research = { references: [], trends: [] };
     this.marketSeed = MARKETS.find((m) => m.id === brief.market).seed;
     this.market = createMarket(this.marketSeed); // never passed to a prompt
     this.past = pastAds(this.marketSeed);
@@ -224,13 +225,7 @@ export class Run {
 
   async opening() {
     this.step('Research');
-    const market = this.maybe('researcher', 'researcher', 'Reading competitor ads', ask.research({ brief: this.brief })).then((found) => {
-      if (!found) return this.event('system', 'system', 'The Researcher did not respond. Continuing without competitor research.');
-      this.research = found;
-      this.event('message', 'researcher', found.message, { to: 'lead', data: { gaps: found.gaps.slice(0, 5), crowded: found.crowded.slice(0, 5) } });
-      this.memory.push(`researcher detail: gaps: ${found.gaps.map((g) => g.gap).join('; ')}`);
-      return null;
-    });
+    const market = this.studyMarket();
     const history = this.must('analyst', 'analyst', 'Reading past ads', ask.analyse({ title: 'Past ads, 14 days each', rows: this.past })).then((found) => {
       this.event('message', 'analyst', found.message, { to: 'lead', data: { findings: found.findings.slice(0, 6), rows: this.past } });
       this.memory.push(`Past ads:\n${ask.resultsText(this.past)}`);
@@ -249,6 +244,32 @@ export class Run {
       return null;
     })();
     await Promise.all([market, history, questions]);
+  }
+
+  /** Competitors, famous campaigns from any industry, and what brands are doing this week. */
+  async studyMarket() {
+    this.view.team.researcher = { status: 'working', task: 'Reading today’s advertising news' };
+    const { items } = await Promise.race([this.news(), this.aborted]).catch((error) => {
+      if (this.stopped) throw new Stopped();
+      console.error(`[run ${this.id}] news: ${error.message}`);
+      return { items: [] };
+    });
+    if (!items.length) this.event('system', 'system', 'Today’s advertising news could not be loaded. The Researcher is using saved campaigns only.');
+    const found = await this.maybe('researcher', 'researcher', 'Comparing campaigns and trends', ask.research({ brief: this.brief, news: items }));
+    if (!found) return this.event('system', 'system', 'The Researcher did not respond. Continuing without market research.');
+    // Only sources that were in the lists count, so an invented one never reaches the team or the screen.
+    const references = found.references.flatMap((r) => {
+      const c = campaigns.find((x) => x.id === r.source.trim());
+      return c ? [{ id: c.id, brand: c.brand, title: c.title, year: c.year, url: c.source, idea: clip(r.idea, 240), style: r.style }] : [];
+    }).filter((r, i, all) => all.findIndex((x) => x.id === r.id) === i).slice(0, 5);
+    const trends = found.trends.map((t) => ({
+      trend: clip(t.trend, 160), use: clip(t.use, 240),
+      links: [...new Set(t.sources.map((s) => s.trim()))].flatMap((s) => items.filter((i) => i.id === s)).slice(0, 4).map(({ title, url, source }) => ({ title, url, source })),
+    })).filter((t) => t.links.length > 1).slice(0, 3);
+    this.research = { references, trends };
+    this.event('message', 'researcher', found.message, { to: 'lead', data: { gaps: found.gaps.slice(0, 5), crowded: found.crowded.slice(0, 5), trends, references } });
+    this.memory.push(`researcher detail: crowded: ${found.crowded.join('; ')}\ngaps: ${found.gaps.map((g) => g.gap).join('; ')}${trends.length ? `\ncurrent trends: ${trends.map((t) => `${t.trend} (${t.use})`).join('; ')}` : ''}${references.length ? `\ninsights to borrow: ${references.map((r) => `${styleName(r.style)}: ${r.idea}`).join('; ')}` : ''}`);
+    return null;
   }
 
   async round(n) {
@@ -280,6 +301,7 @@ export class Run {
     await Promise.all(CREATIVES.map(async (creative) => {
       const request = ask.create({
         creative, brief: this.brief, leadBrief: plan.brief, lessons: this.lessons, avoid: used,
+        borrow: this.research.references.filter((r) => r.style === creative.style.id).map((r) => r.idea), trends: this.research.trends.map((t) => `${t.trend}. ${t.use}`),
         note: plan.notes.find((x) => x.creative === creative.id)?.note,
       });
       const reply = await this.maybe(creative.id, creative.role, 'Writing two ideas', request);
@@ -405,7 +427,7 @@ export class Run {
     this.event('message', 'lead', text, { to: target });
     const own = target.startsWith('creative') ? ideas.filter((i) => i.creative === target) : ideas;
     const context = {
-      researcher: () => competitors.map((c) => `${c.brand}: "${c.line}". ${c.idea}`).join('\n'),
+      researcher: () => [...competitors.map((c) => `${c.brand}: "${c.line}". ${c.idea}`), ...this.research.references.map((r) => `Insight from ${r.brand}, "${r.title}": ${r.idea}`), ...this.research.trends.map((t) => `Current trend: ${t.trend}. ${t.use}`)].join('\n'),
       analyst: () => `Past ads:\n${ask.resultsText(this.past)}${earlier.length ? `\nRound 1:\n${ask.resultsText(earlier)}` : ''}\nIdeas:\n${ideas.map(ask.ideaText).join('\n')}`,
     }[target] ?? (() => `${ask.brandText()}\nIdeas:\n${own.map((i) => `${ask.ideaText(i)}${target === 'panel' ? ` Scores: ${reviews[i.id].scores.map((s) => `${s.age}: ${s.score}, ${s.reason}`).join('; ')}` : ''}`).join('\n')}`);
     const role = CREATIVES.find((c) => c.id === target)?.role ?? target;

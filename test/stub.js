@@ -13,7 +13,9 @@ export function stubLlm({ failRole, failCreative, badPicks = false, askFirst = t
       const reply = (data) => ({ data: schema.parse(data), cost: 0.001, model: 'stub' });
       const message = `${role} says something short.`;
       if (has('questions')) return reply({ message, questions: Array.from({ length: questions }, () => ({ text: 'Who matters most?', options: ['Students', 'Couples'] })) });
-      if (has('gaps')) return reply({ message, crowded: ['romance'], gaps: [{ gap: 'self-gifting', why: 'nobody does it' }] });
+      if (has('gaps')) return reply({ message, crowded: ['romance'], gaps: [{ gap: 'self-gifting', why: 'nobody does it' }],
+        trends: [{ trend: 'Brands use voices', use: 'Write a voice note', sources: ['N1', 'N2'] }, { trend: 'Made up', use: 'x', sources: ['N1', 'N99'] }],
+        references: [{ source: 'C10', idea: 'A stain can be kind', style: 'nostalgia' }, { source: 'C99', idea: 'invented', style: 'rhyme' }] });
       if (has('findings')) return reply({ message, findings: [{ finding: 'x', evidence: 'y', strength: 'weak' }] });
       if (has('notes')) return reply({ message, brief: 'Make people smile.', notes: [{ creative: 'creative-1', note: 'Aim at 18-24' }] });
       if (has('ideas')) {

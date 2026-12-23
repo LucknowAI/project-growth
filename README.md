@@ -1,6 +1,6 @@
 # Growth
 
-Growth is a working prototype of a marketing team made of AI agents. You give it an occasion, a budget and a sales target. The agents study competitor messages and past sales, write the ads, criticise each other's work, choose what to run, and use the results to plan a second round.
+Growth is a working prototype of a marketing team made of AI agents. You give it an occasion, a budget and a sales target. The agents study well-known campaigns, current advertising news and past sales, write the ads, criticise each other's work, choose what to run, and use the results to plan a second round.
 
 ![A campaign on day 4, with the team on the left, their conversation in the middle and the ads on the right](docs/screenshots/campaign.png)
 
@@ -10,7 +10,9 @@ Growth is a working prototype of a marketing team made of AI agents. You give it
 |---|---|---|
 | Agents' ideas, reviews and decisions | **Real, live** | Written by language models while the campaign runs. Nothing is scripted |
 | Your answers and notes | **Real, live** | Passed to the Lead during the campaign |
-| Competitor messages | **Real, collected earlier** | Nine published messages from Indian fragrance brands, saved in the project with links to their sources. The Researcher does not search the web |
+| Advertising news | **Real, live** | Headlines and short summaries from seven marketing news sites, read when a campaign starts and kept for 30 minutes. The Researcher does not open the full articles or search the wider web |
+| Campaign library | **Real, collected earlier** | 30 well-known campaigns from many industries, 1948 to 2026, each with a link to its source. They are included for awards, reach or lasting recognition, which is not proof that they increased sales |
+| Competitor messages | **Real, collected earlier** | Nine published messages from Indian fragrance brands, with links to their sources |
 | Brand and products | **Made up** | Sohra Perfumes is a fictional Indian brand with three products: Mogra Evening, Khus Monsoon and Oudh Rose |
 | Past ads and their sales | **Simulated** | Generated to give the Analyst some history to work from |
 | Customers, clicks, orders and sales | **Simulated** | Produced day by day by a simulator with some random variation. No ads are published and no ad money is spent |
@@ -25,7 +27,7 @@ Ads are text only for now. Each one comes with a suggested photo, described in w
 | Agent | Role |
 |---|---|
 | **Lead** | Runs the campaign. Asks you questions, briefs the team and makes the final decisions |
-| **Researcher** | Studies a saved list of competitor messages and finds what they have missed |
+| **Researcher** | Looks for current trends in advertising news, picks ideas worth borrowing from well-known campaigns, and finds what competitors have missed |
 | **Analyst** | Reads the sales figures and separates strong evidence from weak |
 | **Creatives** | Five copywriters with one style each: contradiction, rhyme, nostalgia, everyday ritual and gifting |
 | **Critic** | Looks for reasons an idea could fail, then challenges the Lead's plan |
@@ -37,11 +39,11 @@ Your part is to provide information, such as stock, timing or anything to avoid.
 
 A campaign has two rounds. Each round covers seven simulated days and follows the same six steps.
 
-**1. Research.** In round 1, the Researcher reviews the competitor list, the Analyst reviews past ads, and the Lead asks you up to three questions. In round 2, the Analyst reviews the round 1 results.
+**1. Research.** In round 1, the Researcher reads the latest advertising news, the campaign library and the competitor messages, the Analyst reviews past ads, and the Lead asks you up to three questions. In round 2, the Analyst reviews the round 1 results.
 
 ![The Lead asking three questions before the campaign starts](docs/screenshots/question.png)
 
-**2. Ideas.** The Lead writes a brief, and each Creative returns two ads.
+**2. Ideas.** The Lead writes a brief, and each Creative returns two ads. Creatives also get the Researcher's trends and any borrowed idea that suits their style. They see the idea behind a campaign, not the brand it came from.
 
 **3. Review.** Ads that break a rule are removed automatically. The Customer panel scores the rest, and the Critic points out problems.
 
@@ -73,6 +75,8 @@ Some things are handled by ordinary code instead of a language model:
 - The figures on the dashboard, including spend, orders and ROAS
 - Budget limits. No ad can take more than half of a day's budget
 - A check for banned claims, such as how long a scent lasts, health benefits, reviews and discounts. It catches common wording, so real ads would still need a person to approve them
+- A check that no ad names another brand on the lists or reuses one of the famous lines in the library
+- The sources behind each trend. A trend is shown only if at least two articles support it
 - The limit on AI cost for each campaign
 
 A campaign takes 7 to 8 minutes and uses roughly $0.03 of AI credit.
@@ -110,5 +114,7 @@ Node.js and Express, React, MySQL, and open language models from the DeepSeek, G
 | `server/prompts.js` | What each agent is told |
 | `server/simulator.js` | Simulated customers and the budget rule |
 | `server/config.js` | Models, creative styles and limits |
+| `server/news.js` | The advertising news reader |
 | `data/brand.json` | Products and brand facts |
+| `data/campaigns.json` | The campaign library |
 | `web/` | The interface |

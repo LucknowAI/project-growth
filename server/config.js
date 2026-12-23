@@ -3,6 +3,7 @@ import fs from 'node:fs';
 const read = (name) => JSON.parse(fs.readFileSync(new URL(`../data/${name}`, import.meta.url), 'utf8'));
 export const brand = read('brand.json');
 export const competitors = read('competitors.json');
+export const campaigns = read('campaigns.json');
 
 export const AUDIENCES = ['18-24', '25-34', '35-44', '45+'];
 export const STYLES = [

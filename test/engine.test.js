@@ -164,3 +164,26 @@ test('a campaign ends when it reaches the AI cost limit', async () => {
   assert.match(run.view.error, /cost limit/);
   assert.ok(run.view.cost < 6);
 });
+
+test('research reaches the right Creative, and invented sources are dropped', async () => {
+  const items = [1, 2].map((n) => ({ id: `N${n}`, title: `Campaign ${n}`, summary: 's', url: `https://news.example/${n}`, source: 'News', at: 1 }));
+  const { run, llm, done } = begin({}, { news: async () => ({ items }) });
+  await answer(run);
+  await done;
+  const { data } = run.events.find((e) => e.agent === 'researcher' && e.data?.references);
+  assert.deepEqual(data.references.map((r) => r.id), ['C10']);
+  assert.deepEqual(data.trends.map((t) => t.trend), ['Brands use voices']);
+  assert.equal(data.trends[0].links.length, 2);
+  assert.ok(llm.prompts.some((p) => p.role === 'lead' && p.text.includes('crowded: ')));
+  const writers = llm.prompts.filter((p) => p.text.includes('You are an advertising copywriter'));
+  assert.ok(writers.every((p) => p.text.includes('A stain can be kind') === p.text.includes('Your style is Nostalgia')));
+  assert.ok(writers.every((p) => !p.text.includes('Surf Excel')), 'Creatives never see the other brand');
+});
+
+test('a campaign still runs when the news cannot be loaded', async () => {
+  const { run, done } = begin({}, { news: async () => { throw new Error('offline'); } });
+  await answer(run);
+  await done;
+  assert.equal(run.view.status, 'done');
+  assert.ok(run.events.some((e) => e.text.includes('news could not be loaded')));
+});

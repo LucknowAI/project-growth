@@ -424,6 +424,8 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 0; 
   .products { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 560px) {
+  .sidebar { gap: 4px; padding: 8px 12px; }
+  .sidebar nav a { padding-left: 8px; padding-right: 8px; }
   .table.rows { min-width: 680px; }
   .pair { grid-template-columns: 1fr; }
   .tabs { gap: 16px; flex-wrap: wrap; }
@@ -438,3 +440,17 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 0; 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+.news { list-style: none; margin: 0; padding: 0; }
+.news li { display: flex; justify-content: space-between; gap: 24px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.news a { color: var(--ink); font-weight: 500; text-decoration: none; transition: color 150ms; }
+.news a:hover { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; }
+.news span { flex: none; color: var(--muted); font-size: 13px; }
+.news-foot { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
+.library td { vertical-align: top; }
+.library td:nth-child(3), .library td:nth-child(4) { min-width: 200px; }
+.sources { display: block; margin-top: 3px; font-size: 12.5px; }
+.sources a { display: block; width: fit-content; color: var(--muted); text-decoration-color: var(--line); text-underline-offset: 3px; }
+li:has(> .sources) + li { margin-top: 12px; }
+.sources a:hover { color: var(--accent-deep); }
+@media (max-width: 700px) { .news li { flex-direction: column; gap: 2px; } }

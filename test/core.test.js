@@ -20,7 +20,7 @@ test('ideas that break a rule are caught', () => {
   assert.deepEqual(checkIdea(idea()), []);
   assert.deepEqual(checkIdea(idea({ text: 'Shipped across India. Walked by the sea before dinner.' })), []);
   const bad = [{ product: 'chanel' }, { text: 'Lasts all day' }, { text: 'Stays for 12 hours' }, { text: 'Now 20% off' }, { text: 'Only ₹999' }, { text: 'Smoky oudh' },
-    { text: 'Better than Fogg' }, { text: 'Our bestseller' }, { text: 'Calms anxiety' }, { text: 'Delivered across India before the 14th' }, { facts: ['K1'] }, { headline: 'x'.repeat(71) }, { text: ' ' }, { audience: 'teens' }];
+    { text: 'Better than Fogg' }, { text: 'As loved as Surf Excel' }, { text: 'Sweeter than Cadbury' }, { text: 'Visit scent.example now' }, { text: 'Call 98765 43210' }, { headline: 'Just do it, with mogra' }, { headline: 'Daag, achhe hain!' }, { text: 'Our bestseller' }, { text: 'Calms anxiety' }, { text: 'Delivered across India before the 14th' }, { facts: ['K1'] }, { headline: 'x'.repeat(71) }, { text: ' ' }, { audience: 'teens' }];
   for (const change of bad) assert.ok(checkIdea(idea(change)).length, JSON.stringify(change));
 });
 

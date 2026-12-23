@@ -1,6 +1,6 @@
 // What each agent is told and what it must return. Prompts are built only from the arguments passed in.
 import { z } from 'zod';
-import { AUDIENCES, STYLES, brand, competitors, styleName } from './config.js';
+import { AUDIENCES, STYLES, brand, campaigns, competitors, styleName } from './config.js';
 import { percent, rupees, times } from './metrics.js';
 
 const HOUSE = `You work on the growth team of ${brand.name}, an online perfume brand in India.
@@ -53,10 +53,18 @@ Ask the user up to three questions, only where the answer would change which ads
   schema: z.object({ message, questions: z.array(z.object({ text: z.string(), options: z.array(z.string()) })) }),
 });
 
-export const research = ({ brief }) => ({
-  system: `${HOUSE}\nYou are the Researcher. Study what competitors say and find what nobody is saying for this occasion. Refer to competitor lines only from the list.`,
-  user: `${info('Campaign', briefText(brief))}\n${info('Competitor messages', list(competitors.map((c) => `${c.brand}: "${c.line}". ${c.idea}`)))}`,
-  schema: z.object({ message, crowded: z.array(z.string()), gaps: z.array(z.object({ gap: z.string(), why: z.string() })) }),
+export const research = ({ brief, news }) => ({
+  system: `${HOUSE}\nYou are the Researcher. You look beyond perfume at marketing as a whole. Use only the lists you are given.
+"crowded" and "gaps": what perfume competitors all say, and what nobody is saying for this occasion.
+"trends": up to three things several brands are doing now, each backed by two or more ids from the advertising news. "use" says in one sentence what an ad for this brand could say or show because of it, never a new service, product, free extra, offer or delivery promise. Never name a brand in "trend" or "use". If the news shows no clear pattern, return fewer or none.
+"references": four or five famous campaigns whose human insight fits this occasion and this brand. Choose from different industries, not only food or perfume. "source" is the campaign id. "idea" is one sentence that turns the insight into a situation for a perfume buyer in India, without the other brand's name, words or story. "style" is the creative style it suits; cover at least three styles.
+In "message", say what is crowded, one current trend if there is one, and the most useful borrowed insight.`,
+  user: `${info('Campaign', briefText(brief))}\n${info('Brand', `${brand.positioning} Tone: ${brand.tone.join(', ')}`)}\n${info('Creative styles', list(STYLES.map((s) => `${s.id}: ${s.how}`)))}\n${info('Competitor messages', list(competitors.map((c) => `${c.brand}: "${c.line}". ${c.idea}`)))}\n${info('Famous campaigns', list(campaigns.map((c) => `${c.id}: ${c.brand}, "${c.title}", ${c.industry}, ${c.country} ${c.year}. Insight: ${c.idea}. How: ${c.device}. ${c.recognition}`)))}\n${info('Advertising news, newest first', list(news.map((n) => `${n.id}: ${n.title}. ${n.summary}`)))}`,
+  schema: z.object({
+    message, crowded: z.array(z.string()), gaps: z.array(z.object({ gap: z.string(), why: z.string() })),
+    trends: z.array(z.object({ trend: z.string(), use: z.string(), sources: z.array(z.string()) })),
+    references: z.array(z.object({ source: z.string(), idea: z.string(), style: z.enum(STYLE_IDS) })),
+  }),
 });
 
 export const analyse = ({ title, rows }) => ({
@@ -66,17 +74,18 @@ export const analyse = ({ title, rows }) => ({
 });
 
 export const writeBrief = ({ brief, memory, round, creatives, rows }) => ({
-  system: `${HOUSE}\nYou are the Lead. Write the creative brief for round ${round}. Say who to reach and what the ads should make people feel. Each Creative keeps a fixed style; give each one a short note with an age group, a product and the evidence behind them. The notes must differ: spread them across products, age groups and human situations, so they do not all tell the same story. If a style and age group did well with a product, use that product again unless the user ruled it out. ${round === 1 ? 'Send each style to the age group where it has sold best. Where nothing has been run, choose the age group you find most promising.' : 'This is the last round, so send each style to the age group where it has sold best, and never to one where it sold poorly.'}`,
+  system: `${HOUSE}\nYou are the Lead. Write the creative brief for round ${round}. Say who to reach and what the ads should make people feel. Each Creative keeps a fixed style; give each one a short note with an age group, a product and the evidence behind them. The notes must differ: spread them across products, age groups and human situations, so they do not all tell the same story. Never name another company's brand or campaign. If a style and age group did well with a product, use that product again unless the user ruled it out. ${round === 1 ? 'Send each style to the age group where it has sold best. Where nothing has been run, choose the age group you find most promising.' : 'This is the last round, so send each style to the age group where it has sold best, and never to one where it sold poorly.'}`,
   user: `${info('Campaign', briefText(brief))}\n${info('Everything said so far', memory)}\n${info('Sales so far by style and age group', evidenceTable(rows))}\nCreatives: ${creatives.map((c) => `${c.id} (${c.style.name})`).join(', ')}`,
   schema: z.object({ message, brief: z.string(), notes: z.array(z.object({ creative: z.string(), note: z.string() })) }),
 });
 
-export const create = ({ creative, brief, leadBrief, note, lessons, avoid }) => ({
+export const create = ({ creative, brief, leadBrief, note, lessons, avoid, borrow = [], trends = [] }) => ({
   system: `${HOUSE}\nYou are an advertising copywriter. Your style is ${creative.style.name}: ${creative.style.how} Stay in this style.
 Write two clearly different ad ideas for Instagram and Facebook: different situations, not two versions of one. "message" tells the Lead what the two ideas are and which you would run; leave budget and testing to others. Start from a feeling or a true human moment, not from the product. Be concrete: name the place, the object, the habit. Avoid stock ad phrases, wordplay on "scent" or "sense", "not just X but Y", and lists of three.
-Rules: headline at most 60 characters. text at most 200 characters. One product per ad. Mention only that product's own notes. If you show a price it must be exact. No claims about how long it lasts, health, reviews, awards, sales numbers, discounts, delivery dates or competitors.
+Rules: headline at most 60 characters. text at most 200 characters. One product per ad. Mention only that product's own notes. If you show a price it must be exact. No claims about how long it lasts, health, reviews, awards, sales numbers, discounts, delivery dates or competitors. Never name another brand or reuse a famous advertising line.
+The research notes are starting points. Build one of the two ads on a borrowed insight if it fits the brief, with your own situation and words. Ignore a trend that does not suit the brand. The notes are not facts about this brand, so never promise a product, extra or service because a note mentions it.
 "facts" lists the ids of the facts the ad uses. "scene" describes one photograph in 30 words: a real Indian setting with the perfume bottle in it. Do not include or mention faces or text.`,
-  user: `${info('Campaign', briefText(brief))}\n${info('Brand', brandText())}\n${info('Brief from the Lead', leadBrief)}\n${note ? info('Note for you', note) : ''}\n${info('Lessons so far', lessonsText(lessons))}${avoid.length ? `\n${info('Headlines already used, do not repeat', list(avoid))}` : ''}`,
+  user: `${info('Campaign', briefText(brief))}\n${info('Brand', brandText())}\n${info('Brief from the Lead', leadBrief)}\n${note ? info('Note for you', note) : ''}\n${info('Lessons so far', lessonsText(lessons))}${borrow.length || trends.length ? `\n${info('Research notes', list([...borrow.map((b) => `Insight to borrow: ${b}`), ...trends.map((t) => `Current trend: ${t}`)]))}` : ''}${avoid.length ? `\n${info('Headlines already used, do not repeat', list(avoid))}` : ''}`,
   schema: z.object({
     message,
     ideas: z.array(z.object({
@@ -116,7 +125,7 @@ Leave unused fields as empty strings or empty lists. ${asksLeft > 0 ? `Questions
 });
 
 const DUTY = {
-  researcher: 'You are the Researcher. Answer from the competitor list only.',
+  researcher: 'You are the Researcher. Answer from the lists given only.',
   analyst: 'You are the Analyst. Answer from the results only, and say when they are too thin.',
   critic: 'You are the Critic. Answer with the most serious risk first.',
   panel: 'You speak for a customer panel of four people aged 21, 29, 39 and 52 in Indian cities. Say how each would react.',

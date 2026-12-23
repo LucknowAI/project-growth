@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { z } from 'zod';
-import { AUDIENCES, CREATIVES, LIMITS, MARKETS, MODELS, STYLES, brand, competitors } from './config.js';
+import { AUDIENCES, CREATIVES, LIMITS, MARKETS, MODELS, STYLES, brand, campaigns, competitors } from './config.js';
 import { Run, STEPS } from './engine.js';
 import { createAuth } from './auth.js';
 
@@ -30,7 +30,7 @@ function loadRecorded() {
   }
 }
 
-export function createApp({ store, llm, password, secret, runOptions = {} }) {
+export function createApp({ store, llm, password, secret, news = async () => ({ checkedAt: null, items: [] }), runOptions = {} }) {
   const app = express();
   const auth = createAuth({ password, secret });
   const recorded = loadRecorded();
@@ -80,11 +80,13 @@ export function createApp({ store, llm, password, secret, runOptions = {} }) {
   };
 
   api.get('/meta', (req, res) => res.json({
-    brand, competitors, audiences: AUDIENCES, styles: STYLES.map(({ id, name }) => ({ id, name })), markets: MARKETS.map(({ id, name }) => ({ id, name })), steps: STEPS,
+    brand, campaigns, competitors, audiences: AUDIENCES, styles: STYLES.map(({ id, name }) => ({ id, name })), markets: MARKETS.map(({ id, name }) => ({ id, name })), steps: STEPS,
     creatives: CREATIVES.map((c) => ({ id: c.id, name: c.style.name, model: MODELS[c.role].model })),
     models: Object.fromEntries(['lead', 'researcher', 'analyst', 'critic', 'panel'].map((r) => [r, MODELS[r].model])),
     historySaved: store.kind === 'mysql', limits: LIMITS,
   }));
+
+  api.get('/news', async (req, res) => res.json(await news()));
 
   api.get('/runs', async (req, res) => {
     const runs = await store.listRuns();
@@ -106,7 +108,7 @@ export function createApp({ store, llm, password, secret, runOptions = {} }) {
         return void res.status(429).json({ error: `The limit of ${LIMITS.runsPerDay} campaigns in 24 hours has been reached.` });
       }
       const lessons = (await store.listLessons(brief.market)).slice(0, 12).map(({ check, ...lesson }) => lesson); // agents never see the check
-      const run = new Run({ brief, llm, store, lessons, ...runOptions });
+      const run = new Run({ brief, llm, store, lessons, news, ...runOptions });
       active = run;
       finished = run.start().catch((error) => console.error('[run]', error)).finally(() => { if (active === run) active = null; });
       res.status(201).json({ id: run.id });

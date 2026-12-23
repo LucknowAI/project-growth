@@ -22,7 +22,7 @@ async function serve(t, options = {}) {
 
 test('nothing is readable without the password, and guesses are limited', async (t) => {
   const { call, setCookie } = await serve(t);
-  for (const path of ['/api/runs', '/api/meta', '/api/lessons', '/api/runs/recorded', '/api/products/mogra/image']) assert.equal((await call(path)).status, 401, path);
+  for (const path of ['/api/runs', '/api/meta', '/api/lessons', '/api/news', '/api/runs/recorded', '/api/products/mogra/image']) assert.equal((await call(path)).status, 401, path);
   assert.equal((await call('/api/runs', brief)).status, 401);
   setCookie(`session=${Date.now() + 1e6}.forged`);
   assert.equal((await call('/api/runs')).status, 401);
@@ -76,4 +76,12 @@ test('a campaign can be started, answered, read and is limited to one at a time'
   assert.equal((await call(`/api/runs/${id}/pause`, {})).status, 409);
   assert.equal((await call('/api/runs/none')).status, 404);
   assert.equal((await call('/api/lessons')).body.lessons.length, 1);
+});
+
+test('the news and the campaign library are available after signing in', async (t) => {
+  const items = [{ id: 'N1', title: 'A campaign', summary: '', url: 'https://news.example/1', source: 'News', at: 1 }];
+  const { call } = await serve(t, { news: async () => ({ checkedAt: 1, items }) });
+  await call('/api/login', { password: 'right' });
+  assert.deepEqual((await call('/api/news')).body, { checkedAt: 1, items });
+  assert.ok((await call('/api/meta')).body.campaigns.length >= 30);
 });
