@@ -53,14 +53,34 @@ export function mysqlStore(url, { tls = true } = {}) {
   });
   // Writes run one after another, so the engine never waits for the database and order is kept.
   let queue = Promise.resolve();
-  const later = (sql, values) => {
-    queue = queue.then(() => pool.query(sql, values)).catch((error) => console.error(`[db] write failed: ${error.message}`));
-    return queue;
+  const write = (build) => {
+    queue = queue.then(async () => {
+      const [sql, values] = build();
+      for (const delay of [300, 1500, 4000, null]) {
+        try {
+          await pool.query(sql, values);
+          return;
+        } catch (error) {
+          if (delay === null) { console.error(`[db] write failed: ${error.message}`); return; }
+          await new Promise((resolve) => { setTimeout(resolve, delay); });
+        }
+      }
+    });
   };
+  const later = (sql, values) => write(() => [sql, values]);
   // A run is saved many times a second at busy moments. Only the newest state needs writing.
   const waiting = new Map();
   const json = (v) => (typeof v === 'string' ? JSON.parse(v) : v);
-  const toRun = (row) => ({ ...json(row.view), id: row.id, brief: json(row.brief), startedAt: Number(row.started_at), endedAt: row.ended_at ? Number(row.ended_at) : null, status: row.status });
+  const toRun = (row) => {
+    const run = { ...json(row.view), id: row.id, brief: json(row.brief), startedAt: Number(row.started_at), endedAt: row.ended_at ? Number(row.ended_at) : null, status: row.status };
+    if (run.status !== 'interrupted') return run;
+    // Cut off mid-step, so nothing in it is still working, waiting or loading.
+    run.question = null;
+    run.error = null;
+    for (const member of Object.values(run.team)) if (['working', 'waiting'].includes(member.status)) member.status = 'idle';
+    for (const ad of run.ads) if (ad.image === 'pending') ad.image = 'fallback';
+    return run;
+  };
 
   return {
     kind: 'mysql',
@@ -77,15 +97,15 @@ export function mysqlStore(url, { tls = true } = {}) {
       const first = !waiting.has(run.id);
       waiting.set(run.id, run);
       if (!first) return;
-      queue = queue.then(() => {
+      write(() => {
         const { id, brief, seed, startedAt, endedAt, ...view } = waiting.get(run.id);
         waiting.delete(run.id);
-        return pool.query(
+        return [
           `INSERT INTO runs (id, status, market, seed, brief, view, started_at, ended_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
            ON DUPLICATE KEY UPDATE status = VALUES(status), view = VALUES(view), ended_at = VALUES(ended_at)`,
           [id, view.status, brief.market, seed, JSON.stringify(brief), JSON.stringify(view), startedAt, endedAt],
-        );
-      }).catch((error) => console.error(`[db] write failed: ${error.message}`));
+        ];
+      });
     },
     addEvent(id, event) {
       later('INSERT INTO events (run_id, seq, type, agent, content, at) VALUES (?, ?, ?, ?, ?, ?)', [id, event.seq, event.type, event.agent, JSON.stringify(event), event.at]);

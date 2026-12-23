@@ -47,4 +47,4 @@ export const MARKETS = [
   { id: 'market-3', name: 'Market 3', seed: 4303 },
 ];
 
-export const LIMITS = { runsPerDay: 20, maxAdShare: 0.5, minSpendToStop: 2000, earlyPurchases: 8, leadQuestions: 4 };
+export const LIMITS = { runsPerDay: 20, maxAdShare: 0.5, minSpendToStop: 2000, earlyPurchases: 8, leadQuestions: 4, runCost: 2, userMessages: 30 };

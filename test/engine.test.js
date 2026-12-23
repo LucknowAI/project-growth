@@ -130,3 +130,37 @@ test('running out of credit pauses with a clear reason instead of dropping agent
   assert.equal(run.view.status, 'done');
   assert.ok(!run.events.some((e) => e.text.includes('Critic did not respond')));
 });
+
+test('stop works at once, even while a model is still answering', async () => {
+  const working = stubLlm({ questions: 0 });
+  const run = new Run({ brief, store: memoryStore(), dayMs: 1, llm: { image: working.image, chat: (role, req) => (role === 'critic' ? new Promise(() => {}) : working.chat(role, req)) } });
+  const done = run.start();
+  await until(() => run.view.team.critic.status === 'working');
+  const at = Date.now();
+  run.stop();
+  await done;
+  assert.ok(Date.now() - at < 200);
+  assert.equal(run.view.status, 'stopped');
+});
+
+test('a question does not run out while the run is paused', async () => {
+  const run = new Run({ brief, llm: stubLlm(), store: memoryStore(), dayMs: 1, kickoffMs: 400 });
+  const done = run.start();
+  await until(() => run.view.question);
+  run.pause();
+  await new Promise((r) => { setTimeout(r, 700); });
+  assert.ok(run.view.question);
+  run.resume();
+  await answer(run);
+  await done;
+  assert.equal(run.view.status, 'done');
+});
+
+test('a campaign ends when it reaches the AI cost limit', async () => {
+  const working = stubLlm({ questions: 0 });
+  const run = new Run({ brief, store: memoryStore(), dayMs: 1, llm: { image: working.image, chat: async (role, req) => ({ ...(await working.chat(role, req)), cost: 0.3 }) } });
+  await run.start();
+  assert.equal(run.view.status, 'failed');
+  assert.match(run.view.error, /cost limit/);
+  assert.ok(run.view.cost < 6);
+});

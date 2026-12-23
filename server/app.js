@@ -30,9 +30,9 @@ function loadRecorded() {
   }
 }
 
-export function createApp({ store, llm, password, secret, secure = false, runOptions = {} }) {
+export function createApp({ store, llm, password, secret, runOptions = {} }) {
   const app = express();
-  const auth = createAuth({ password, secret, secure });
+  const auth = createAuth({ password, secret });
   const recorded = loadRecorded();
   let active = null;
   let finished = Promise.resolve();
@@ -49,14 +49,13 @@ export function createApp({ store, llm, password, secret, secure = false, runOpt
   });
   app.use(express.json({ limit: '20kb' }));
 
+  let health = { at: 0, ok: null };
   app.get('/healthz', async (req, res) => {
-    try {
-      await store.ping();
-      res.json({ ok: true });
-    } catch (error) {
-      console.error(`[health] ${error.message}`);
-      res.status(503).json({ ok: false });
+    if (Date.now() - health.at > 5000) {
+      health = { at: Date.now(), ok: store.ping().then(() => true, (error) => { console.error(`[health] ${error.message}`); return false; }) };
     }
+    const ok = await health.ok;
+    res.status(ok ? 200 : 503).json({ ok });
   });
 
   const api = express.Router();
@@ -159,7 +158,7 @@ export function createApp({ store, llm, password, secret, secure = false, runOpt
     const body = parse(message, req, res);
     const run = body && live(req, res);
     if (!run) return;
-    if (!run.receive(body)) return void res.status(400).json({ error: 'Nothing to send, or that question has closed.' });
+    if (!run.receive(body)) return void res.status(400).json({ error: 'That could not be sent. The question may have closed, or the campaign has all the messages it can take.' });
     res.json({ ok: true });
   });
 

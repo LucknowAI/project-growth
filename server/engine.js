@@ -10,6 +10,7 @@ export const STEPS = ['Research', 'Ideas', 'Review', 'Decide', 'Live', 'Learn'];
 const wait = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
 const clip = (text, max) => { const t = String(text ?? '').trim(); return t.length > max ? `${t.slice(0, max - 1).trimEnd()}…` : t; };
 class Stopped extends Error {}
+class OverLimit extends Error {}
 
 export class Run {
   constructor({ id = randomUUID(), brief, llm, store, lessons = [], dayMs = 1300, questionMs = 60000, kickoffMs = 30 * 60000, seed = hash(randomUUID()) }) {
@@ -26,6 +27,9 @@ export class Run {
     this.startedAt = Date.now();
     this.paused = false;
     this.stopped = false;
+    this.cancel = new AbortController();
+    this.aborted = new Promise((_, reject) => { this.cancel.signal.addEventListener('abort', () => reject(new Stopped())); });
+    this.aborted.catch(() => {}); // only ever raced against
     this.view = {
       status: 'running', step: 'Research', round: 1, day: 0,
       team: Object.fromEntries(['lead', 'researcher', 'analyst', ...CREATIVES.map((c) => c.id), 'critic', 'panel'].map((a) => [a, { status: 'idle', task: '' }])),
@@ -67,6 +71,7 @@ export class Run {
   pause() {
     if (this.view.status !== 'running') return;
     this.paused = true;
+    this.pausedAt = Date.now();
     this.view.status = 'paused';
     this.save();
   }
@@ -74,6 +79,8 @@ export class Run {
   resume() {
     if (this.view.status !== 'paused') return;
     this.paused = false;
+    if (this.view.question?.deadline) this.view.question.deadline += Date.now() - this.pausedAt;
+    this.expiresAt += Date.now() - this.pausedAt;
     this.view.error = null;
     this.view.status = 'running';
     this.save();
@@ -83,17 +90,19 @@ export class Run {
   stop(reason = 'stopped') {
     this.stopped = true;
     this.endStatus = reason;
+    this.cancel.abort(); // also cancels model calls that are still being answered
     this.answerQuestion?.(null);
   }
 
   /** Runs one agent and keeps its status on the team list. */
   async agent(id, role, task, request) {
     await this.gate();
+    if (this.view.cost > LIMITS.runCost) throw new OverLimit();
     this.busy ??= {};
     this.busy[id] = (this.busy[id] ?? 0) + 1;
     this.view.team[id] = { status: 'working', task };
     try {
-      const { data, cost, model } = await this.llm.chat(role, request);
+      const { data, cost, model } = await Promise.race([this.llm.chat(role, { ...request, signal: this.cancel.signal }), this.aborted]);
       this.view.cost += cost;
       this.busy[id] -= 1;
       this.view.team[id] = { status: this.busy[id] ? 'working' : 'done', task, model };
@@ -108,31 +117,35 @@ export class Run {
     }
   }
 
+  /** Pauses the run, shows why, and waits for the user to resume. */
+  async hold(error) {
+    this.pause();
+    this.view.error = error;
+    this.save();
+    await this.gate();
+  }
+
   /** For agents the run cannot continue without: pause, show the error, try again on resume. */
   async must(id, role, task, request) {
+    for (;;) {
+      const data = await this.maybe(id, role, task, request);
+      if (data) return data;
+      await this.hold(`${id === 'lead' ? 'The Lead' : 'The Analyst'} could not be reached. Resume to try again.`);
+    }
+  }
+
+  /** For agents the run can do without. Returns null when one does not respond. */
+  async maybe(id, role, task, request) {
     for (;;) {
       try {
         return await this.agent(id, role, task, request);
       } catch (error) {
-        if (error instanceof Stopped) throw error;
+        if (error instanceof Stopped || error instanceof OverLimit) throw error;
         console.error(`[run ${this.id}] ${id}: ${error.message}`);
-        this.pause();
-        this.view.error = error.account ? `${error.account} Fix this, then resume.` : `${id === 'lead' ? 'The Lead' : 'The Analyst'} could not be reached. Resume to try again.`;
-        this.save();
-        await this.gate();
+        // Without credit every agent fails, so wait for a fix instead of carrying on without them.
+        if (!error.account) return null;
+        await this.hold(`${error.account} Fix this, then resume.`);
       }
-    }
-  }
-
-  async maybe(id, role, task, request) {
-    try {
-      return await this.agent(id, role, task, request);
-    } catch (error) {
-      if (error instanceof Stopped) throw error;
-      console.error(`[run ${this.id}] ${id}: ${error.message}`);
-      // Without credit every agent fails, so wait for a fix instead of carrying on without them.
-      if (error.account) return this.must(id, role, task, request);
-      return null;
     }
   }
 
@@ -145,9 +158,11 @@ export class Run {
     let timer;
     const reply = await new Promise((resolve) => {
       this.answerQuestion = resolve;
-      timer = setTimeout(() => resolve(undefined), timeoutMs);
+      // The clock stands still while the run is paused.
+      this.expiresAt = Date.now() + timeoutMs;
+      timer = setInterval(() => { if (!this.paused && Date.now() >= this.expiresAt) resolve(undefined); }, Math.min(250, timeoutMs));
     });
-    clearTimeout(timer);
+    clearInterval(timer);
     this.answerQuestion = null;
     this.view.question = null;
     this.save();
@@ -164,7 +179,7 @@ export class Run {
       this.answerQuestion?.(given);
       return true;
     }
-    if (!text?.trim()) return false;
+    if (!text?.trim() || this.events.filter((e) => e.type === 'user').length >= LIMITS.userMessages) return false;
     this.event('user', 'user', clip(text, 600));
     return true;
   }
@@ -177,7 +192,8 @@ export class Run {
       await this.opening();
       await this.round(1);
       await this.round(2);
-      await Promise.all(this.images);
+      await Promise.race([Promise.all(this.images), this.aborted]);
+      await this.gate();
       this.finish();
     } catch (error) {
       if (error instanceof Stopped) {
@@ -186,7 +202,8 @@ export class Run {
       } else {
         console.error(`[run ${this.id}]`, error);
         this.view.status = 'failed';
-        this.view.error = 'The run ended because of an unexpected error.';
+        this.view.error = error instanceof OverLimit ? 'This campaign reached its AI cost limit and was ended.' : 'The campaign ended because of an unexpected error.';
+        this.cancel.abort();
       }
     }
     for (const member of Object.values(this.view.team)) if (member.status === 'working') member.status = 'idle';
@@ -275,10 +292,7 @@ export class Run {
       return null;
     }));
     if (replies < 4 || pool.length < 4) {
-      this.pause();
-      this.view.error = 'Too few usable ideas came back. Resume to ask the Creatives again.';
-      this.save();
-      await this.gate();
+      await this.hold('Too few usable ideas came back. Resume to ask the Creatives again.');
       return this.createIdeas(n);
     }
     pool.sort((a, b) => a.id.localeCompare(b.id));
@@ -287,7 +301,8 @@ export class Run {
 
   async review(ideas) {
     this.step('Review');
-    const removed = this.events.filter((e) => e.type === 'ideas' && e.round === this.view.round).flatMap((e) => e.data.ideas).filter((i) => i.problems.length);
+    const from = this.events.findLastIndex((e) => e.type === 'step' && e.text === 'Ideas');
+    const removed = this.events.slice(from).filter((e) => e.type === 'ideas').flatMap((e) => e.data.ideas).filter((i) => i.problems.length);
     if (removed.length) {
       this.event('rule', 'system', `${removed.length} ${removed.length === 1 ? 'idea' : 'ideas'} removed for breaking a rule.`, { data: { removed: removed.map((i) => ({ id: i.id, headline: i.headline, problems: i.problems })) } });
     }
@@ -307,11 +322,11 @@ export class Run {
       return this.event('message', 'critic', reply.message, { to: 'lead', data: { objections } });
     })();
     // Used by the simulator only. It must not appear in events, memory or the view.
-    const wording = this.llm.chat('wording', ask.scoreWording({ ideas })).then(({ data, cost }) => {
+    const wording = this.llm.chat('wording', { ...ask.scoreWording({ ideas }), signal: this.cancel.signal }).then(({ data, cost }) => {
       this.view.cost += cost;
       for (const s of data.scores) { const idea = ideas.find((i) => i.id === s.id); if (idea) idea.wording = Math.max(1, Math.min(10, s.score)); }
     }).catch((error) => console.error(`[run ${this.id}] wording: ${error.message}`));
-    await Promise.all([...panel, critic, wording]);
+    await Promise.race([Promise.all([...panel, critic, wording]), this.aborted]);
     return reviews;
   }
 
@@ -471,6 +486,7 @@ export class Run {
       const picture = await this.llm.image(
         `Photograph for a perfume advertisement. Keep the bottle from the reference picture exactly as it is, including its shape, brass cap, liquid colour and blank label. Scene: ${ad.scene} Natural light, realistic, shot on a 50mm lens. No text, letters, logos, prices or faces. Only one perfume bottle.`,
         fs.readFileSync(new URL(`../data/products/${product.id}.jpg`, import.meta.url)),
+        this.cancel.signal,
       );
       if (picture) {
         await this.store.saveImage(this.id, ad.id, picture);

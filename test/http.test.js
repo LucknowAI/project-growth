@@ -27,7 +27,7 @@ test('nothing is readable without the password, and guesses are limited', async 
   setCookie(`session=${Date.now() + 1e6}.forged`);
   assert.equal((await call('/api/runs')).status, 401);
   assert.equal((await call('/api/login', { password: ['right'] })).status, 401);
-  for (let i = 0; i < 9; i += 1) await call('/api/login', { password: 'wrong' });
+  for (let i = 0; i < 29; i += 1) await call('/api/login', { password: 'wrong' });
   assert.equal((await call('/api/login', { password: 'right' })).status, 429);
 });
 
@@ -40,8 +40,8 @@ test('IPv6 addresses in one /64 share a limit, however they are written', () => 
 
 test('parallel guesses cannot get past the limit', async (t) => {
   const { call } = await serve(t);
-  const results = await Promise.all(Array.from({ length: 40 }, () => call('/api/login', { password: 'wrong' })));
-  assert.equal(results.filter((r) => r.status === 401).length, 10);
+  const results = await Promise.all(Array.from({ length: 60 }, () => call('/api/login', { password: 'wrong' })));
+  assert.equal(results.filter((r) => r.status === 401).length, 30);
 });
 
 test('many failed guesses elsewhere do not lock out the right password', async (t) => {
@@ -54,6 +54,8 @@ test('a campaign can be started, answered, read and is limited to one at a time'
   const { call } = await serve(t);
   const login = await call('/api/login', { password: 'right' });
   assert.match(login.headers.get('set-cookie'), /HttpOnly; SameSite=Lax/);
+  const https = await call('/api/login', { password: 'right' }, { 'x-forwarded-proto': 'https' });
+  assert.match(https.headers.get('set-cookie'), /; Secure/);
   for (const bad of [{ budget: 5 }, { budget: '100000' }, { targetRoas: 99 }, { product: 'x' }, { market: 'x' }, { occasion: '' }, { notes: 'x'.repeat(601) }]) {
     assert.equal((await call('/api/runs', { ...brief, ...bad })).status, 400, JSON.stringify(bad));
   }

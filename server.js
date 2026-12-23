@@ -2,11 +2,16 @@ import { createApp } from './server/app.js';
 import { createLlm } from './server/llm.js';
 import { memoryStore, mysqlStore } from './server/store.js';
 
-const { DEEPINFRA_API_KEY, APP_PASSWORD, SESSION_SECRET, DATABASE_URL, DATABASE_TLS, PORT = 3000, NODE_ENV } = process.env;
+const { DEEPINFRA_API_KEY, APP_PASSWORD, SESSION_SECRET, DATABASE_URL, DATABASE_TLS, PORT = 3000 } = process.env;
 
 const missing = Object.entries({ DEEPINFRA_API_KEY, APP_PASSWORD, SESSION_SECRET }).filter(([, v]) => !v?.trim()).map(([k]) => k);
 if (missing.length) {
   console.error(`Not started. Missing settings: ${missing.join(', ')}`);
+  process.exit(1);
+}
+
+if (DATABASE_URL && !URL.canParse(DATABASE_URL)) {
+  console.error('Not started. DATABASE_URL is not a valid address. Encode special characters in the password, such as # as %23.');
   process.exit(1);
 }
 
@@ -33,7 +38,6 @@ for (let attempt = 1; ; attempt += 1) {
 
 const app = createApp({
   store, llm: createLlm({ apiKey: DEEPINFRA_API_KEY.trim() }), password: APP_PASSWORD.trim(), secret: SESSION_SECRET.trim(),
-  secure: NODE_ENV === 'production',
 });
 const server = app.listen(PORT, () => console.log(`Listening on ${PORT} (${store.kind})`));
 

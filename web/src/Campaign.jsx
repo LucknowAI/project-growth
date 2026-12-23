@@ -225,7 +225,7 @@ function Question({ run, skew, refresh }) {
   };
   return (
     <form className="question" onSubmit={(e) => { e.preventDefault(); send(answers); }}>
-      <header><h2>The Lead needs some information</h2>{left != null && <span>Continues in {duration(left)}</span>}</header>
+      <header><h2>The Lead needs some information</h2>{left != null && <span>{run.status === 'paused' ? 'Paused' : `Continues in ${duration(left)}`}</span>}</header>
       <div className="question-body">
         {items.map((q, i) => (
           <fieldset key={q.text}>

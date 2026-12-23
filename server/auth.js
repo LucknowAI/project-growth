@@ -3,7 +3,7 @@ import { createHmac, createHash, timingSafeEqual } from 'node:crypto';
 const COOKIE = 'session';
 const WEEK = 7 * 24 * 3600 * 1000;
 const WINDOW = 15 * 60000;
-const TRIES = 10;
+const TRIES = 30; // people on one office network share an address
 
 /** One customer usually controls a whole IPv6 /64, so those count as one address. */
 export function addressKey(ip = '') {
@@ -17,7 +17,7 @@ export function addressKey(ip = '') {
 const digest = (text) => createHash('sha256').update(String(text)).digest();
 const same = (a, b) => timingSafeEqual(digest(a), digest(b));
 
-export function createAuth({ password, secret, secure }) {
+export function createAuth({ password, secret }) {
   // Changing the password signs everyone out.
   const sign = (expires) => createHmac('sha256', `${secret}:${password}`).update(String(expires)).digest('base64url');
   const attempts = new Map();
@@ -28,7 +28,7 @@ export function createAuth({ password, secret, secure }) {
     const [expires, signature] = (cookie ?? '').split('.');
     return Boolean(signature) && Number(expires) > Date.now() && same(signature, sign(expires));
   };
-  const cookie = (value, maxAge) => `${COOKIE}=${value}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAge}${secure ? '; Secure' : ''}`;
+  const cookie = (req, value, maxAge) => `${COOKIE}=${value}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAge}${req.secure ? '; Secure' : ''}`;
 
   return {
     valid,
@@ -46,11 +46,11 @@ export function createAuth({ password, secret, secure }) {
         return res.status(401).json({ error: 'That password is not right.' });
       }
       const expires = Date.now() + WEEK;
-      res.setHeader('Set-Cookie', cookie(`${expires}.${sign(expires)}`, WEEK / 1000));
+      res.setHeader('Set-Cookie', cookie(req, `${expires}.${sign(expires)}`, WEEK / 1000));
       return res.json({ ok: true });
     },
     logout(req, res) {
-      res.setHeader('Set-Cookie', cookie('', 0));
+      res.setHeader('Set-Cookie', cookie(req, '', 0));
       res.json({ ok: true });
     },
   };
