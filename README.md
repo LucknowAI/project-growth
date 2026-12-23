@@ -1,6 +1,6 @@
 # Growth
 
-Growth is a working prototype of a marketing team made of AI agents. You give it an occasion, a budget and a sales target. The agents study the market, write the ads, criticise each other's work, choose what to run, and use the results to plan a second round.
+Growth is a working prototype of a marketing team made of AI agents. You give it an occasion, a budget and a sales target. The agents study competitor messages and past sales, write the ads, criticise each other's work, choose what to run, and use the results to plan a second round.
 
 ![A campaign on day 4, with the team on the left, their conversation in the middle and the ads on the right](docs/screenshots/campaign.png)
 
