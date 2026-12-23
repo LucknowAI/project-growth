@@ -1,0 +1,44 @@
+{
+  "name": "Sohra Perfumes",
+  "market": "India",
+  "currency": "INR",
+  "positioning": "Indian fragrance deserves the same regard as French perfume.",
+  "tone": ["warm", "confident", "plain-spoken"],
+  "facts": [
+    { "id": "B1", "text": "Made in India" },
+    { "id": "B2", "text": "Built around Indian ingredients" },
+    { "id": "B3", "text": "Every bottle is 50 ml" },
+    { "id": "B4", "text": "Every bottle comes in a gift box" },
+    { "id": "B5", "text": "Sold online, shipped across India" }
+  ],
+  "products": [
+    {
+      "id": "mogra", "name": "Mogra Evening", "price": 1299,
+      "description": "A soft floral built on jasmine picked at dusk.",
+      "notes": ["jasmine", "mogra", "green tea", "white musk", "musk"],
+      "facts": [
+        { "id": "M1", "text": "Notes of mogra (jasmine), green tea and white musk" },
+        { "id": "M2", "text": "Priced at ₹1,299" }
+      ]
+    },
+    {
+      "id": "khus", "name": "Khus Monsoon", "price": 1499,
+      "description": "Vetiver and wet earth, like the first rain of June.",
+      "notes": ["vetiver", "khus", "wet earth", "mitti", "petrichor", "lime"],
+      "facts": [
+        { "id": "K1", "text": "Notes of khus (vetiver), wet earth and lime" },
+        { "id": "K2", "text": "Priced at ₹1,499" }
+      ]
+    },
+    {
+      "id": "oudh", "name": "Oudh Rose", "price": 1799,
+      "description": "Warm agarwood with rose and a little saffron.",
+      "notes": ["oud", "oudh", "agarwood", "rose", "saffron", "kesar"],
+      "facts": [
+        { "id": "O1", "text": "Notes of oudh (agarwood), rose and saffron" },
+        { "id": "O2", "text": "Priced at ₹1,799" }
+      ]
+    }
+  ],
+  "never": ["Claims about how long the scent lasts", "Health or mood claims", "Invented reviews, awards or sales numbers", "Discounts or offers", "Naming competitors"]
+}

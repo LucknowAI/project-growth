@@ -1,0 +1,181 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import express from 'express';
+import { z } from 'zod';
+import { AUDIENCES, CREATIVES, LIMITS, MARKETS, MODELS, STYLES, brand, competitors } from './config.js';
+import { Run, STEPS } from './engine.js';
+import { createAuth } from './auth.js';
+
+const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const text = (max) => z.string().trim().max(max);
+
+const newRun = z.object({
+  occasion: text(60).min(2),
+  budget: z.number().int().min(20000).max(1000000),
+  targetRoas: z.number().min(1).max(10),
+  product: z.enum(['all', ...brand.products.map((p) => p.id)]),
+  market: z.enum(MARKETS.map((m) => m.id)),
+  notes: text(600).default(''),
+});
+const message = z.object({ questionId: z.string().max(64).optional(), answers: z.array(text(400)).max(3).optional(), text: text(600).optional() });
+
+function loadRecorded() {
+  try {
+    const { run, events, images } = JSON.parse(fs.readFileSync(path.join(root, 'data/recorded/run.json'), 'utf8'));
+    return { run: { ...run, id: 'recorded', recorded: true }, events, images };
+  } catch (error) {
+    if (error.code !== 'ENOENT') console.error(`[recorded] ${error.message}`);
+    return null;
+  }
+}
+
+export function createApp({ store, llm, password, secret, secure = false, runOptions = {} }) {
+  const app = express();
+  const auth = createAuth({ password, secret, secure });
+  const recorded = loadRecorded();
+  let active = null;
+  let starting = false;
+
+  app.disable('x-powered-by');
+  app.set('trust proxy', 1);
+  app.use((req, res, next) => {
+    res.set({
+      'Content-Security-Policy': "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
+      'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'same-origin', 'X-Robots-Tag': 'noindex',
+    });
+    next();
+  });
+  app.use(express.json({ limit: '20kb' }));
+
+  app.get('/healthz', async (req, res) => {
+    try {
+      await store.ping();
+      res.json({ ok: true });
+    } catch (error) {
+      console.error(`[health] ${error.message}`);
+      res.status(503).json({ ok: false });
+    }
+  });
+
+  const api = express.Router();
+  api.use((req, res, next) => { res.set('Cache-Control', 'no-store'); next(); });
+  // JSON only, so another site cannot post a plain form with the user's cookie.
+  api.use((req, res, next) => (req.method === 'POST' && !req.is('application/json') ? res.status(415).json({ error: 'Send JSON.' }) : next()));
+  api.post('/login', auth.login);
+  api.post('/logout', auth.logout);
+  api.use(auth.require);
+
+  const lookup = async (id) => {
+    if (id === 'recorded') return recorded?.run ?? null;
+    return active?.id === id ? active.snapshot() : store.getRun(id);
+  };
+  const parse = (schema, req, res) => {
+    const result = schema.safeParse(req.body ?? {});
+    if (result.success) return result.data;
+    const issue = result.error.issues[0];
+    res.status(400).json({ error: `Check ${issue.path[0] ?? 'the form'}: ${issue.message}` });
+    return null;
+  };
+
+  api.get('/meta', (req, res) => res.json({
+    brand, competitors, audiences: AUDIENCES, styles: STYLES.map(({ id, name }) => ({ id, name })), markets: MARKETS.map(({ id, name }) => ({ id, name })), steps: STEPS,
+    creatives: CREATIVES.map((c) => ({ id: c.id, name: c.style.name, model: MODELS[c.role].model })),
+    models: Object.fromEntries(['lead', 'researcher', 'analyst', 'critic', 'panel'].map((r) => [r, MODELS[r].model])),
+    historySaved: store.kind === 'mysql', limits: LIMITS,
+  }));
+
+  api.get('/runs', async (req, res) => {
+    const runs = await store.listRuns();
+    const rows = active ? [active.snapshot(), ...runs.filter((r) => r.id !== active.id)] : runs;
+    res.json({
+      runs: [...rows, ...(recorded ? [recorded.run] : [])].map(({ id, brief, status, round, step, totals, startedAt, endedAt, result, recorded: isRecorded }) => ({
+        id, brief, status, round, step, totals, startedAt, endedAt, comparison: result?.comparison ?? null, recorded: isRecorded ?? false,
+      })),
+    });
+  });
+
+  api.post('/runs', async (req, res) => {
+    const brief = parse(newRun, req, res);
+    if (!brief) return;
+    if (active || starting) return void res.status(409).json({ error: 'Another campaign is running. Stop it or wait for it to finish.' });
+    starting = true; // set before the first await, so two requests cannot both start a run
+    try {
+      if (await store.countRunsSince(Date.now() - 24 * 3600 * 1000) >= LIMITS.runsPerDay) {
+        return void res.status(429).json({ error: `The limit of ${LIMITS.runsPerDay} campaigns in 24 hours has been reached.` });
+      }
+      const lessons = (await store.listLessons(brief.market)).slice(0, 12).map(({ check, ...lesson }) => lesson); // agents never see the check
+      const run = new Run({ brief, llm, store, lessons, ...runOptions });
+      active = run;
+      run.start().catch((error) => console.error('[run]', error)).finally(() => { if (active === run) active = null; });
+      res.status(201).json({ id: run.id });
+    } finally {
+      starting = false;
+    }
+  });
+
+  api.get('/runs/:id', async (req, res) => {
+    const run = await lookup(req.params.id);
+    if (!run) return res.status(404).json({ error: 'Campaign not found.' });
+    const after = Math.max(0, Number.parseInt(req.query.after, 10) || 0);
+    let events;
+    if (run.recorded) events = recorded.events.filter((e) => e.seq > after);
+    else if (active?.id === run.id) events = active.events.filter((e) => e.seq > after);
+    else events = await store.getEvents(run.id, after);
+    return res.json({ run, events, now: Date.now() });
+  });
+
+  api.get('/runs/:id/ads/:adId/image', async (req, res) => {
+    const { id, adId } = req.params;
+    if (id === 'recorded') {
+      const file = recorded?.images?.[adId];
+      return file ? res.set('Cache-Control', 'private, max-age=86400').sendFile(path.join(root, 'data/recorded', path.basename(file))) : res.sendStatus(404);
+    }
+    const image = await store.getImage(id, adId);
+    if (!image) return res.sendStatus(404);
+    return res.set('Cache-Control', 'private, max-age=86400').type(image.type).send(image.bytes);
+  });
+  api.get('/products/:id/image', (req, res) => {
+    if (!brand.products.some((p) => p.id === req.params.id)) return res.sendStatus(404);
+    return res.set('Cache-Control', 'private, max-age=86400').sendFile(path.join(root, 'data/products', `${req.params.id}.jpg`));
+  });
+
+  const live = (req, res) => {
+    if (active?.id === req.params.id) return active;
+    res.status(409).json({ error: 'This campaign is no longer running.' });
+    return null;
+  };
+  for (const action of ['pause', 'resume', 'stop']) {
+    api.post(`/runs/:id/${action}`, (req, res) => {
+      const run = live(req, res);
+      if (!run) return;
+      run[action]();
+      res.json({ ok: true });
+    });
+  }
+  api.post('/runs/:id/messages', (req, res) => {
+    const body = parse(message, req, res);
+    const run = body && live(req, res);
+    if (!run) return;
+    if (!run.receive(body)) return void res.status(400).json({ error: 'Nothing to send, or that question has closed.' });
+    res.json({ ok: true });
+  });
+
+  api.get('/lessons', async (req, res) => res.json({ lessons: await store.listLessons() }));
+  api.use((req, res) => res.status(404).json({ error: 'Not found.' }));
+  app.use('/api', api);
+
+  const dist = path.join(root, 'dist');
+  app.use(express.static(dist, { index: false, setHeaders: (res, file) => { if (file.includes(`${path.sep}assets${path.sep}`)) res.set('Cache-Control', 'public, max-age=31536000, immutable'); } }));
+  app.get('/{*path}', (req, res) => res.set('Cache-Control', 'no-cache').sendFile(path.join(dist, 'index.html')));
+
+  app.use((error, req, res, next) => { // eslint-disable-line no-unused-vars
+    const bad = error.type === 'entity.parse.failed' || error.type === 'entity.too.large';
+    if (!bad) console.error(`[http] ${req.method} ${req.path}:`, error);
+    if (res.headersSent) return res.end();
+    return res.status(bad ? 400 : 500).json({ error: bad ? 'That request could not be read.' : 'Something went wrong. Try again.' });
+  });
+
+  app.locals.stopActive = async () => { if (active) { active.stop(); await store.flush(); } };
+  return app;
+}

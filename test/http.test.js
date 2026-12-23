@@ -1,0 +1,57 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createApp } from '../server/app.js';
+import { memoryStore } from '../server/store.js';
+import { stubLlm } from './stub.js';
+
+const brief = { occasion: 'Diwali', budget: 100000, targetRoas: 2.5, product: 'all', market: 'market-1' };
+async function serve(t, options = {}) {
+  const app = createApp({ store: memoryStore(), llm: stubLlm({ questions: 1 }), password: 'right', secret: 's', runOptions: { dayMs: 1 }, ...options });
+  const server = await new Promise((resolve) => { const s = app.listen(0, () => resolve(s)); });
+  t.after(() => { server.close(); server.closeAllConnections(); });
+  const base = `http://127.0.0.1:${server.address().port}`;
+  let cookie = '';
+  const call = async (path, body, headers = {}) => {
+    const response = await fetch(base + path, body === undefined ? { headers: { cookie } } : { method: 'POST', headers: { cookie, 'content-type': 'application/json', ...headers }, body: JSON.stringify(body) });
+    if (response.headers.get('set-cookie')) cookie = response.headers.get('set-cookie').split(';')[0];
+    return { status: response.status, body: await response.json().catch(() => null), headers: response.headers };
+  };
+  return { call, setCookie: (c) => { cookie = c; } };
+}
+
+test('nothing is readable without the password, and guesses are limited', async (t) => {
+  const { call, setCookie } = await serve(t);
+  for (const path of ['/api/runs', '/api/meta', '/api/lessons', '/api/runs/recorded', '/api/products/mogra/image']) assert.equal((await call(path)).status, 401, path);
+  assert.equal((await call('/api/runs', brief)).status, 401);
+  setCookie(`session=${Date.now() + 1e6}.forged`);
+  assert.equal((await call('/api/runs')).status, 401);
+  assert.equal((await call('/api/login', { password: ['right'] })).status, 401);
+  for (let i = 0; i < 9; i += 1) await call('/api/login', { password: 'wrong' });
+  assert.equal((await call('/api/login', { password: 'right' })).status, 429);
+});
+
+test('a campaign can be started, answered, read and is limited to one at a time', async (t) => {
+  const { call } = await serve(t);
+  const login = await call('/api/login', { password: 'right' });
+  assert.match(login.headers.get('set-cookie'), /HttpOnly; SameSite=Lax/);
+  for (const bad of [{ budget: 5 }, { budget: '100000' }, { targetRoas: 99 }, { product: 'x' }, { market: 'x' }, { occasion: '' }, { notes: 'x'.repeat(601) }]) {
+    assert.equal((await call('/api/runs', { ...brief, ...bad })).status, 400, JSON.stringify(bad));
+  }
+  assert.equal((await call('/api/runs', brief, { 'content-type': 'text/plain' })).status, 415);
+  const both = await Promise.all([call('/api/runs', brief), call('/api/runs', brief)]);
+  assert.deepEqual(both.map((r) => r.status).sort(), [201, 409]);
+  const { id } = both.find((r) => r.status === 201).body;
+  let state;
+  for (let i = 0; i < 100 && !state?.run.question; i += 1) { state = (await call(`/api/runs/${id}`)).body; await new Promise((r) => { setTimeout(r, 10); }); }
+  assert.equal((await call(`/api/runs/${id}/messages`, { questionId: 'old', answers: ['x'] })).status, 400);
+  assert.equal((await call(`/api/runs/${id}/messages`, { questionId: state.run.question.id, answers: ['Students'] })).status, 200);
+  for (let i = 0; i < 300 && state.run.status !== 'done'; i += 1) { state = (await call(`/api/runs/${id}`)).body; await new Promise((r) => { setTimeout(r, 10); }); }
+  assert.equal(state.run.status, 'done');
+  assert.equal(state.run.seed, undefined);
+  const last = state.events.at(-1).seq;
+  assert.equal((await call(`/api/runs/${id}?after=${last}`)).body.events.length, 0);
+  assert.equal((await call(`/api/runs/${id}/ads/${state.run.ads[0].id}/image`)).status, 200);
+  assert.equal((await call(`/api/runs/${id}/pause`, {})).status, 409);
+  assert.equal((await call('/api/runs/none')).status, 404);
+  assert.equal((await call('/api/lessons')).body.lessons.length, 1);
+});

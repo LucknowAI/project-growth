@@ -1,0 +1,39 @@
+import { createApp } from './server/app.js';
+import { createLlm } from './server/llm.js';
+import { memoryStore, mysqlStore } from './server/store.js';
+
+const { DEEPINFRA_API_KEY, APP_PASSWORD, SESSION_SECRET, DATABASE_URL, PORT = 3000, NODE_ENV } = process.env;
+
+const missing = Object.entries({ DEEPINFRA_API_KEY, APP_PASSWORD, SESSION_SECRET }).filter(([, v]) => !v?.trim()).map(([k]) => k);
+if (missing.length) {
+  console.error(`Not started. Missing settings: ${missing.join(', ')}`);
+  process.exit(1);
+}
+
+const store = DATABASE_URL ? mysqlStore(DATABASE_URL) : memoryStore();
+if (store.kind === 'memory') console.warn('DATABASE_URL is not set. Campaigns and lessons will be lost when the app restarts.');
+
+for (let attempt = 1; ; attempt += 1) {
+  try {
+    await store.init();
+    break;
+  } catch (error) {
+    console.error(`Database not ready (attempt ${attempt} of 5): ${error.message}`);
+    if (attempt === 5) process.exit(1);
+    await new Promise((resolve) => { setTimeout(resolve, attempt * 1000); });
+  }
+}
+
+const app = createApp({
+  store, llm: createLlm({ apiKey: DEEPINFRA_API_KEY.trim() }), password: APP_PASSWORD.trim(), secret: SESSION_SECRET.trim(),
+  secure: NODE_ENV === 'production',
+});
+const server = app.listen(PORT, () => console.log(`Listening on ${PORT} (${store.kind})`));
+
+for (const signal of ['SIGTERM', 'SIGINT']) {
+  process.on(signal, async () => {
+    await app.locals.stopActive();
+    server.close(() => process.exit(0));
+    setTimeout(() => process.exit(0), 3000).unref();
+  });
+}
