@@ -23,6 +23,7 @@ export class Run {
     this.memory = [];
     this.events = [];
     this.images = [];
+    this.costs = {};
     this.rounds = [];
     this.startedAt = Date.now();
     this.paused = false;
@@ -55,6 +56,12 @@ export class Run {
       this.memory.push(`${agent}${extra.to ? ` to ${extra.to}` : ''}: ${event.text}`);
     }
     return event;
+  }
+
+  /** Adds up AI cost in dollars, by role, so expensive parts are easy to spot. */
+  spend(role, dollars) {
+    this.view.cost += dollars;
+    this.costs[role] = (this.costs[role] ?? 0) + dollars;
   }
 
   step(name) {
@@ -103,12 +110,12 @@ export class Run {
     this.view.team[id] = { status: 'working', task };
     try {
       const { data, cost, model } = await Promise.race([this.llm.chat(role, { ...request, signal: this.cancel.signal }), this.aborted]);
-      this.view.cost += cost;
+      this.spend(role, cost);
       this.busy[id] -= 1;
       this.view.team[id] = { status: this.busy[id] ? 'working' : 'done', task, model };
       return data;
     } catch (error) {
-      this.view.cost += error.cost ?? 0;
+      this.spend(role, error.cost ?? 0);
       this.busy[id] -= 1;
       this.view.team[id] = { status: 'failed', task };
       throw error;
@@ -209,6 +216,8 @@ export class Run {
     for (const member of Object.values(this.view.team)) if (member.status === 'working') member.status = 'idle';
     this.view.question = null;
     this.endedAt = Date.now();
+    const parts = Object.entries(this.costs).sort((a, b) => b[1] - a[1]).map(([role, dollars]) => `${role} ${dollars.toFixed(3)}`);
+    console.log(`[run ${this.id}] ${this.view.status}, AI cost $${this.view.cost.toFixed(3)}: ${parts.join(', ')}`);
     this.save();
     await this.store.flush();
   }
@@ -323,7 +332,7 @@ export class Run {
     })();
     // Used by the simulator only. It must not appear in events, memory or the view.
     const wording = this.llm.chat('wording', { ...ask.scoreWording({ ideas }), signal: this.cancel.signal }).then(({ data, cost }) => {
-      this.view.cost += cost;
+      this.spend('wording', cost);
       for (const s of data.scores) { const idea = ideas.find((i) => i.id === s.id); if (idea) idea.wording = Math.max(1, Math.min(10, s.score)); }
     }).catch((error) => console.error(`[run ${this.id}] wording: ${error.message}`));
     await Promise.race([Promise.all([...panel, critic, wording]), this.aborted]);
@@ -490,7 +499,7 @@ export class Run {
       );
       if (picture) {
         await this.store.saveImage(this.id, ad.id, picture);
-        this.view.cost += picture.cost;
+        this.spend('images', picture.cost);
       }
       ad.image = picture ? 'ready' : 'fallback';
     } catch (error) {

@@ -17,20 +17,25 @@ export const STYLES = [
 export const styleName = (id) => STYLES.find((s) => s.id === id)?.name ?? id;
 
 // Model, temperature and reasoning effort for each role. Change a role here.
-const GLM = 'zai-org/GLM-5.3';
-const KIMI = 'moonshotai/Kimi-K3.1-Pro';
+// Chosen for cost: every model here is under $0.50 per million input tokens and $1.20 per million output tokens.
+const GLM = 'zai-org/GLM-5.3-Flash';
 const DEEPSEEK = 'deepseek-ai/DeepSeek-V4.1-Flash-1214';
+const MIMO = 'XiaomiMiMo/MiMo-V2.6-Pro';
 export const MODELS = {
-  lead: { model: 'Qwen/Qwen4-Max', backup: GLM, temperature: 0.3, effort: 'low' },
-  researcher: { model: DEEPSEEK, backup: 'tencent/Hy4', temperature: 0.3, effort: 'low' },
-  analyst: { model: DEEPSEEK, backup: 'Qwen/Qwen4-Max', temperature: 0.2, effort: 'low' },
-  critic: { model: DEEPSEEK, backup: 'Qwen/Qwen4-Max', temperature: 0.4, effort: 'low' },
-  panel: { model: 'tencent/Hy4', backup: DEEPSEEK, temperature: 0.8, effort: 'none' },
-  creativeA: { model: GLM, backup: KIMI, temperature: 0.9, effort: 'low' },
-  creativeB: { model: KIMI, backup: GLM, temperature: 0.9, effort: 'low' },
+  lead: { model: DEEPSEEK, backup: GLM, temperature: 0.3, effort: 'low' },
+  researcher: { model: DEEPSEEK, backup: GLM, temperature: 0.3, effort: 'low' },
+  analyst: { model: DEEPSEEK, backup: GLM, temperature: 0.2, effort: 'low' },
+  critic: { model: MIMO, backup: DEEPSEEK, temperature: 0.4, effort: 'low' },
+  panel: { model: 'tencent/Hy4-flash', backup: DEEPSEEK, temperature: 0.8, effort: 'none' },
+  creativeA: { model: GLM, backup: DEEPSEEK, temperature: 0.9, effort: 'low' },
+  creativeB: { model: DEEPSEEK, backup: GLM, temperature: 0.9, effort: 'low' },
   wording: { model: 'MiniMaxAI/MiniMax-M3', backup: 'google/gemma-4-31B-it-turbo', temperature: 0, effort: 'none' },
 };
-export const IMAGE_MODELS = ['google/nano-banana-2-lite', 'black-forest-labs/FLUX-2-klein-9b'];
+// Tried in order. cost is DeepInfra's price per image in dollars.
+export const IMAGE_MODELS = [
+  { model: 'black-forest-labs/FLUX-2-klein-9b', cost: 0.015 },
+  { model: 'google/nano-banana-2-lite', cost: 0.034 },
+];
 
 export const CREATIVES = STYLES.map((style, i) => ({ id: `creative-${i + 1}`, style, role: i < 4 ? 'creativeA' : 'creativeB' }));
 
@@ -47,4 +52,4 @@ export const MARKETS = [
   { id: 'market-3', name: 'Market 3', seed: 4303 },
 ];
 
-export const LIMITS = { runsPerDay: 20, maxAdShare: 0.5, minSpendToStop: 2000, earlyPurchases: 8, leadQuestions: 4, runCost: 2, userMessages: 30 };
+export const LIMITS = { runsPerDay: 20, maxAdShare: 0.5, minSpendToStop: 2000, earlyPurchases: 8, leadQuestions: 4, runCost: 0.75, userMessages: 30 };

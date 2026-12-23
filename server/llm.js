@@ -70,7 +70,7 @@ export function createLlm({ apiKey, fetchImpl = fetch, timeoutMs = 45000 }) {
 
     /** An ad image built around the product's reference picture. */
     async image(prompt, reference, signal) {
-      for (const model of IMAGE_MODELS) {
+      for (const { model, cost } of IMAGE_MODELS) {
         try {
           const form = new FormData();
           form.set('image', new Blob([reference], { type: 'image/jpeg' }), 'product.jpg');
@@ -79,7 +79,7 @@ export function createLlm({ apiKey, fetchImpl = fetch, timeoutMs = 45000 }) {
           if (!response.ok) throw failure(response.status);
           const bytes = Buffer.from((await response.json()).data[0].b64_json, 'base64');
           if (bytes.length < 1000) throw new Error('empty image');
-          return { bytes, type: bytes[0] === 0x89 ? 'image/png' : 'image/jpeg', cost: 0.034 };
+          return { bytes, type: bytes[0] === 0x89 ? 'image/png' : 'image/jpeg', cost };
         } catch (error) {
           console.warn(`[image] ${model} failed: ${error.message}`);
           if (error.account || signal?.aborted) break;
