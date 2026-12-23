@@ -3,7 +3,7 @@ import { MODELS, IMAGE_MODELS } from './config.js';
 
 const BASE = 'https://api.deepinfra.com/v1';
 // Trying again cannot fix these, and the person running the campaign needs to know which it is.
-const ACCOUNT = { 401: 'DeepInfra rejected the API key.', 402: 'The DeepInfra account is out of credit.' };
+const ACCOUNT = { 401: 'DeepInfra rejected the API key. Correct it and restart the app.', 402: 'The DeepInfra account is out of credit. Add credit, then resume.' };
 const failure = (status) => Object.assign(new Error(`HTTP ${status}`), { account: ACCOUNT[status] });
 
 function parseJson(text) {

@@ -14,6 +14,7 @@ export function Campaign({ id }) {
   const [panel, setPanel] = useState(null);
   const [failure, setFailure] = useState('');
   const [busy, setBusy] = useState(false);
+  const [stopping, setStopping] = useState(false);
   useEffect(() => { if (run) document.title = `${run.brief.occasion} · Growth`; }, [run?.brief.occasion]);
   if (!run) return error ? <Problem error={error} retry={error.status === 404 ? null : refresh} /> : <Loading />;
 
@@ -27,7 +28,6 @@ export function Campaign({ id }) {
     await refresh();
     setBusy(false);
   };
-  const stop = () => window.confirm('Stop this campaign? It can’t be restarted.') && act('stop');
   const tabs = [['live', 'Activity'], ['ads', `Ads${run.ads.length ? ` (${run.ads.length})` : ''}`], ...(finished ? [['results', 'Results']] : [])];
 
   return (
@@ -38,10 +38,17 @@ export function Campaign({ id }) {
           <h1>{run.brief.occasion}</h1>
           <span className="tags"><Status run={run} /><Tag>Simulated data</Tag>{run.recorded && <Tag>Recorded</Tag>}</span>
         </div>
-        {active && (
+        {active && stopping && (
+          <div className="actions" role="group" aria-label="Stop campaign">
+            <span>Stop for good?</span>
+            <Button kind="danger" busy={busy} autoFocus onClick={() => act('stop').then(() => setStopping(false))}>Stop campaign</Button>
+            <Button onClick={() => setStopping(false)}>Keep running</Button>
+          </div>
+        )}
+        {active && !stopping && (
           <div className="actions">
             {run.status === 'paused' ? <Button kind="primary" icon={Play} busy={busy} onClick={() => act('resume')}>Resume</Button> : <Button icon={Pause} busy={busy} onClick={() => act('pause')}>Pause</Button>}
-            <Button icon={Square} busy={busy} onClick={stop}>Stop</Button>
+            <Button icon={Square} busy={busy} onClick={() => setStopping(true)}>Stop</Button>
           </div>
         )}
       </header>

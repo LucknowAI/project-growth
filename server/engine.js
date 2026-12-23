@@ -144,7 +144,7 @@ export class Run {
         console.error(`[run ${this.id}] ${id}: ${error.message}`);
         // Without credit every agent fails, so wait for a fix instead of carrying on without them.
         if (!error.account) return null;
-        await this.hold(`${error.account} Fix this, then resume.`);
+        await this.hold(error.account);
       }
     }
   }

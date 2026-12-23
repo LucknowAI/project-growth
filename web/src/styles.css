@@ -74,6 +74,8 @@ button:disabled { cursor: default; }
 .button:active:not(:disabled) { background: #e9eaee; }
 .button.primary { background: var(--ink); border-color: var(--ink); color: #fff; }
 .button.primary:hover:not(:disabled) { background: #30343c; }
+.button.danger { background: var(--bad); border-color: var(--bad); color: #fff; }
+.button.danger:hover:not(:disabled) { background: #9a2525; }
 .button:disabled { opacity: 0.45; }
 .icon-button { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 7px; color: var(--muted); transition: background 150ms, color 150ms; }
 .icon-button:hover:not(:disabled) { background: #e9eaee; color: var(--ink); }
