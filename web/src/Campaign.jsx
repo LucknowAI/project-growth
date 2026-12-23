@@ -36,7 +36,7 @@ export function Campaign({ id }) {
         <div>
           <nav className="crumbs" aria-label="Breadcrumb"><Link to="/">Campaigns</Link><ChevronRight size={14} aria-hidden /></nav>
           <h1>{run.brief.occasion}</h1>
-          <span className="tags"><Status run={run} /><Tag>Simulated data</Tag>{run.recorded && <Tag>Recorded</Tag>}</span>
+          <span className="tags"><Status run={run} />{run.recorded && <Tag>Recorded</Tag>}</span>
         </div>
         {active && stopping && (
           <div className="actions" role="group" aria-label="Stop campaign">
@@ -90,7 +90,7 @@ function Goal({ run }) {
         <dd><Figure>{rupees(totals.spend)}</Figure><span>of {rupees(brief.budget)}</span></dd>
         <div className="bar" role="img" aria-label={`${percent(spent)} of budget spent`}><i className="neutral" style={{ width: `${spent * 100}%` }} /></div>
       </div>
-      <div><dt>Sales</dt><dd><Figure>{started ? rupees(totals.value) : '–'}</Figure>{started && <span>{count(totals.purchases)} orders</span>}</dd></div>
+      <div><dt>Simulated sales</dt><dd><Figure>{started ? rupees(totals.value) : '–'}</Figure>{started && <span>{count(totals.purchases)} orders</span>}</dd></div>
       <div><dt title="Customer acquisition cost">CAC</dt><dd><Figure>{rupees(totals.cac)}</Figure>{totals.cac != null && <span>per new customer</span>}</dd></div>
       <div><dt>Day</dt><dd><Figure>{run.day ? (run.round - 1) * 7 + run.day : (run.round - 1) * 7 || '–'}</Figure><span>of 14</span></dd></div>
     </dl>
