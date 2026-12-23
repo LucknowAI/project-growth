@@ -1,2471 +1,1330 @@
 {
  "run": {
-  "id": "a551d612-48f9-4400-91ac-27cad213a7bf",
-  "brief": {
-   "occasion": "Valentine’s Day",
-   "budget": 100000,
-   "targetRoas": 2.5,
-   "product": "all",
-   "market": "market-2",
-   "notes": ""
-  },
-  "startedAt": 1798018850152,
-  "endedAt": 1798019491690,
-  "status": "done",
-  "step": "Learn",
-  "round": 2,
-  "day": 7,
-  "team": {
-   "lead": {
-    "status": "done",
-    "task": "Saving lessons",
-    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214"
-   },
-   "researcher": {
-    "status": "done",
-    "task": "Reading competitor ads",
-    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214"
-   },
-   "analyst": {
-    "status": "done",
-    "task": "Drawing lessons",
-    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214"
-   },
-   "creative-1": {
-    "status": "done",
-    "task": "Writing two ideas",
-    "model": "zai-org/GLM-5.3-Flash"
-   },
-   "creative-2": {
-    "status": "done",
-    "task": "Writing two ideas",
-    "model": "zai-org/GLM-5.3-Flash"
-   },
-   "creative-3": {
-    "status": "done",
-    "task": "Writing two ideas",
-    "model": "zai-org/GLM-5.3-Flash"
-   },
-   "creative-4": {
-    "status": "done",
-    "task": "Writing two ideas",
-    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214"
-   },
-   "creative-5": {
-    "status": "done",
-    "task": "Writing two ideas",
-    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214"
-   },
-   "critic": {
-    "status": "done",
-    "task": "Testing the plan",
-    "model": "XiaomiMiMo/MiMo-V2.6-Pro"
-   },
-   "panel": {
-    "status": "done",
-    "task": "Reacting to ideas",
-    "model": "tencent/Hy4-flash"
-   }
-  },
   "ads": [
    {
-    "id": "R1-07",
-    "letter": "A",
-    "round": 1,
-    "keptFrom": null,
-    "ideaId": "R1-07",
-    "reason": "Strongest record: 29 purchases at 5.2x, and the gift box makes it usable for Valentine's.",
-    "style": "pride",
-    "creative": "creative-4",
-    "headline": "June rain, wrapped for them",
-    "text": "Khus Monsoon: khus, wet earth, lime. Made in India, in a gift box. ₹1,499.",
-    "product": "khus",
-    "audience": "18-24",
-    "scene": "On a worn wooden windowsill in a Pune flat, the Khus Monsoon bottle sits beside a clay pot of wet soil and a lime half, rain streaking the glass behind.",
-    "image": "none",
-    "imageOf": "R1-07",
-    "status": "ended",
-    "share": 0.5,
-    "chance": 0.5126666666666667,
+    "id": "R1-06",
     "days": [
      {
       "day": 1,
       "spend": 1429,
-      "impressions": 5293,
-      "clicks": 165,
-      "purchases": 4,
-      "value": 5996
+      "value": 2598,
+      "clicks": 124,
+      "purchases": 2,
+      "impressions": 5293
      },
      {
       "day": 2,
       "spend": 1430,
-      "impressions": 5296,
-      "clicks": 136,
-      "purchases": 5,
-      "value": 7495
+      "value": 3897,
+      "clicks": 117,
+      "purchases": 3,
+      "impressions": 5296
      },
      {
       "day": 3,
-      "spend": 2857,
-      "impressions": 10581,
-      "clicks": 253,
-      "purchases": 3,
-      "value": 4497
-     },
-     {
-      "day": 4,
-      "spend": 2857,
-      "impressions": 10581,
-      "clicks": 282,
-      "purchases": 6,
-      "value": 8994
-     },
-     {
-      "day": 5,
-      "spend": 2857,
-      "impressions": 10581,
-      "clicks": 241,
-      "purchases": 1,
-      "value": 1499
-     },
-     {
-      "day": 6,
-      "spend": 2857,
-      "impressions": 10581,
-      "clicks": 258,
-      "purchases": 5,
-      "value": 7495
-     },
-     {
-      "day": 7,
-      "spend": 2857,
-      "impressions": 10581,
-      "clicks": 296,
-      "purchases": 8,
-      "value": 11992
-     }
-    ],
-    "seen": 63494,
-    "metrics": {
-     "spend": 17144,
-     "impressions": 63494,
-     "clicks": 1631,
-     "purchases": 32,
-     "value": 47968,
-     "roas": 2.7979468035464303,
-     "cac": 535.75,
-     "ctr": 0.025687466532270765,
-     "cpc": 10.511342734518701
-    },
-    "frequency": 1.448787861255369
-   },
-   {
-    "id": "R1-08",
-    "letter": "B",
-    "round": 1,
-    "keptFrom": null,
-    "ideaId": "R1-08",
-    "reason": "18 purchases at 3.2x in the priority 25-34 group, with a gift box and Indian ingredients.",
-    "style": "pride",
-    "creative": "creative-4",
-    "headline": "Saffron and oudh for your person",
-    "text": "Oudh Rose: oudh, rose, saffron. Indian ingredients, 50 ml gift box. ₹1,799.",
-    "product": "oudh",
-    "audience": "25-34",
-    "scene": "A brass tray on a Jaipur terrace at dusk holds the Oudh Rose bottle, a few saffron strands, one rose and a small unlit diya, with carved sandstone arches behind.",
-    "image": "none",
-    "imageOf": "R1-08",
-    "status": "stopped",
-    "share": 0,
-    "chance": null,
-    "days": [
-     {
-      "day": 1,
-      "spend": 1429,
-      "impressions": 5293,
-      "clicks": 75,
-      "purchases": 1,
-      "value": 1799
-     },
-     {
-      "day": 2,
-      "spend": 1428,
-      "impressions": 5289,
-      "clicks": 95,
-      "purchases": 1,
-      "value": 1799
-     },
-     {
-      "day": 3,
-      "spend": 454,
-      "impressions": 1681,
-      "clicks": 21,
-      "purchases": 0,
-      "value": 0
-     },
-     {
-      "day": 4,
-      "spend": 454,
-      "impressions": 1681,
-      "clicks": 23,
-      "purchases": 0,
-      "value": 0
-     }
-    ],
-    "seen": 13944,
-    "metrics": {
-     "spend": 3765,
-     "impressions": 13944,
-     "clicks": 214,
-     "purchases": 2,
-     "value": 3598,
-     "roas": 0.9556440903054448,
-     "cac": 1882.5,
-     "ctr": 0.015347102696500288,
-     "cpc": 17.593457943925234
-    },
-    "frequency": 1.0896804265179851
-   },
-   {
-    "id": "R1-06",
-    "letter": "C",
-    "round": 1,
-    "keptFrom": null,
-    "ideaId": "R1-06",
-    "reason": "17 purchases at 3.0x and the top Panel score at 45+, so it keeps the memory-led angle.",
-    "style": "nostalgia",
-    "creative": "creative-3",
-    "headline": "Monsoon, bottled",
-    "text": "The first rain of June, the smell of wet earth on the school veranda. Khus Monsoon carries vetiver and wet earth, made in India. ₹1,499 online, shipped across India.",
-    "product": "khus",
-    "audience": "45+",
-    "scene": "A Kerala courtyard after rain, terracotta tiles dark and glistening, a brass bucket catching drips from the eaves. The khus bottle rests on a wet windowsill beside a jasmine creeper.",
-    "image": "none",
-    "imageOf": "R1-06",
-    "status": "ended",
-    "share": 0.5,
-    "chance": 0.48733333333333334,
-    "days": [
-     {
-      "day": 1,
-      "spend": 1429,
-      "impressions": 5293,
-      "clicks": 129,
-      "purchases": 3,
-      "value": 4497
-     },
-     {
-      "day": 2,
-      "spend": 1428,
-      "impressions": 5289,
-      "clicks": 127,
-      "purchases": 3,
-      "value": 4497
-     },
-     {
-      "day": 3,
-      "spend": 2098,
-      "impressions": 7770,
-      "clicks": 190,
-      "purchases": 3,
-      "value": 4497
-     },
-     {
-      "day": 4,
-      "spend": 2098,
-      "impressions": 7770,
-      "clicks": 167,
-      "purchases": 7,
-      "value": 10493
-     },
-     {
-      "day": 5,
-      "spend": 2857,
-      "impressions": 10581,
-      "clicks": 259,
-      "purchases": 2,
-      "value": 2998
-     },
-     {
-      "day": 6,
-      "spend": 2857,
-      "impressions": 10581,
-      "clicks": 224,
+      "spend": 2241,
+      "value": 5196,
+      "clicks": 213,
       "purchases": 4,
-      "value": 5996
+      "impressions": 8300
+     },
+     {
+      "day": 4,
+      "spend": 2241,
+      "value": 5196,
+      "clicks": 184,
+      "purchases": 4,
+      "impressions": 8300
+     },
+     {
+      "day": 5,
+      "spend": 2041,
+      "value": 7794,
+      "clicks": 184,
+      "purchases": 6,
+      "impressions": 7559
+     },
+     {
+      "day": 6,
+      "spend": 2041,
+      "value": 5196,
+      "clicks": 144,
+      "purchases": 4,
+      "impressions": 7559
      },
      {
       "day": 7,
-      "spend": 2857,
-      "impressions": 10581,
-      "clicks": 235,
-      "purchases": 7,
-      "value": 10493
+      "spend": 2041,
+      "value": 5196,
+      "clicks": 165,
+      "purchases": 4,
+      "impressions": 7559
      }
     ],
-    "seen": 57865,
+    "seen": 49866,
+    "text": "The kitchen is finally quiet. Mogra and green tea, for the small ritual that waits for you. Made in India, in a gift box. ₹1,299.",
+    "image": "none",
+    "round": 1,
+    "scene": "A small Indian kitchen at night, folded towels on the counter, a mogra perfume bottle beside a steel tumbler of water.",
+    "share": 0.3571390511861601,
+    "style": "ritual",
+    "chance": 0.17733333333333334,
+    "ideaId": "R1-06",
+    "letter": "A",
+    "reason": "Strongest sales record: 26 purchases at 4.0x ROAS, and the panel scored it well with 25-34.",
+    "status": "ended",
+    "imageOf": "R1-06",
     "metrics": {
-     "spend": 15624,
-     "impressions": 57865,
-     "clicks": 1331,
-     "purchases": 29,
-     "value": 43471,
-     "roas": 2.782322068612391,
-     "cac": 538.7586206896551,
-     "ctr": 0.023001814568391947,
-     "cpc": 11.738542449286252
+     "cac": 498.6666666666667,
+     "cpc": 11.904509283819628,
+     "ctr": 0.02268078450246661,
+     "roas": 2.604946524064171,
+     "spend": 13464,
+     "value": 35073,
+     "clicks": 1131,
+     "purchases": 27,
+     "impressions": 49866
     },
-    "frequency": 1.4048791744983178
+    "product": "mogra",
+    "audience": "35-44",
+    "creative": "creative-4",
+    "headline": "Your ten minutes after the dishes",
+    "keptFrom": null,
+    "frequency": 1.3438325940038938
+   },
+   {
+    "id": "R1-09",
+    "days": [
+     {
+      "day": 1,
+      "spend": 1429,
+      "value": 1499,
+      "clicks": 150,
+      "purchases": 1,
+      "impressions": 5293
+     },
+     {
+      "day": 2,
+      "spend": 1428,
+      "value": 2998,
+      "clicks": 148,
+      "purchases": 2,
+      "impressions": 5289
+     },
+     {
+      "day": 3,
+      "spend": 1227,
+      "value": 2998,
+      "clicks": 129,
+      "purchases": 2,
+      "impressions": 4544
+     },
+     {
+      "day": 4,
+      "spend": 1227,
+      "value": 1499,
+      "clicks": 115,
+      "purchases": 1,
+      "impressions": 4544
+     },
+     {
+      "day": 5,
+      "spend": 1009,
+      "value": 5996,
+      "clicks": 104,
+      "purchases": 4,
+      "impressions": 3737
+     },
+     {
+      "day": 6,
+      "spend": 1009,
+      "value": 1499,
+      "clicks": 109,
+      "purchases": 1,
+      "impressions": 3737
+     },
+     {
+      "day": 7,
+      "spend": 1009,
+      "value": 0,
+      "clicks": 102,
+      "purchases": 0,
+      "impressions": 3737
+     }
+    ],
+    "seen": 30881,
+    "text": "You two still talk like the call might drop. Khus Monsoon smells of wet earth and lime, like the June evening you last shared in Pune.",
+    "image": "none",
+    "round": 1,
+    "scene": "A busy Mumbai local train window at dusk, rain-streaked glass, a khus bottle resting on a folded seat, city blur outside.",
+    "share": 0.17659306165452765,
+    "style": "nostalgia",
+    "chance": 0.043333333333333335,
+    "ideaId": "R1-09",
+    "letter": "B",
+    "reason": "Proven Nostalgia 25-34 record: 19 purchases at 3.4x ROAS, matching the target age group.",
+    "status": "ended",
+    "imageOf": "R1-09",
+    "metrics": {
+     "cac": 758,
+     "cpc": 9.72928821470245,
+     "ctr": 0.027751691978886692,
+     "roas": 1.9775725593667544,
+     "spend": 8338,
+     "value": 16489,
+     "clicks": 857,
+     "purchases": 11,
+     "impressions": 30881
+    },
+    "product": "khus",
+    "audience": "25-34",
+    "creative": "creative-3",
+    "headline": "That missed call at 11pm",
+    "keptFrom": null,
+    "frequency": 1.2053926594484987
+   },
+   {
+    "id": "R1-10",
+    "days": [
+     {
+      "day": 1,
+      "spend": 1429,
+      "value": 3897,
+      "clicks": 169,
+      "purchases": 3,
+      "impressions": 5293
+     },
+     {
+      "day": 2,
+      "spend": 1428,
+      "value": 1299,
+      "clicks": 167,
+      "purchases": 1,
+      "impressions": 5289
+     },
+     {
+      "day": 3,
+      "spend": 1536,
+      "value": 6495,
+      "clicks": 175,
+      "purchases": 5,
+      "impressions": 5689
+     },
+     {
+      "day": 4,
+      "spend": 1536,
+      "value": 3897,
+      "clicks": 182,
+      "purchases": 3,
+      "impressions": 5689
+     },
+     {
+      "day": 5,
+      "spend": 2664,
+      "value": 10392,
+      "clicks": 273,
+      "purchases": 8,
+      "impressions": 9867
+     },
+     {
+      "day": 6,
+      "spend": 2664,
+      "value": 11691,
+      "clicks": 296,
+      "purchases": 9,
+      "impressions": 9867
+     },
+     {
+      "day": 7,
+      "spend": 2664,
+      "value": 7794,
+      "clicks": 319,
+      "purchases": 6,
+      "impressions": 9867
+     }
+    ],
+    "seen": 51561,
+    "text": "A terrace, wet clothes on the line, chai going cold. Mogra Evening: jasmine picked at dusk, green tea, white musk. Some evenings stay with you.",
+    "image": "none",
+    "round": 1,
+    "scene": "An old Delhi terrace after rain, drying laundry lines, a steel tumbler of chai, mogra bottle on a ledge beside a potted plant.",
+    "share": 0.4662678871593123,
+    "style": "nostalgia",
+    "chance": 0.7793333333333333,
+    "ideaId": "R1-10",
+    "letter": "C",
+    "reason": "Same proven Nostalgia 25-34 record at 19 purchases and 3.4x ROAS, with the strongest 25-34 panel score.",
+    "status": "ended",
+    "imageOf": "R1-10",
+    "metrics": {
+     "cac": 397.74285714285713,
+     "cpc": 8.805186590765338,
+     "ctr": 0.03066271018793274,
+     "roas": 3.2659291717549026,
+     "spend": 13921,
+     "value": 45465,
+     "clicks": 1581,
+     "purchases": 35,
+     "impressions": 51561
+    },
+    "product": "mogra",
+    "audience": "25-34",
+    "creative": "creative-3",
+    "headline": "The terrace after first rain",
+    "keptFrom": null,
+    "frequency": 1.3566353009857262
    },
    {
     "id": "R1-05",
-    "letter": "D",
-    "round": 1,
-    "keptFrom": null,
-    "ideaId": "R1-05",
-    "reason": "The one new run: style sold 17 at 3.0x at other ages, and it covers 25-34 long-distance gifting with a gift box.",
-    "style": "nostalgia",
-    "creative": "creative-3",
-    "headline": "Two cities, one mogra dusk",
-    "text": "She moved to Pune, you stayed in Lucknow. Same jasmine at dusk, picked in India, bottled here. Send her the other bottle. Mogra Evening, ₹1,299, in a gift box.",
-    "product": "mogra",
-    "audience": "25-34",
-    "scene": "Two windowsills facing each other in one frame: a Pune balcony with hanging jasmine, a Lucknow veranda with a steel tumbler of water. A mogra bottle sits on each sill.",
-    "image": "none",
-    "imageOf": "R1-05",
-    "status": "stopped",
-    "share": 0,
-    "chance": null,
     "days": [
      {
       "day": 1,
       "spend": 1429,
-      "impressions": 5293,
-      "clicks": 57,
-      "purchases": 1,
-      "value": 1299
+      "value": 2998,
+      "clicks": 61,
+      "purchases": 2,
+      "impressions": 5293
      },
      {
       "day": 2,
       "spend": 1428,
-      "impressions": 5289,
-      "clicks": 64,
-      "purchases": 1,
-      "value": 1299
+      "value": 0,
+      "clicks": 53,
+      "purchases": 0,
+      "impressions": 5289
      },
      {
       "day": 3,
-      "spend": 305,
-      "impressions": 1130,
-      "clicks": 18,
+      "spend": 710,
+      "value": 0,
+      "clicks": 29,
       "purchases": 0,
-      "value": 0
+      "impressions": 2630
      },
      {
       "day": 4,
-      "spend": 305,
-      "impressions": 1130,
-      "clicks": 8,
+      "spend": 710,
+      "value": 0,
+      "clicks": 22,
       "purchases": 0,
-      "value": 0
+      "impressions": 2630
      }
     ],
-    "seen": 12842,
+    "seen": 15842,
+    "text": "Somebody you knew smelled like this after the rain. Khus and wet earth, bottled. Comes in a gift box, shipped across India. ₹1,499.",
+    "image": "none",
+    "round": 1,
+    "scene": "A worn steel balcony railing on a Mumbai evening, wet clothes drying inside, a khus perfume bottle on the ledge beside a clay diya.",
+    "share": 0,
+    "style": "ritual",
+    "chance": null,
+    "ideaId": "R1-05",
+    "letter": "D",
+    "reason": "Our one new ad: Everyday ritual has the best style record at 26 purchases and 4.0x ROAS, and it names the gift box.",
+    "status": "stopped",
+    "imageOf": "R1-05",
     "metrics": {
-     "spend": 3467,
-     "impressions": 12842,
-     "clicks": 147,
+     "cac": 2138.5,
+     "cpc": 25.92121212121212,
+     "ctr": 0.01041535159702058,
+     "roas": 0.7009586158522328,
+     "spend": 4277,
+     "value": 2998,
+     "clicks": 165,
      "purchases": 2,
-     "value": 2598,
-     "roas": 0.7493510239400057,
-     "cac": 1733.5,
-     "ctr": 0.011446815137828999,
-     "cpc": 23.58503401360544
+     "impressions": 15842
     },
-    "frequency": 1.0824089346397163
+    "product": "khus",
+    "audience": "25-34",
+    "creative": "creative-4",
+    "headline": "Remember the first rain of June",
+    "keptFrom": null,
+    "frequency": 1.1022781913080766
    },
    {
-    "id": "R2-07",
-    "letter": "E",
-    "round": 2,
-    "keptFrom": null,
-    "ideaId": "R2-07",
-    "reason": "61 purchases at 3.6x is the strongest record, and it replaces the round 1 khus ad instead of running both.",
-    "style": "pride",
-    "creative": "creative-4",
-    "headline": "Khus for the friend who splits autos",
-    "text": "Khus, wet earth, lime. ₹1,499. Made in India. Buy it for yourself this June, or hand it to the friend who waits with you at the bus stop.",
-    "product": "khus",
-    "audience": "18-24",
-    "scene": "A khus bottle on a hostel windowsill beside a steel tumbler, wet balcony railing and first rain outside, evening light, no faces.",
-    "image": "none",
-    "imageOf": "R2-07",
-    "status": "ended",
-    "share": 0.33746443979301577,
-    "chance": 0.7686666666666667,
+    "id": "R1-10-kept",
     "days": [
      {
       "day": 8,
       "spend": 2145,
-      "impressions": 7944,
+      "value": 7794,
+      "clicks": 268,
+      "purchases": 6,
+      "impressions": 7944
+     },
+     {
+      "day": 9,
+      "spend": 2145,
+      "value": 3897,
+      "clicks": 221,
+      "purchases": 3,
+      "impressions": 7944
+     },
+     {
+      "day": 10,
+      "spend": 1991,
+      "value": 14289,
+      "clicks": 227,
+      "purchases": 11,
+      "impressions": 7374
+     },
+     {
+      "day": 11,
+      "spend": 1991,
+      "value": 2598,
       "clicks": 220,
-      "purchases": 5,
-      "value": 7495
-     },
-     {
-      "day": 9,
-      "spend": 2145,
-      "impressions": 7944,
-      "clicks": 286,
-      "purchases": 4,
-      "value": 5996
-     },
-     {
-      "day": 10,
-      "spend": 2741,
-      "impressions": 10152,
-      "clicks": 315,
       "purchases": 2,
-      "value": 2998
-     },
-     {
-      "day": 11,
-      "spend": 2741,
-      "impressions": 10152,
-      "clicks": 299,
-      "purchases": 9,
-      "value": 13491
+      "impressions": 7374
      },
      {
       "day": 12,
-      "spend": 2894,
-      "impressions": 10719,
-      "clicks": 337,
-      "purchases": 9,
-      "value": 13491
-     },
-     {
-      "day": 13,
-      "spend": 2894,
-      "impressions": 10719,
-      "clicks": 306,
-      "purchases": 7,
-      "value": 10493
-     },
-     {
-      "day": 14,
-      "spend": 2894,
-      "impressions": 10719,
-      "clicks": 342,
+      "spend": 2746,
+      "value": 12990,
+      "clicks": 312,
       "purchases": 10,
-      "value": 14990
-     }
-    ],
-    "seen": 68349,
-    "metrics": {
-     "spend": 18454,
-     "impressions": 68349,
-     "clicks": 2105,
-     "purchases": 46,
-     "value": 68954,
-     "roas": 3.7365340847512734,
-     "cac": 401.17391304347825,
-     "ctr": 0.030797817085838855,
-     "cpc": 8.766745843230403
-    },
-    "frequency": 1.4872818129119474
-   },
-   {
-    "id": "R2-03",
-    "letter": "F",
-    "round": 2,
-    "keptFrom": null,
-    "ideaId": "R2-03",
-    "reason": "46 purchases at 2.9x is the strongest 45+ record and clears the 2.5x target.",
-    "style": "nostalgia",
-    "creative": "creative-3",
-    "headline": "After dinner, the fan, the khus mats",
-    "text": "Dessert done, everyone drifts to the verandah. Khus screens over the windows, water hissing on them, that green smell filling the courtyard. We bottled it. Khus Monsoon, ₹1,499.",
-    "product": "khus",
-    "audience": "45+",
-    "scene": "An old Delhi verandah at night, string cot, brass tumbler on the floor, wet khus mats in the window frame, the Khus Monsoon bottle on the cot",
-    "image": "none",
-    "imageOf": "R2-03",
-    "status": "ended",
-    "share": 0.4339010433161102,
-    "chance": 0.162,
-    "days": [
-     {
-      "day": 8,
-      "spend": 2143,
-      "impressions": 7937,
-      "clicks": 201,
-      "purchases": 4,
-      "value": 5996
-     },
-     {
-      "day": 9,
-      "spend": 2142,
-      "impressions": 7933,
-      "clicks": 174,
-      "purchases": 6,
-      "value": 8994
-     },
-     {
-      "day": 10,
-      "spend": 3489,
-      "impressions": 12922,
-      "clicks": 287,
-      "purchases": 6,
-      "value": 8994
-     },
-     {
-      "day": 11,
-      "spend": 3489,
-      "impressions": 12922,
-      "clicks": 295,
-      "purchases": 9,
-      "value": 13491
-     },
-     {
-      "day": 12,
-      "spend": 3718,
-      "impressions": 13770,
-      "clicks": 322,
-      "purchases": 8,
-      "value": 11992
+      "impressions": 10170
      },
      {
       "day": 13,
-      "spend": 3718,
-      "impressions": 13770,
-      "clicks": 308,
-      "purchases": 6,
-      "value": 8994
+      "spend": 2746,
+      "value": 5196,
+      "clicks": 287,
+      "purchases": 4,
+      "impressions": 10170
      },
      {
       "day": 14,
-      "spend": 3718,
-      "impressions": 13770,
-      "clicks": 319,
-      "purchases": 6,
-      "value": 8994
+      "spend": 2746,
+      "value": 6495,
+      "clicks": 263,
+      "purchases": 5,
+      "impressions": 10170
      }
     ],
-    "seen": 83024,
-    "metrics": {
-     "spend": 22417,
-     "impressions": 83024,
-     "clicks": 1906,
-     "purchases": 45,
-     "value": 67455,
-     "roas": 3.0091002364277113,
-     "cac": 498.15555555555557,
-     "ctr": 0.022957217190210058,
-     "cpc": 11.76128016789087
-    },
-    "frequency": 1.6070815358701327
-   },
-   {
-    "id": "R2-08",
-    "letter": "G",
+    "seen": 112707,
+    "text": "A terrace, wet clothes on the line, chai going cold. Mogra Evening: jasmine picked at dusk, green tea, white musk. Some evenings stay with you.",
+    "image": "none",
     "round": 2,
-    "keptFrom": null,
-    "ideaId": "R2-08",
-    "reason": "20 purchases at 2.5x is the only 25-34 idea at target and covers gifting or self-buy.",
-    "style": "pride",
-    "creative": "creative-4",
-    "headline": "Mogra for the woman who raised you",
-    "text": "Mogra and green tea. Mogra Evening is ₹1,299, in a gift box. Give it to your mother this Valentine's, or keep it for the evening you finally sit down.",
+    "scene": "An old Delhi terrace after rain, drying laundry lines, a steel tumbler of chai, mogra bottle on a ledge beside a potted plant.",
+    "share": 0.32023582057996836,
+    "style": "nostalgia",
+    "chance": 0.176,
+    "ideaId": "R1-10",
+    "letter": "E",
+    "reason": "Proven 35 purchases at 3.3x ROAS and beat the 2.5x target.",
+    "status": "ended",
+    "imageOf": "R1-10",
+    "metrics": {
+     "cac": 402.6829268292683,
+     "cpc": 9.182424916573972,
+     "ctr": 0.02940503058254015,
+     "roas": 3.225863113264688,
+     "spend": 16510,
+     "value": 53259,
+     "clicks": 1798,
+     "purchases": 41,
+     "impressions": 61146
+    },
     "product": "mogra",
     "audience": "25-34",
-    "scene": "A mogra bottle on a kitchen counter beside a brass tumbler and a steel plate of jasmine flowers, warm tube light, no faces.",
-    "image": "none",
-    "imageOf": "R2-08",
-    "status": "ended",
-    "share": 0.129531888965006,
-    "chance": 0.004,
-    "days": [
-     {
-      "day": 8,
-      "spend": 2143,
-      "impressions": 7937,
-      "clicks": 148,
-      "purchases": 5,
-      "value": 6495
-     },
-     {
-      "day": 9,
-      "spend": 2142,
-      "impressions": 7933,
-      "clicks": 138,
-      "purchases": 2,
-      "value": 2598
-     },
-     {
-      "day": 10,
-      "spend": 1183,
-      "impressions": 4381,
-      "clicks": 99,
-      "purchases": 2,
-      "value": 2598
-     },
-     {
-      "day": 11,
-      "spend": 1183,
-      "impressions": 4381,
-      "clicks": 104,
-      "purchases": 2,
-      "value": 2598
-     },
-     {
-      "day": 12,
-      "spend": 1110,
-      "impressions": 4111,
-      "clicks": 71,
-      "purchases": 0,
-      "value": 0
-     },
-     {
-      "day": 13,
-      "spend": 1110,
-      "impressions": 4111,
-      "clicks": 80,
-      "purchases": 2,
-      "value": 2598
-     },
-     {
-      "day": 14,
-      "spend": 1110,
-      "impressions": 4111,
-      "clicks": 81,
-      "purchases": 1,
-      "value": 1299
-     }
-    ],
-    "seen": 36965,
-    "metrics": {
-     "spend": 9981,
-     "impressions": 36965,
-     "clicks": 721,
-     "purchases": 14,
-     "value": 18186,
-     "roas": 1.8220619176435227,
-     "cac": 712.9285714285714,
-     "ctr": 0.019504937102664682,
-     "cpc": 13.843273231622746
-    },
-    "frequency": 1.2487600732233002
+    "creative": "creative-3",
+    "headline": "The terrace after first rain",
+    "keptFrom": "C",
+    "frequency": 1.8645954707965673
    },
    {
-    "id": "R2-06",
-    "letter": "H",
-    "round": 2,
-    "keptFrom": null,
-    "ideaId": "R2-06",
-    "reason": "11 purchases at 2.4x is the closest fourth record and adds a ₹1,799 premium oudh option for 45+.",
-    "style": "rhyme",
-    "creative": "creative-2",
-    "headline": "Evening paan nahi, oudh ki baat.",
-    "text": "Terrace, chai, radio slow. Papa ke liye, ya aap hi ke liye. Oudh Rose, rose and saffron with agarwood, ₹1,799, gift box ready. Made in India, shipped pan-India.",
-    "product": "oudh",
-    "audience": "45+",
-    "scene": "A home terrace in Lucknow at dusk, two steel chai cups on a small table, a folded newspaper, an old radio, the oudh bottle on the table, no faces.",
-    "image": "none",
-    "imageOf": "R2-06",
-    "status": "ended",
-    "share": 0.09910262792586794,
-    "chance": 0.06533333333333333,
+    "id": "R2-05",
     "days": [
      {
       "day": 8,
       "spend": 2143,
-      "impressions": 7937,
-      "clicks": 180,
-      "purchases": 1,
-      "value": 1799
+      "value": 3897,
+      "clicks": 162,
+      "purchases": 3,
+      "impressions": 7937
      },
      {
       "day": 9,
       "spend": 2142,
-      "impressions": 7933,
-      "clicks": 175,
-      "purchases": 4,
-      "value": 7196
+      "value": 6495,
+      "clicks": 196,
+      "purchases": 5,
+      "impressions": 7933
      },
      {
       "day": 10,
-      "spend": 1158,
-      "impressions": 4289,
-      "clicks": 86,
-      "purchases": 1,
-      "value": 1799
+      "spend": 1551,
+      "value": 0,
+      "clicks": 156,
+      "purchases": 0,
+      "impressions": 5744
      },
      {
       "day": 11,
-      "spend": 1158,
-      "impressions": 4289,
-      "clicks": 86,
+      "spend": 1551,
+      "value": 1299,
+      "clicks": 144,
       "purchases": 1,
-      "value": 1799
+      "impressions": 5744
+     }
+    ],
+    "seen": 27358,
+    "text": "Dishes done, kitchen light off. Mogra Evening: jasmine picked at dusk, green tea, white musk. 50 ml, ₹1,299, in a gift box. Yours tonight.",
+    "image": "none",
+    "round": 2,
+    "scene": "A dim Indian kitchen at night, steel sink wiped clean, a wet drying rack, one 50 ml perfume bottle standing beside a steel tumbler on the counter.",
+    "share": 0,
+    "style": "ritual",
+    "chance": null,
+    "ideaId": "R2-05",
+    "letter": "F",
+    "reason": "Strongest Everyday ritual 35-44 record: 53 purchases at 3.1x ROAS.",
+    "status": "stopped",
+    "imageOf": "R2-05",
+    "metrics": {
+     "cac": 820.7777777777778,
+     "cpc": 11.22644376899696,
+     "ctr": 0.024051465750420352,
+     "roas": 1.5826451874915393,
+     "spend": 7387,
+     "value": 11691,
+     "clicks": 658,
+     "purchases": 9,
+     "impressions": 27358
+    },
+    "product": "mogra",
+    "audience": "35-44",
+    "creative": "creative-4",
+    "headline": "Ten quiet minutes at the sink",
+    "keptFrom": null,
+    "frequency": 1.1807141325425976
+   },
+   {
+    "id": "R2-09",
+    "days": [
+     {
+      "day": 8,
+      "spend": 2143,
+      "value": 0,
+      "clicks": 254,
+      "purchases": 0,
+      "impressions": 7937
+     },
+     {
+      "day": 9,
+      "spend": 2142,
+      "value": 10392,
+      "clicks": 256,
+      "purchases": 8,
+      "impressions": 7933
+     },
+     {
+      "day": 10,
+      "spend": 1551,
+      "value": 6495,
+      "clicks": 190,
+      "purchases": 5,
+      "impressions": 5744
+     },
+     {
+      "day": 11,
+      "spend": 1551,
+      "value": 6495,
+      "clicks": 178,
+      "purchases": 5,
+      "impressions": 5744
      },
      {
       "day": 12,
-      "spend": 849,
-      "impressions": 3144,
-      "clicks": 71,
-      "purchases": 2,
-      "value": 3598
+      "spend": 2115,
+      "value": 11691,
+      "clicks": 241,
+      "purchases": 9,
+      "impressions": 7833
      },
      {
       "day": 13,
-      "spend": 849,
-      "impressions": 3144,
-      "clicks": 66,
-      "purchases": 2,
-      "value": 3598
+      "spend": 2115,
+      "value": 9093,
+      "clicks": 224,
+      "purchases": 7,
+      "impressions": 7833
      },
      {
       "day": 14,
-      "spend": 849,
-      "impressions": 3144,
-      "clicks": 71,
-      "purchases": 2,
-      "value": 3598
+      "spend": 2115,
+      "value": 5196,
+      "clicks": 236,
+      "purchases": 4,
+      "impressions": 7833
      }
     ],
-    "seen": 33880,
+    "seen": 50857,
+    "text": "U.S. waali didi called once a month. Missed call, hum call back karte the. Har baat ke baad thoda sukoon. Woh sukoon ab mogra, green tea aur white musk mein. Mogra Evening, ₹1,299.",
+    "image": "none",
+    "round": 2,
+    "scene": "A dim hostel-style room at night, a Nokia phone on a steel study table beside a warm lamp, a window with a curtain, and a 50 ml perfume bottle in its gift box next to a diary.",
+    "share": 0.2468159720315515,
+    "style": "nostalgia",
+    "chance": 0.372,
+    "ideaId": "R2-09",
+    "letter": "G",
+    "reason": "Strongest Nostalgia 25-34 record: 65 purchases at 2.9x ROAS, with strong panel scores.",
+    "status": "ended",
+    "imageOf": "R2-09",
     "metrics": {
-     "spend": 9148,
-     "impressions": 33880,
-     "clicks": 735,
-     "purchases": 13,
-     "value": 23387,
-     "roas": 2.5565150852645386,
-     "cac": 703.6923076923077,
-     "ctr": 0.02169421487603306,
-     "cpc": 12.44625850340136
+     "cac": 361.3684210526315,
+     "cpc": 8.696643445218493,
+     "ctr": 0.031047840022022533,
+     "roas": 3.594669385377221,
+     "spend": 13732,
+     "value": 49362,
+     "clicks": 1579,
+     "purchases": 38,
+     "impressions": 50857
     },
-    "frequency": 1.2266515340565807
+    "product": "mogra",
+    "audience": "25-34",
+    "creative": "creative-3",
+    "headline": "Woh 11 baje ka missed call",
+    "keptFrom": null,
+    "frequency": 1.3513091074712271
+   },
+   {
+    "id": "R2-10",
+    "days": [
+     {
+      "day": 8,
+      "spend": 2143,
+      "value": 4497,
+      "clicks": 243,
+      "purchases": 3,
+      "impressions": 7937
+     },
+     {
+      "day": 9,
+      "spend": 2142,
+      "value": 10493,
+      "clicks": 228,
+      "purchases": 7,
+      "impressions": 7933
+     },
+     {
+      "day": 10,
+      "spend": 3478,
+      "value": 13491,
+      "clicks": 419,
+      "purchases": 9,
+      "impressions": 12881
+     },
+     {
+      "day": 11,
+      "spend": 3478,
+      "value": 13491,
+      "clicks": 386,
+      "purchases": 9,
+      "impressions": 12881
+     },
+     {
+      "day": 12,
+      "spend": 3710,
+      "value": 13491,
+      "clicks": 464,
+      "purchases": 9,
+      "impressions": 13741
+     },
+     {
+      "day": 13,
+      "spend": 3710,
+      "value": 10493,
+      "clicks": 469,
+      "purchases": 7,
+      "impressions": 13741
+     },
+     {
+      "day": 14,
+      "spend": 3710,
+      "value": 13491,
+      "clicks": 417,
+      "purchases": 9,
+      "impressions": 13741
+     }
+    ],
+    "seen": 82855,
+    "text": "School se lautte hue, gol-gappé haath mein, UP waali gali mein pehli baarish. Geeli mitti ki khushbuaan ab khus, wet earth aur lime ke saath. Khus Monsoon, ₹1,499.",
+    "image": "none",
+    "round": 2,
+    "scene": "An old Indian street in July rain, cycle parked under a wet neem tree, water dripping from a corrugated awning, and a 50 ml perfume bottle standing on a rain-speckled window sill inside.",
+    "share": 0.4329482073884801,
+    "style": "nostalgia",
+    "chance": 0.452,
+    "ideaId": "R2-10",
+    "letter": "H",
+    "reason": "Same strong Nostalgia 25-34 record at 65 purchases and 2.9x ROAS, and adds a khus product.",
+    "status": "ended",
+    "imageOf": "R2-10",
+    "metrics": {
+     "cac": 422.0943396226415,
+     "cpc": 8.51904036557502,
+     "ctr": 0.031693923118701346,
+     "roas": 3.551338786822225,
+     "spend": 22371,
+     "value": 79447,
+     "clicks": 2626,
+     "purchases": 53,
+     "impressions": 82855
+    },
+    "product": "khus",
+    "audience": "25-34",
+    "creative": "creative-3",
+    "headline": "July ki chhat pe pehli baarish",
+    "keptFrom": null,
+    "frequency": 1.6056728589740206
    }
   ],
-  "totals": {
+  "day": 7,
+  "cost": 0.024077739959846405,
+  "step": "Learn",
+  "team": {
+   "lead": {
+    "task": "Saving lessons",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "status": "done"
+   },
+   "panel": {
+    "task": "Reacting to ideas",
+    "model": "tencent/Hy4-flash",
+    "status": "done"
+   },
+   "critic": {
+    "task": "Testing the plan",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "status": "done"
+   },
+   "analyst": {
+    "task": "Drawing lessons",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "status": "done"
+   },
+   "creative-1": {
+    "task": "Writing two ideas",
+    "model": "zai-org/GLM-5.3-Flash",
+    "status": "done"
+   },
+   "creative-2": {
+    "task": "Writing two ideas",
+    "model": "zai-org/GLM-5.3-Flash",
+    "status": "done"
+   },
+   "creative-3": {
+    "task": "Writing two ideas",
+    "model": "zai-org/GLM-5.3-Flash",
+    "status": "done"
+   },
+   "creative-4": {
+    "task": "Writing two ideas",
+    "model": "zai-org/GLM-5.3-Flash",
+    "status": "done"
+   },
+   "creative-5": {
+    "task": "Writing two ideas",
+    "model": "zai-org/GLM-5.3-Flash",
+    "status": "done"
+   },
+   "researcher": {
+    "task": "Reading competitor ads",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "status": "done"
+   }
+  },
+  "error": null,
+  "round": 2,
+  "result": {
+   "cac": 462.962962962963,
+   "cpc": 9.62000962000962,
+   "ctr": 0.028066831188608025,
+   "roas": 2.93784,
    "spend": 100000,
-   "impressions": 370363,
-   "clicks": 8790,
-   "purchases": 183,
-   "value": 275617,
-   "roas": 2.75617,
-   "cac": 546.448087431694,
-   "ctr": 0.023733472296098693,
-   "cpc": 11.376564277588168
+   "value": 293784,
+   "clicks": 10395,
+   "rounds": [
+    2.500625,
+    3.2293166666666666
+   ],
+   "target": 2.5,
+   "tastes": [
+    {
+     "45+": 0.4201192140279521,
+     "18-24": 1.1310709353089006,
+     "25-34": 0.5631231566113721,
+     "35-44": 0.6615875167134139,
+     "style": "contradiction"
+    },
+    {
+     "45+": 0.8583159448263168,
+     "18-24": 0.661326967244375,
+     "25-34": 1.3093677654679514,
+     "35-44": 0.6784504938892605,
+     "style": "rhyme"
+    },
+    {
+     "45+": 0.5920786366462281,
+     "18-24": 1.1496390601882618,
+     "25-34": 1.88064267341752,
+     "35-44": 1.416045500870616,
+     "style": "nostalgia"
+    },
+    {
+     "45+": 1.3412461599082768,
+     "18-24": 0.49063029942017294,
+     "25-34": 0.5408445069666327,
+     "35-44": 1.510235689293015,
+     "style": "ritual"
+    },
+    {
+     "45+": 0.8328911470436612,
+     "18-24": 1.8588029727048008,
+     "25-34": 0.5344690555698622,
+     "35-44": 0.6689630170185761,
+     "style": "gifting"
+    }
+   ],
+   "purchases": 216,
+   "comparison": {
+    "agents": 3.063960253802654,
+    "random": 2.159549747093923,
+    "repeats": 200,
+    "winRate": 0.985
+   },
+   "impressions": 370366
   },
   "series": [
    {
     "day": 1,
-    "roas": 2.377711686494052,
-    "daily": 2.377711686494052
+    "roas": 1.9230230930720784,
+    "daily": 1.9230230930720784
    },
    {
     "day": 2,
-    "roas": 2.509273840769904,
-    "daily": 2.640882044102205
+    "roas": 1.6785651793525809,
+    "daily": 1.4340217010850542
    },
    {
     "day": 3,
-    "roas": 2.197561829211386,
-    "daily": 1.5740287014350718
+    "roas": 1.9759099393373776,
+    "daily": 2.570703535176759
    },
    {
     "day": 4,
-    "roas": 2.5007437221104207,
-    "daily": 3.4103955197759888
+    "roas": 1.9453582990637852,
+    "daily": 1.8536926846342316
    },
    {
     "day": 5,
-    "roas": 2.158021839563209,
-    "daily": 0.7870143507175359
+    "roas": 2.402666946661067,
+    "daily": 4.232061603080154
    },
    {
     "day": 6,
-    "roas": 2.1918567345272124,
-    "daily": 2.3610430521526076
+    "roas": 2.53849967916934,
+    "daily": 3.2177108855442773
    },
    {
     "day": 7,
-    "roas": 2.440875,
-    "daily": 3.9350717535876796
+    "roas": 2.500625,
+    "daily": 2.2733636681834093
    },
    {
     "day": 8,
-    "roas": 2.4585169020463624,
-    "daily": 2.540821087007231
+    "roas": 2.392493926792111,
+    "daily": 1.8880335899230232
    },
    {
     "day": 9,
-    "roas": 2.5234753696736374,
-    "daily": 2.891611247229028
+    "roas": 2.5809782133170005,
+    "daily": 3.6491657916229143
    },
    {
     "day": 10,
-    "roas": 2.4437427719276887,
-    "daily": 1.912145607280364
+    "roas": 2.765916976078885,
+    "daily": 3.998949947497375
    },
    {
     "day": 11,
-    "roas": 2.584193735108431,
-    "daily": 3.661066386652666
+    "roas": 2.7682905488174243,
+    "daily": 2.786489324466223
    },
    {
     "day": 12,
-    "roas": 2.667853435998938,
-    "daily": 3.3929529809823826
+    "roas": 2.942624731468295,
+    "daily": 4.453622681134057
    },
    {
     "day": 13,
-    "roas": 2.6986623500202342,
-    "daily": 2.9964998249912496
+    "roas": 2.937820603965919,
+    "daily": 2.8913779022284447
    },
    {
     "day": 14,
-    "roas": 2.75617,
-    "daily": 3.3696184809240464
+    "roas": 2.93784,
+    "daily": 2.9380469023451172
+   }
+  ],
+  "status": "done",
+  "totals": {
+   "cac": 462.962962962963,
+   "cpc": 9.62000962000962,
+   "ctr": 0.028066831188608025,
+   "roas": 2.93784,
+   "spend": 100000,
+   "value": 293784,
+   "clicks": 10395,
+   "purchases": 216,
+   "impressions": 370366
+  },
+  "lessons": [
+   {
+    "at": 1798021626902,
+    "id": "fa78f4d5-3b13-4435-86bc-bf92fa53a794",
+    "text": "For ages 25-34, Nostalgia beat Everyday ritual.",
+    "check": "right",
+    "round": 2,
+    "runId": "7a899b57-1846-456d-8596-9939efe6f718",
+    "style": "nostalgia",
+    "market": "market-1",
+    "versus": "ritual",
+    "audience": "25-34",
+    "evidence": "Nostalgia: 197 purchases at 3.3x ROAS; Everyday ritual: 2 purchases at 0.7x ROAS.",
+    "direction": "better",
+    "confidence": "low"
+   },
+   {
+    "at": 1798021626902,
+    "id": "d04d81d5-8b41-4aee-b082-56f508ac502f",
+    "text": "For ages 18-24, Nostalgia beat Rhyme.",
+    "check": "right",
+    "round": 2,
+    "runId": "7a899b57-1846-456d-8596-9939efe6f718",
+    "style": "nostalgia",
+    "market": "market-1",
+    "versus": "rhyme",
+    "audience": "18-24",
+    "evidence": "Nostalgia: 22 purchases at 3.4x ROAS; Rhyme: 7 purchases at 1.2x ROAS.",
+    "direction": "better",
+    "confidence": "low"
+   },
+   {
+    "at": 1798021626902,
+    "id": "89859841-7d93-478c-a84e-434dbc8acf86",
+    "text": "Across all ages, Nostalgia beat Everyday ritual.",
+    "check": "right",
+    "round": 2,
+    "runId": "7a899b57-1846-456d-8596-9939efe6f718",
+    "style": "nostalgia",
+    "market": "market-1",
+    "versus": "ritual",
+    "audience": "all",
+    "evidence": "Nostalgia: 237 purchases at 3.1x ROAS; Everyday ritual: 64 purchases at 2.5x ROAS.",
+    "direction": "better",
+    "confidence": "medium"
    }
   ],
   "question": null,
-  "lessons": [
-   {
-    "id": "7027c64a-509d-42cc-9e7e-cd159c619e29",
-    "runId": "a551d612-48f9-4400-91ac-27cad213a7bf",
-    "market": "market-2",
-    "round": 2,
-    "at": 1798019491576,
-    "text": "For ages 18-24, Indian pride did better than Gifting.",
-    "audience": "18-24",
-    "style": "pride",
-    "direction": "better",
-    "versus": "gifting",
-    "evidence": "Indian pride: 107 purchases at 3.6x; Gifting: 13 purchases at 2.0x.",
-    "confidence": "high",
-    "check": "right"
-   },
-   {
-    "id": "aef87848-52d6-42a3-b600-4745a0fca966",
-    "runId": "a551d612-48f9-4400-91ac-27cad213a7bf",
-    "market": "market-2",
-    "round": 2,
-    "at": 1798019491576,
-    "text": "For ages 45+, Nostalgia did better than Rhyme.",
-    "audience": "45+",
-    "style": "nostalgia",
-    "direction": "better",
-    "versus": "rhyme",
-    "evidence": "Nostalgia: 91 purchases at 2.9x; Rhyme: 24 purchases at 2.5x.",
-    "confidence": "high",
-    "check": "unclear"
-   },
-   {
-    "id": "c4a70ede-a689-49e0-acc3-4e043f0f62dd",
-    "runId": "a551d612-48f9-4400-91ac-27cad213a7bf",
-    "market": "market-2",
-    "round": 2,
-    "at": 1798019491576,
-    "text": "Across all ages, Indian pride did better than Nostalgia.",
-    "audience": "all",
-    "style": "pride",
-    "direction": "better",
-    "versus": "nostalgia",
-    "evidence": "Indian pride: 141 purchases at 3.2x; Nostalgia: 93 purchases at 2.8x.",
-    "confidence": "medium",
-    "check": "right"
-   }
-  ],
-  "result": {
-   "spend": 100000,
-   "impressions": 370363,
-   "clicks": 8790,
-   "purchases": 183,
-   "value": 275617,
-   "roas": 2.75617,
-   "cac": 546.448087431694,
-   "ctr": 0.023733472296098693,
-   "cpc": 11.376564277588168,
-   "target": 2.5,
-   "comparison": {
-    "agents": 2.903362512787211,
-    "random": 2.5487736099246954,
-    "winRate": 0.865,
-    "repeats": 200
-   },
-   "rounds": [
-    2.440875,
-    2.9663666666666666
-   ],
-   "tastes": [
-    {
-     "style": "contradiction",
-     "18-24": 1.892029240451872,
-     "25-34": 1.3392473045904805,
-     "35-44": 0.4,
-     "45+": 0.7710538032952233
-    },
-    {
-     "style": "rhyme",
-     "18-24": 0.8415171151851087,
-     "25-34": 1.2623625397868152,
-     "35-44": 1.0914449302748361,
-     "45+": 1.3623149712654312
-    },
-    {
-     "style": "nostalgia",
-     "18-24": 0.834894833148903,
-     "25-34": 0.7131155436672678,
-     "35-44": 1.0476139943530276,
-     "45+": 1.3776480324574492
-    },
-    {
-     "style": "pride",
-     "18-24": 2.0471022988816947,
-     "25-34": 1.1734854146250617,
-     "35-44": 1.3156063571210166,
-     "45+": 1.9233746875005282
-    },
-    {
-     "style": "gifting",
-     "18-24": 1.1743844693991,
-     "25-34": 1.3777716739149324,
-     "35-44": 0.8701329249219244,
-     "45+": 0.48102408957340065
-    }
-   ]
+  "id": "7a899b57-1846-456d-8596-9939efe6f718",
+  "brief": {
+   "notes": "Gift boxes are in stock. We ship across India.",
+   "budget": 100000,
+   "market": "market-1",
+   "product": "all",
+   "occasion": "Valentine’s Day",
+   "targetRoas": 2.5
   },
-  "error": null,
-  "cost": 0.029759200239812805
+  "startedAt": 1798021142952,
+  "endedAt": 1798021627005
  },
  "events": [
   {
+   "at": 1798021142954,
    "seq": 1,
-   "at": 1798018850155,
+   "step": "Research",
+   "text": "Research",
    "type": "step",
    "agent": "system",
-   "text": "Research",
-   "round": 1,
-   "step": "Research"
+   "round": 1
   },
   {
-   "seq": 2,
-   "at": 1798018861139,
-   "type": "question",
-   "agent": "lead",
-   "text": "Valentine's Day campaign: ₹1,00,000 over two 7-day rounds, target 2.5x return on ad spend, any product. Research is still out, so I'm not locking products, styles or age groups yet. Three questions below will shape which ads we run.",
-   "round": 1,
-   "step": "Research",
+   "at": 1798021153246,
    "to": "user",
+   "seq": 2,
    "data": {
     "questions": [
      {
-      "text": "Who do you most want to reach?",
+      "text": "Who should these Valentine's ads reach first?",
       "options": [
        "Women 25-34",
        "Men buying gifts",
-       "Couples together"
+       "Couples, both genders"
       ]
      },
      {
-      "text": "What must we avoid in this campaign?",
+      "text": "Anything we must keep out of the ads?",
       "options": [
-       "Nothing specific",
-       "Avoid floral scents",
-       "Avoid oudh scents"
+       "No gifting angle",
+       "No price mentions",
+       "Nothing specific"
       ]
      },
      {
-      "text": "Any stock limits or delivery timing we should plan around?",
+      "text": "Any stock or timing limits I should plan around?",
       "options": [
-       "No limits",
-       "Limited stock",
-       "Delivery by 10 Feb"
+       "Gift boxes only",
+       "Order-by cutoff",
+       "No limits"
       ]
      }
     ]
-   }
+   },
+   "step": "Research",
+   "text": "Valentine's campaign: ₹1,00,000 over two 7-day rounds, target 2.5x ROAS. Gift boxes are in stock and we ship across India. Research is still out, so I'm not locking products, styles or age groups yet. Three questions below will shape which ads we run.",
+   "type": "question",
+   "agent": "lead",
+   "round": 1
   },
   {
+   "at": 1798021155379,
+   "to": "lead",
    "seq": 3,
-   "at": 1798018861162,
+   "data": {
+    "gaps": [
+     {
+      "gap": "Long distance Valentine's gifting across India",
+      "why": "Competitor lines focus on couples together, attraction, confidence or exes. None mention distance or shipping."
+     },
+     {
+      "gap": "Gift boxes ready to ship",
+      "why": "No competitor line mentions gift boxes or delivery. We have boxes in stock and ship across India."
+     },
+     {
+      "gap": "New couples and first Valentine's",
+      "why": "Competitor lines assume established couples or exes. Nobody speaks to early romance."
+     }
+    ],
+    "crowded": [
+     "Unsaid words between couples (Skinn by Titan)",
+     "Attraction and anticipation (Engage)",
+     "Women's confidence (Secret Temptation)",
+     "Moving on from an ex (Bella Vita)",
+     "Everyday value and catchphrase (Fogg)"
+    ]
+   },
+   "step": "Research",
+   "text": "Competitors own romance, unsaid words, attraction and confidence. Nobody is speaking to long distance couples, new couples, or gifting across India. Gift boxes in stock and pan India shipping are our opening.",
+   "type": "message",
+   "agent": "researcher",
+   "round": 1
+  },
+  {
+   "at": 1798021159988,
+   "seq": 4,
+   "step": "Research",
+   "text": "Who should these Valentine's ads reach first? Women 25-34\nAnything we must keep out of the ads? No gifting angle\nAny stock or timing limits I should plan around? Gift boxes only",
    "type": "user",
    "agent": "user",
-   "text": "Who do you most want to reach? Women 25-34\nWhat must we avoid in this campaign? Nothing specific\nAny stock limits or delivery timing we should plan around? No limits",
    "round": 1,
-   "step": "Research",
    "answers": [
     {
-     "q": "Who do you most want to reach?",
-     "a": "Women 25-34"
+     "a": "Women 25-34",
+     "q": "Who should these Valentine's ads reach first?"
     },
     {
-     "q": "What must we avoid in this campaign?",
-     "a": "Nothing specific"
+     "a": "No gifting angle",
+     "q": "Anything we must keep out of the ads?"
     },
     {
-     "q": "Any stock limits or delivery timing we should plan around?",
-     "a": "No limits"
+     "a": "Gift boxes only",
+     "q": "Any stock or timing limits I should plan around?"
     }
    ]
   },
   {
-   "seq": 4,
-   "at": 1798018869797,
-   "type": "message",
-   "agent": "researcher",
-   "text": "Competitors crowd unsaid romance, kiss anticipation, spontaneous young love, moving on and confidence. Open space: long-distance couples and matching scents. Single self-gifting is partly taken by Bella Vita's moving-on line. No age data given, so I can't size these.",
-   "round": 1,
-   "step": "Research",
+   "at": 1798021167521,
    "to": "lead",
-   "data": {
-    "gaps": [
-     {
-      "gap": "Long-distance couples",
-      "why": "No listed competitor speaks to couples apart on Valentine's Day; Skinn and Engage assume physical closeness."
-     },
-     {
-      "gap": "Matching scents for couples",
-      "why": "Competitors sell individual attraction or unsaid messages, not a shared pair ritual."
-     },
-     {
-      "gap": "Single self-gifting",
-      "why": "Bella Vita covers moving on from an ex, but no line frames Valentine's perfume as a gift to yourself."
-     }
-    ],
-    "crowded": [
-     "Perfume says what couples leave unsaid",
-     "Kiss anticipation and attraction",
-     "Spontaneous young romance with pocket perfume",
-     "Moving on from an ex",
-     "Women's confidence"
-    ]
-   }
-  },
-  {
    "seq": 5,
-   "at": 1798018876249,
-   "type": "message",
-   "agent": "analyst",
-   "text": "Indian pride at 18-24 leads: 29 purchases, 5.2x. Nostalgia at 45+ and Indian pride at 25-34 also look solid. Gifting and contradiction at 25-34 are early (7 and 8 purchases); rhyme at 18-24 is weak (4). These are 14-day results, not proof of cause.",
-   "round": 1,
-   "step": "Research",
-   "to": "lead",
    "data": {
-    "findings": [
-     {
-      "finding": "Indian pride at 18-24 is the strongest result.",
-      "evidence": "29 purchases, ROAS 5.2x, click rate 3.49% on ₹8,400 spend over 14 days.",
-      "strength": "strong"
-     },
-     {
-      "finding": "Nostalgia at 45+ and Indian pride at 25-34 also show solid purchase results.",
-      "evidence": "Nostalgia 45+: 17 purchases, ROAS 3.0x. Indian pride 25-34: 18 purchases, ROAS 3.2x. Both ₹8,400 spend.",
-      "strength": "strong"
-     },
-     {
-      "finding": "Rhyme at 25-34 is moderate, not proven.",
-      "evidence": "15 purchases, ROAS 2.3x, click rate 1.70% on ₹8,400 spend.",
-      "strength": "weak"
-     },
-     {
-      "finding": "Gifting at 25-34 is early.",
-      "evidence": "7 purchases, ROAS 1.5x, click rate 1.83% on ₹8,400 spend.",
-      "strength": "weak"
-     },
-     {
-      "finding": "Contradiction at 25-34 and Gifting at 35-44 have low purchase counts.",
-      "evidence": "8 purchases each, ROAS 1.7x each, on ₹8,400 spend.",
-      "strength": "weak"
-     },
-     {
-      "finding": "Rhyme at 18-24 is weak.",
-      "evidence": "4 purchases, ROAS 0.7x, click rate 1.38% on ₹8,400 spend.",
-      "strength": "weak"
-     }
-    ],
     "rows": [
      {
       "id": "P1",
-      "style": "nostalgia",
-      "audience": "45+",
-      "product": "khus",
+      "cac": 442.10526315789474,
+      "cpc": 9.882352941176473,
+      "ctr": 0.027324160987527324,
+      "roas": 3.390595238095238,
       "spend": 8400,
-      "impressions": 31108,
-      "clicks": 665,
-      "purchases": 17,
-      "value": 25483,
-      "roas": 3.0336904761904764,
-      "cac": 494.11764705882354,
-      "ctr": 0.021377137713771376,
-      "cpc": 12.631578947368421
+      "style": "nostalgia",
+      "value": 28481,
+      "clicks": 850,
+      "product": "khus",
+      "audience": "25-34",
+      "purchases": 19,
+      "impressions": 31108
      },
      {
       "id": "P2",
-      "style": "pride",
-      "audience": "18-24",
-      "product": "khus",
+      "cac": 1050,
+      "cpc": 21.21212121212121,
+      "ctr": 0.01272984441301273,
+      "roas": 1.7133333333333334,
       "spend": 8400,
-      "impressions": 31108,
-      "clicks": 1086,
-      "purchases": 29,
-      "value": 43471,
-      "roas": 5.175119047619048,
-      "cac": 289.6551724137931,
-      "ctr": 0.03491063392053491,
-      "cpc": 7.734806629834254
+      "style": "nostalgia",
+      "value": 14392,
+      "clicks": 396,
+      "product": "oudh",
+      "audience": "45+",
+      "purchases": 8,
+      "impressions": 31108
      },
      {
       "id": "P3",
-      "style": "pride",
-      "audience": "25-34",
-      "product": "khus",
+      "cac": 381.8181818181818,
+      "cpc": 15.584415584415584,
+      "ctr": 0.017326732673267328,
+      "roas": 3.402142857142857,
       "spend": 8400,
-      "impressions": 31108,
-      "clicks": 603,
-      "purchases": 18,
-      "value": 26982,
-      "roas": 3.212142857142857,
-      "cac": 466.6666666666667,
-      "ctr": 0.019384081265269384,
-      "cpc": 13.930348258706468
+      "style": "nostalgia",
+      "value": 28578,
+      "clicks": 539,
+      "product": "mogra",
+      "audience": "18-24",
+      "purchases": 22,
+      "impressions": 31108
      },
      {
       "id": "P4",
-      "style": "contradiction",
-      "audience": "25-34",
-      "product": "oudh",
+      "cac": 2100,
+      "cpc": 28.96551724137931,
+      "ctr": 0.009322360807509322,
+      "roas": 0.8566666666666667,
       "spend": 8400,
-      "impressions": 31108,
-      "clicks": 562,
-      "purchases": 8,
-      "value": 14392,
-      "roas": 1.7133333333333334,
-      "cac": 1050,
-      "ctr": 0.018066092323518065,
-      "cpc": 14.946619217081851
+      "style": "contradiction",
+      "value": 7196,
+      "clicks": 290,
+      "product": "oudh",
+      "audience": "35-44",
+      "purchases": 4,
+      "impressions": 31108
      },
      {
       "id": "P5",
-      "style": "rhyme",
-      "audience": "35-44",
-      "product": "khus",
+      "cac": 4200,
+      "cpc": 37.333333333333336,
+      "ctr": 0.007232866143757233,
+      "roas": 0.42833333333333334,
       "spend": 8400,
-      "impressions": 31108,
-      "clicks": 565,
-      "purchases": 12,
-      "value": 17988,
-      "roas": 2.1414285714285715,
-      "cac": 700,
-      "ctr": 0.01816253053876816,
-      "cpc": 14.867256637168142
+      "style": "contradiction",
+      "value": 3598,
+      "clicks": 225,
+      "product": "oudh",
+      "audience": "45+",
+      "purchases": 2,
+      "impressions": 31108
      },
      {
       "id": "P6",
-      "style": "gifting",
-      "audience": "25-34",
-      "product": "oudh",
+      "cac": 1050,
+      "cpc": 15.939278937381404,
+      "ctr": 0.01694097981226694,
+      "roas": 1.4276190476190476,
       "spend": 8400,
-      "impressions": 31108,
-      "clicks": 569,
-      "purchases": 7,
-      "value": 12593,
-      "roas": 1.4991666666666668,
-      "cac": 1200,
-      "ctr": 0.01829111482576829,
-      "cpc": 14.76274165202109
+      "style": "contradiction",
+      "value": 11992,
+      "clicks": 527,
+      "product": "khus",
+      "audience": "18-24",
+      "purchases": 8,
+      "impressions": 31108
      },
      {
       "id": "P7",
-      "style": "gifting",
-      "audience": "18-24",
-      "product": "mogra",
+      "cac": 840,
+      "cpc": 12.191582002902758,
+      "ctr": 0.02214864343577215,
+      "roas": 1.7845238095238096,
       "spend": 8400,
-      "impressions": 31108,
-      "clicks": 641,
-      "purchases": 13,
-      "value": 16887,
-      "roas": 2.010357142857143,
-      "cac": 646.1538461538462,
-      "ctr": 0.020605631991770606,
-      "cpc": 13.104524180967239
+      "style": "nostalgia",
+      "value": 14990,
+      "clicks": 689,
+      "product": "khus",
+      "audience": "35-44",
+      "purchases": 10,
+      "impressions": 31108
      },
      {
       "id": "P8",
-      "style": "rhyme",
-      "audience": "18-24",
-      "product": "khus",
+      "cac": 323.0769230769231,
+      "cpc": 12.669683257918551,
+      "ctr": 0.021312845570271313,
+      "roas": 4.020714285714286,
       "spend": 8400,
-      "impressions": 31108,
-      "clicks": 429,
-      "purchases": 4,
-      "value": 5996,
-      "roas": 0.7138095238095238,
-      "cac": 2100,
-      "ctr": 0.013790664780763792,
-      "cpc": 19.58041958041958
+      "style": "ritual",
+      "value": 33774,
+      "clicks": 663,
+      "product": "mogra",
+      "audience": "35-44",
+      "purchases": 26,
+      "impressions": 31108
      },
      {
       "id": "P9",
-      "style": "contradiction",
-      "audience": "45+",
-      "product": "mogra",
+      "cac": 1680,
+      "cpc": 26.582278481012654,
+      "ctr": 0.010158158673010158,
+      "roas": 1.0708333333333333,
       "spend": 8400,
-      "impressions": 31108,
-      "clicks": 347,
-      "purchases": 9,
-      "value": 11691,
-      "roas": 1.3917857142857142,
-      "cac": 933.3333333333334,
-      "ctr": 0.011154686897261155,
-      "cpc": 24.207492795389047
+      "style": "gifting",
+      "value": 8995,
+      "clicks": 316,
+      "product": "oudh",
+      "audience": "35-44",
+      "purchases": 5,
+      "impressions": 31108
      },
      {
       "id": "P10",
-      "style": "rhyme",
-      "audience": "45+",
-      "product": "oudh",
+      "cac": 1200,
+      "cpc": 22.4,
+      "ctr": 0.012054776906262056,
+      "roas": 1.2491666666666668,
       "spend": 8400,
-      "impressions": 31108,
-      "clicks": 587,
-      "purchases": 11,
-      "value": 19789,
-      "roas": 2.3558333333333334,
-      "cac": 763.6363636363636,
-      "ctr": 0.01886974411726887,
-      "cpc": 14.310051107325384
+      "style": "rhyme",
+      "value": 10493,
+      "clicks": 375,
+      "product": "khus",
+      "audience": "35-44",
+      "purchases": 7,
+      "impressions": 31108
      },
      {
       "id": "P11",
-      "style": "gifting",
-      "audience": "35-44",
-      "product": "oudh",
+      "cac": 560,
+      "cpc": 9.710982658959535,
+      "ctr": 0.027806352063777805,
+      "roas": 3.2125,
       "spend": 8400,
-      "impressions": 31108,
-      "clicks": 474,
-      "purchases": 8,
-      "value": 14392,
-      "roas": 1.7133333333333334,
-      "cac": 1050,
-      "ctr": 0.015237238009515238,
-      "cpc": 17.72151898734177
+      "style": "gifting",
+      "value": 26985,
+      "clicks": 865,
+      "product": "oudh",
+      "audience": "18-24",
+      "purchases": 15,
+      "impressions": 31108
      },
      {
       "id": "P12",
-      "style": "rhyme",
-      "audience": "25-34",
-      "product": "mogra",
+      "cac": 1200,
+      "cpc": 23.796033994334277,
+      "ctr": 0.011347563327761347,
+      "roas": 1.2491666666666668,
       "spend": 8400,
-      "impressions": 31108,
-      "clicks": 530,
-      "purchases": 15,
-      "value": 19485,
-      "roas": 2.319642857142857,
-      "cac": 560,
-      "ctr": 0.017037418027517036,
-      "cpc": 15.849056603773585
-     }
-    ]
-   }
-  },
-  {
-   "seq": 6,
-   "at": 1798018876249,
-   "type": "step",
-   "agent": "system",
-   "text": "Ideas",
-   "round": 1,
-   "step": "Ideas"
-  },
-  {
-   "seq": 7,
-   "at": 1798018911320,
-   "type": "message",
-   "agent": "lead",
-   "text": "Round 1 brief: reach women 25-34 first, plus 18-24 and 45+ where past ads sold. Ads should make them feel close across distance, proud of Indian scent, warm with memory, bold and tender, excited to gift. Notes below assign each style.",
-   "round": 1,
-   "step": "Ideas",
-   "to": "creatives",
-   "data": {
-    "brief": "Primary audience: women 25-34. Also reach women 18-24 and 45+ where past styles sold best. Valentine's Day focus. Ads should make people feel: close across distance with matching scents, proud of Indian scent heritage, warm with nostalgia, bold and tender at once, excited to gift a partner. Avoid unsaid romance, kiss anticipation, spontaneous young love, moving on, confidence. Use khus, oudh, mogra. Each creative note gives age, product, evidence.",
-    "notes": [
-     {
-      "creative": "creative-1",
-      "note": "Women 25-34, oudh. P4: 8 purchases, 1.7x return. Early but your core audience. Make them feel bold and tender at once, for a date or self-gift."
-     },
-     {
-      "creative": "creative-2",
-      "note": "Women 25-34, mogra. P12: 15 purchases, 2.3x return. Best Rhyme result. Make them feel close across distance with matching scents."
-     },
-     {
-      "creative": "creative-3",
-      "note": "Women 45+, khus. P1: 17 purchases, 3.0x return. Make them feel warm memory of love, maybe a long-distance reunion."
-     },
-     {
-      "creative": "creative-4",
-      "note": "Women 18-24, khus. P2: 29 purchases, 5.2x return. Best overall. Make them feel proud of Indian scent heritage, for gifting or self."
-     },
-     {
-      "creative": "creative-5",
-      "note": "Women 18-24, mogra. P7: 13 purchases, 2.0x return. Make them feel excited to gift a matching scent to a partner."
-     }
-    ]
-   }
-  },
-  {
-   "seq": 8,
-   "at": 1798018914764,
-   "type": "ideas",
-   "agent": "creative-1",
-   "text": "Two ideas. \"Gift yourself, not a date\" for Instagram, 25-34, oudh, my pick for Valentine's. \"Grandmother's terrace flowers\" for Facebook, 45+, mogra. Contrarian angle: skip the couple framing entirely. Only 8 past purchases on oudh, so data is thin.",
-   "round": 1,
-   "step": "Ideas",
-   "to": "lead",
-   "data": {
-    "ideas": [
-     {
-      "id": "R1-01",
-      "style": "contradiction",
-      "creative": "creative-1",
-      "headline": "Skip the dinner. Buy it for yourself.",
-      "text": "Everyone's perfume ad is for two people. This one is for you. Oudh, rose, saffron. Wear it on the 14th for exactly one person: yourself. ₹1,799.",
-      "product": "oudh",
-      "audience": "25-34",
-      "feeling": "bold and tender at once",
-      "scene": "A woman's dressing table in a Bengaluru flat at dusk, oudh Rose bottle beside a single red rose in a steel tumbler, no one in frame.",
-      "facts": [
-       "O1",
-       "O2",
-       "B1"
-      ],
-      "problems": []
-     },
-     {
-      "id": "R1-02",
-      "style": "contradiction",
-      "creative": "creative-1",
-      "headline": "Mogra isn't for couples. It's for memory.",
-      "text": "Valentine's ads forget grandmothers who wore jasmine every evening. Mogra, green tea, white musk in a gift box. Give it to the woman who taught you flowers first. ₹1,299.",
-      "product": "mogra",
-      "audience": "45+",
-      "feeling": "warm with nostalgia, close across distance",
-      "scene": "An old Delhi terrace at evening, string cots, a glass of chai, Mogra Evening bottle on a brass plate near potted jasmine, no faces.",
-      "facts": [
-       "M1",
-       "M2",
-       "B3",
-       "B4"
-      ],
-      "problems": []
-     }
-    ]
-   }
-  },
-  {
-   "seq": 9,
-   "at": 1798018919448,
-   "type": "ideas",
-   "agent": "creative-2",
-   "text": "Two ideas. \"Same mogra, two cities\" plays on matching scents for women 25-34, our best group, so I'd run that. \"Rose, saffron, gift box ready\" targets gifting for 18-24. Budget and testing are yours to decide.",
-   "round": 1,
-   "step": "Ideas",
-   "to": "lead",
-   "data": {
-    "ideas": [
-     {
-      "id": "R1-03",
       "style": "rhyme",
-      "creative": "creative-2",
-      "headline": "Same mogra, two cities, one evening",
-      "text": "She's in Pune, you're in Delhi. Same dusk jasmine on both wrists, video call feels closer. Mogra Evening, ₹1,299, gift box included, shipped across India.",
-      "product": "mogra",
-      "audience": "25-34",
-      "feeling": "Close across distance with matching scents",
-      "scene": "Two dressing tables side by side in one frame: one in a Pune hostel room, one in a Delhi flat's evening window light. Same white mogra bottle on each, a jasmine string nearby.",
-      "facts": [
-       "M1",
-       "M2",
-       "B4",
-       "B5"
-      ],
-      "problems": []
-     },
-     {
-      "id": "R1-04",
-      "style": "rhyme",
-      "creative": "creative-2",
-      "headline": "Rose, saffron, box tied and ready",
-      "text": "Rose, saffron and warm oudh, boxed and ready before he even asks. Oudh Rose, ₹1,799. Made in India, made to be given.",
-      "product": "oudh",
-      "audience": "18-24",
-      "feeling": "Excited to gift a partner",
-      "scene": "A college hostel desk in Jaipur with a red ribbon reel, scissors, and an open black gift box holding the dark oudh bottle. A half-written card sits beside it, faces none.",
-      "facts": [
-       "O1",
-       "O2",
-       "B1",
-       "B4"
-      ],
-      "problems": []
-     }
-    ]
-   }
-  },
-  {
-   "seq": 10,
-   "at": 1798018920009,
-   "type": "ideas",
-   "agent": "creative-3",
-   "text": "Two ideas: \"Mogra, two cities one dusk\" for women 25-34 about staying close across distance, and \"Khus, first rain of June\" for women 45+ on warm memory. Run the mogra one first; the 25-34 group is the brief's primary audience and gifting-to-a-partner fits Valentine's Day.",
-   "round": 1,
-   "step": "Ideas",
-   "to": "lead",
-   "data": {
-    "ideas": [
-     {
-      "id": "R1-05",
-      "style": "nostalgia",
-      "creative": "creative-3",
-      "headline": "Two cities, one mogra dusk",
-      "text": "She moved to Pune, you stayed in Lucknow. Same jasmine at dusk, picked in India, bottled here. Send her the other bottle. Mogra Evening, ₹1,299, in a gift box.",
-      "product": "mogra",
-      "audience": "25-34",
-      "feeling": "close across distance with matching scents",
-      "scene": "Two windowsills facing each other in one frame: a Pune balcony with hanging jasmine, a Lucknow veranda with a steel tumbler of water. A mogra bottle sits on each sill.",
-      "facts": [
-       "M1",
-       "M2",
-       "B3",
-       "B4",
-       "B1",
-       "B2",
-       "B5"
-      ],
-      "problems": []
-     },
-     {
-      "id": "R1-06",
-      "style": "nostalgia",
-      "creative": "creative-3",
-      "headline": "Monsoon, bottled",
-      "text": "The first rain of June, the smell of wet earth on the school veranda. Khus Monsoon carries vetiver and wet earth, made in India. ₹1,499 online, shipped across India.",
-      "product": "khus",
-      "audience": "45+",
-      "feeling": "warm with nostalgia",
-      "scene": "A Kerala courtyard after rain, terracotta tiles dark and glistening, a brass bucket catching drips from the eaves. The khus bottle rests on a wet windowsill beside a jasmine creeper.",
-      "facts": [
-       "K1",
-       "K2",
-       "B1",
-       "B2",
-       "B5"
-      ],
-      "problems": []
-     }
-    ]
-   }
-  },
-  {
-   "seq": 11,
-   "at": 1798018936076,
-   "type": "ideas",
-   "agent": "creative-4",
-   "text": "Two ideas: 'June rain, wrapped' for 18-24 khus gifting, and 'Saffron and oudh' for 25-34 oudh. I'd run the khus one first; it fits the strongest past result.",
-   "round": 1,
-   "step": "Ideas",
-   "to": "lead",
-   "data": {
-    "ideas": [
-     {
-      "id": "R1-07",
-      "style": "pride",
-      "creative": "creative-4",
-      "headline": "June rain, wrapped for them",
-      "text": "Khus Monsoon: khus, wet earth, lime. Made in India, in a gift box. ₹1,499.",
+      "value": 10493,
+      "clicks": 353,
       "product": "khus",
       "audience": "18-24",
-      "feeling": "proud of Indian scent heritage, warm gifting",
-      "scene": "On a worn wooden windowsill in a Pune flat, the Khus Monsoon bottle sits beside a clay pot of wet soil and a lime half, rain streaking the glass behind.",
-      "facts": [
-       "K1",
-       "K2",
-       "B1",
-       "B4"
-      ],
-      "problems": []
-     },
-     {
-      "id": "R1-08",
-      "style": "pride",
-      "creative": "creative-4",
-      "headline": "Saffron and oudh for your person",
-      "text": "Oudh Rose: oudh, rose, saffron. Indian ingredients, 50 ml gift box. ₹1,799.",
-      "product": "oudh",
-      "audience": "25-34",
-      "feeling": "bold and tender, warm nostalgia",
-      "scene": "A brass tray on a Jaipur terrace at dusk holds the Oudh Rose bottle, a few saffron strands, one rose and a small unlit diya, with carved sandstone arches behind.",
-      "facts": [
-       "O1",
-       "O2",
-       "B2",
-       "B3",
-       "B4"
-      ],
-      "problems": []
-     }
-    ]
-   }
-  },
-  {
-   "seq": 12,
-   "at": 1798018937505,
-   "type": "ideas",
-   "agent": "creative-5",
-   "text": "Two ideas: \"He Wears Your Mogra\" for women 18-24, a girlfriend gifting her partner the same mogra she wears; and \"Misses June Rain\" for 25-34, a wife gifting khus to a husband who talks about home rain. I would run the khus one first.",
-   "round": 1,
-   "step": "Ideas",
-   "to": "lead",
-   "data": {
-    "ideas": [
-     {
-      "id": "R1-09",
-      "style": "gifting",
-      "creative": "creative-5",
-      "headline": "He Wears Your Mogra",
-      "text": "You wear Mogra Evening. He keeps asking what you wear. Give him the same bottle in its gift box, with mogra, green tea and white musk. ₹1,299.",
-      "product": "mogra",
-      "audience": "18-24",
-      "feeling": "excited to gift a matching scent to a partner",
-      "scene": "A hostel bed in Pune, a Sohra gift box half tied with ribbon, the Mogra Evening bottle beside a phone and a college ID card.",
-      "facts": [
-       "M1",
-       "M2",
-       "B4"
-      ],
-      "problems": []
-     },
-     {
-      "id": "R1-10",
-      "style": "gifting",
-      "creative": "creative-5",
-      "headline": "For the Man Who Misses June Rain",
-      "text": "He talks about the first rain in his hometown. Give him Khus Monsoon, with khus, wet earth and lime. It comes in a gift box. ₹1,499.",
-      "product": "khus",
-      "audience": "25-34",
-      "feeling": "warm with nostalgia",
-      "scene": "A kitchen table in a Mumbai flat, the Sohra Khus Monsoon bottle beside a steel cup of chai and a folded raincoat, gift box open.",
-      "facts": [
-       "K1",
-       "K2",
-       "B4"
-      ],
-      "problems": []
-     }
-    ]
-   }
-  },
-  {
-   "seq": 13,
-   "at": 1798018937507,
-   "type": "step",
-   "agent": "system",
-   "text": "Review",
-   "round": 1,
-   "step": "Review"
-  },
-  {
-   "seq": 14,
-   "at": 1798018939986,
-   "type": "message",
-   "agent": "panel",
-   "text": "Suresh here, scrolling after dinner. I liked the ones that felt like home and memory; the couple angle got boring fast.",
-   "round": 1,
-   "step": "Review",
-   "to": "lead",
-   "persona": "Suresh, 45+",
-   "data": {
-    "scores": [
-     {
-      "id": "R1-01",
-      "score": 5,
-      "reason": "Good notes, but too selfie-ish for me"
-     },
-     {
-      "id": "R1-02",
-      "score": 9,
-      "reason": "Grandmother memory felt real and warm"
-     },
-     {
-      "id": "R1-03",
-      "score": 6,
-      "reason": "Nice idea, but video-call romance feels forced"
-     },
-     {
-      "id": "R1-04",
-      "score": 3,
-      "reason": "Too generic gift-box Sharmaji advertising"
-     },
-     {
-      "id": "R1-05",
-      "score": 8,
-      "reason": "Mogra dusk and Pune felt familiar"
-     },
-     {
-      "id": "R1-06",
-      "score": 10,
-      "reason": "School veranda rain took me straight back"
-     },
-     {
-      "id": "R1-07",
-      "score": 4,
-      "reason": "Same rain idea, too plain here"
-     },
-     {
-      "id": "R1-08",
-      "score": 2,
-      "reason": "Your person line is dull"
-     },
-     {
-      "id": "R1-09",
-      "score": 7,
-      "reason": "Cute idea, though a bit too romantic"
-     },
-     {
-      "id": "R1-10",
-      "score": 6,
-      "reason": "Good memory, but aimed too directly at him"
-     }
-    ]
-   }
-  },
-  {
-   "seq": 15,
-   "at": 1798018940039,
-   "type": "message",
-   "agent": "panel",
-   "text": "Scrolling between patients, most ads felt samey and couple-obsessed. The monsoon memory one made me pause; I would pay for a scent that feels like Lucknow.",
-   "round": 1,
-   "step": "Review",
-   "to": "lead",
-   "persona": "Farah, 35-44",
-   "data": {
-    "scores": [
-     {
-      "id": "R1-01",
-      "score": 6,
-      "reason": "Self-gift angle felt fresh, notes familiar"
-     },
-     {
-      "id": "R1-02",
-      "score": 7,
-      "reason": "Grandmother memory felt warm, but gifty"
-     },
-     {
-      "id": "R1-03",
-      "score": 4,
-      "reason": "Long-distance romance felt generic"
-     },
-     {
-      "id": "R1-04",
-      "score": 3,
-      "reason": "Too obvious, boxed for him"
-     },
-     {
-      "id": "R1-05",
-      "score": 6,
-      "reason": "Lucknow detail helped, still sentimental"
-     },
-     {
-      "id": "R1-06",
-      "score": 9,
-      "reason": "School veranda rain felt vivid"
-     },
-     {
-      "id": "R1-07",
-      "score": 5,
-      "reason": "Nice notes, but clearly gift packaging"
-     },
-     {
-      "id": "R1-08",
-      "score": 3,
-      "reason": "Flat, repetitive perfume copy"
-     },
-     {
-      "id": "R1-09",
-      "score": 4,
-      "reason": "Cute idea, but too couple-focused"
-     },
-     {
-      "id": "R1-10",
-      "score": 5,
-      "reason": "Good memory hook, aimed at him"
-     }
-    ]
-   }
-  },
-  {
-   "seq": 16,
-   "at": 1798018944994,
-   "type": "message",
-   "agent": "panel",
-   "text": "Mostly felt like Valentine's retargeting with gift boxes. The memory-led mogra and monsoon ones felt more real, but I'd still check reviews and compare ml before tapping buy.",
-   "round": 1,
-   "step": "Review",
-   "to": "lead",
-   "persona": "Rohit, 25-34",
-   "data": {
-    "scores": [
-     {
-      "id": "R1-01",
-      "score": 5,
-      "reason": "Self-gift angle okay, price feels high"
-     },
-     {
-      "id": "R1-02",
-      "score": 7,
-      "reason": "Grandmother memory felt genuinely specific"
-     },
-     {
-      "id": "R1-03",
-      "score": 6,
-      "reason": "Long-distance angle decent, slightly polished"
-     },
-     {
-      "id": "R1-04",
-      "score": 3,
-      "reason": "Generic gifting copy, nothing new"
-     },
-     {
-      "id": "R1-05",
-      "score": 7,
-      "reason": "Specific cities and dusk felt honest"
-     },
-     {
-      "id": "R1-06",
-      "score": 8,
-      "reason": "Monsoon memory stood out strongly"
-     },
-     {
-      "id": "R1-07",
-      "score": 4,
-      "reason": "Same idea, flattened into gifting"
-     },
-     {
-      "id": "R1-08",
-      "score": 2,
-      "reason": "Vague person, obvious upsell"
-     },
-     {
-      "id": "R1-09",
-      "score": 4,
-      "reason": "Cute premise but too scripted"
-     },
-     {
-      "id": "R1-10",
-      "score": 6,
-      "reason": "Nice detail, still gift-box pushy"
-     }
-    ]
-   }
-  },
-  {
-   "seq": 17,
-   "at": 1798018944994,
-   "type": "message",
-   "agent": "panel",
-   "text": "Honestly, the couple-coded ones made me bored fast. The self-buy and memory ones felt more real, but I’m still price-checking before tapping anything.",
-   "round": 1,
-   "step": "Review",
-   "to": "lead",
-   "persona": "Ananya, 18-24",
-   "data": {
-    "scores": [
-     {
-      "id": "R1-01",
-      "score": 8,
-      "reason": "Self-buy angle actually got me"
-     },
-     {
-      "id": "R1-02",
-      "score": 7,
-      "reason": "Grandmother memory felt sincere"
-     },
-     {
-      "id": "R1-03",
-      "score": 5,
-      "reason": "Long-distance gift felt generic"
-     },
-     {
-      "id": "R1-04",
-      "score": 3,
-      "reason": "Too obvious Valentine's packaging"
-     },
-     {
-      "id": "R1-05",
-      "score": 4,
-      "reason": "Nice idea, repeats too much"
-     },
-     {
-      "id": "R1-06",
-      "score": 9,
-      "reason": "Monsoon memory felt vivid"
-     },
-     {
-      "id": "R1-07",
-      "score": 4,
-      "reason": "Gift-box angle felt forced"
-     },
-     {
-      "id": "R1-08",
-      "score": 2,
-      "reason": "Another basic couple ad"
-     },
-     {
-      "id": "R1-09",
-      "score": 6,
-      "reason": "Cute, but still couple-focused"
-     },
-     {
-      "id": "R1-10",
-      "score": 1,
-      "reason": "Not for me at all"
-     }
-    ]
-   }
-  },
-  {
-   "seq": 18,
-   "at": 1798018963364,
-   "type": "message",
-   "agent": "critic",
-   "text": "Two ideas break the never rules: \"video call feels closer\" is a mood claim, and \"Valentine's ads forget grandmothers\" is an unprovable claim about other brands. \"Two cities, one mogra\" repeats \"Two cities, one mogra dusk\". Three assume a partner the buyer may not have.",
-   "round": 1,
-   "step": "Review",
-   "to": "lead",
-   "data": {
-    "objections": []
-   }
-  },
-  {
-   "seq": 19,
-   "at": 1798018963364,
-   "type": "step",
-   "agent": "system",
-   "text": "Decide",
-   "round": 1,
-   "step": "Decide"
-  },
-  {
-   "seq": 20,
-   "at": 1798018987392,
-   "type": "decision",
-   "agent": "lead",
-   "text": "Running the four strongest sales records: 'June rain, wrapped' (29 purchases, 5.2x), 'Saffron and oudh' (18, 3.2x), 'Monsoon, bottled' (17, 3.0x), 'Same mogra, two cities' (15, 2.3x). Two target 25-34; one 18-24 and one 45+.",
-   "round": 1,
-   "step": "Decide",
-   "to": "critic",
-   "data": {
-    "picks": [
-     {
-      "id": "R1-07",
-      "reason": "Best proven record: 29 purchases at 5.2x ROAS, so it earns a slot despite the 18-24 age.",
-      "headline": "June rain, wrapped for them",
-      "style": "pride",
-      "audience": "18-24"
-     },
-     {
-      "id": "R1-08",
-      "reason": "Strong 25-34 record: 18 purchases at 3.2x ROAS, matching the priority audience.",
-      "headline": "Saffron and oudh for your person",
-      "style": "pride",
-      "audience": "25-34"
-     },
-     {
-      "id": "R1-06",
-      "reason": "Strong 45+ record: 17 purchases at 3.0x ROAS, with the best Panel scores among proven ads.",
-      "headline": "Monsoon, bottled",
-      "style": "nostalgia",
-      "audience": "45+"
-     },
-     {
-      "id": "R1-03",
-      "reason": "Best 25-34 rhyme record: 15 purchases at 2.3x ROAS, ahead of the weaker gifting and contradiction options.",
-      "headline": "Same mogra, two cities, one evening",
-      "style": "rhyme",
-      "audience": "25-34"
+      "purchases": 7,
+      "impressions": 31108
      }
     ],
-    "replies": [
-     {
-      "objection": "'Same mogra, two cities' repeats the never-run 'Two cities, one mogra dusk'.",
-      "reply": "The never-run 'Two cities, one mogra dusk' is not in this round, so the two lines will not run together; 'Same mogra, two cities' also has a real record of 15 purchases at 2.3x."
-     },
-     {
-      "objection": "The long-distance couple angle assumes a partner the buyer may not have.",
-      "reply": "'Same mogra, two cities' is aimed at the long-distance couple segment specifically; it is one of four ads, and the other three do not require a partner. Its 15 purchases at 2.3x justify the slot."
-     },
-     {
-      "objection": "'Saffron and oudh' says 'your person', which may assume a partner.",
-      "reply": "'Your person' can mean a partner or someone close, and the copy does not say Valentine's couple; its 18 purchases at 3.2x in 25-34 make it the strongest priority-audience pick."
-     }
-    ],
-    "draft": true
-   }
-  },
-  {
-   "seq": 21,
-   "at": 1798018995169,
-   "type": "message",
-   "agent": "critic",
-   "text": "Two drags: \"Same mogra\" sat at 2.3x, under our 2.5x target, and pulled the round down. Bigger gap: nothing in the mix sells Valentine gifting. \"June rain\" and \"Monsoon, bottled\" read as monsoon buys, wrong for February.",
-   "round": 1,
-   "step": "Decide",
-   "to": "lead",
-   "data": {
-    "doubts": [
-     "\"Same mogra\" returned 2.3x against a 2.5x target; it was the weakest proven ad and should not have held a slot without a fallback.",
-     "No ad in the four frames Valentine's as a gift occasion. \"June rain, wrapped for them\" and \"Monsoon, bottled\" lean on June rain imagery, which is off-season in February and unlikely to convert gift buyers.",
-     "Only two ads target 25-34, the priority audience, and one of those is the underperforming \"Same mogra.\" The 18-24 slot held by \"June rain\" could have gone to a 25-34 gifting angle."
-    ]
-   }
-  },
-  {
-   "seq": 22,
-   "at": 1798019029546,
-   "type": "decision",
-   "agent": "lead",
-   "text": "Round 1: 'June rain, wrapped' and 'Saffron and oudh' for proven sales and gift boxes; 'Monsoon, bottled' for 45+ memory; 'Two cities, one mogra' as the one new run covering 25-34 gifting.",
-   "round": 1,
-   "step": "Decide",
-   "to": "team",
-   "data": {
-    "picks": [
-     {
-      "id": "R1-07",
-      "reason": "Strongest record: 29 purchases at 5.2x, and the gift box makes it usable for Valentine's.",
-      "headline": "June rain, wrapped for them",
-      "style": "pride",
-      "audience": "18-24"
-     },
-     {
-      "id": "R1-08",
-      "reason": "18 purchases at 3.2x in the priority 25-34 group, with a gift box and Indian ingredients.",
-      "headline": "Saffron and oudh for your person",
-      "style": "pride",
-      "audience": "25-34"
-     },
-     {
-      "id": "R1-06",
-      "reason": "17 purchases at 3.0x and the top Panel score at 45+, so it keeps the memory-led angle.",
-      "headline": "Monsoon, bottled",
-      "style": "nostalgia",
-      "audience": "45+"
-     },
-     {
-      "id": "R1-05",
-      "reason": "The one new run: style sold 17 at 3.0x at other ages, and it covers 25-34 long-distance gifting with a gift box.",
-      "headline": "Two cities, one mogra dusk",
-      "style": "nostalgia",
-      "audience": "25-34"
-     }
-    ],
-    "replies": [
-     {
-      "objection": "'Same mogra' returned 2.3x against a 2.5x target; it was the weakest proven ad and should not have held a slot without a fallback.",
-      "reply": "Dropped 'Same mogra'. 'Two cities, one mogra' is the fallback: never run at 25-34, but the style did 17 purchases at 3.0x at other ages and it carries a gift box."
-     },
-     {
-      "objection": "No ad in the four frames Valentine's as a gift occasion. 'June rain, wrapped for them' and 'Monsoon, bottled' lean on June rain imagery, which is off-season in February and unlikely to convert gift buyers.",
-      "reply": "Gifting is now explicit in 'June rain, wrapped', 'Saffron and oudh' and 'Two cities, one mogra' through gift boxes. 'Monsoon, bottled' stays as the 45+ memory ad because 17 purchases at 3.0x and Panel 10 at 45+ outweigh the seasonal wording."
-     },
-     {
-      "objection": "Only two ads target 25-34, the priority audience, and one of those is the underperforming 'Same mogra.' The 18-24 slot held by 'June rain' could have gone to a 25-34 gifting angle.",
-      "reply": "The 25-34 gifting slot is now 'Two cities, one mogra'. I kept 'June rain' because 29 purchases at 5.2x is the strongest record; the other 25-34 option with a record is 'Same mogra' at 2.3x, below target."
-     }
-    ],
-    "draft": false
-   }
-  },
-  {
-   "seq": 23,
-   "at": 1798019029547,
-   "type": "step",
-   "agent": "system",
-   "text": "Live",
-   "round": 1,
-   "step": "Live"
-  },
-  {
-   "seq": 24,
-   "at": 1798019032160,
-   "type": "budget",
-   "agent": "system",
-   "text": "Day 2: budget moved.",
-   "round": 1,
-   "step": "Live",
-   "data": {
-    "day": 2,
-    "moves": [
-     {
-      "ad": "A",
-      "from": 0.25,
-      "to": 0.5,
-      "stopped": false,
-      "roas": 4.718782791185729,
-      "purchases": 9,
-      "spend": 2859
-     },
-     {
-      "ad": "B",
-      "from": 0.25,
-      "to": 0.07933686682326775,
-      "stopped": false,
-      "roas": 1.2593629681484073,
-      "purchases": 2,
-      "spend": 2857
-     },
-     {
-      "ad": "C",
-      "from": 0.25,
-      "to": 0.3672458635865959,
-      "stopped": false,
-      "roas": 3.1480574028701436,
-      "purchases": 6,
-      "spend": 2857
-     },
-     {
-      "ad": "D",
-      "from": 0.25,
-      "to": 0.05341726959013638,
-      "stopped": false,
-      "roas": 0.9093454672733636,
-      "purchases": 2,
-      "spend": 2857
-     }
-    ]
-   },
-   "quiet": true
-  },
-  {
-   "seq": 25,
-   "at": 1798019035417,
-   "type": "message",
-   "agent": "analyst",
-   "text": "Ad A went 25% to 50% and C 25% to 37% after ROAS 4.7x and 3.1x. B fell 25% to 8% and D 25% to 5% after 1.3x and 0.9x. B, C and D have under 8 purchases, so those results are early.",
-   "round": 1,
-   "step": "Live",
-   "to": "team"
-  },
-  {
-   "seq": 26,
-   "at": 1798019038022,
-   "type": "budget",
-   "agent": "system",
-   "text": "Day 4: budget moved, ad B and D stopped.",
-   "round": 1,
-   "step": "Live",
-   "data": {
-    "day": 4,
-    "moves": [
-     {
-      "ad": "A",
-      "from": 0.5,
-      "to": 0.5,
-      "stopped": false,
-      "roas": 3.147322990785023,
-      "purchases": 18,
-      "spend": 8573
-     },
-     {
-      "ad": "B",
-      "from": 0.07933686682326775,
-      "to": 0,
-      "stopped": true,
-      "roas": 0.9556440903054448,
-      "purchases": 2,
-      "spend": 3765
-     },
-     {
-      "ad": "C",
-      "from": 0.3672458635865959,
-      "to": 0.5,
-      "stopped": false,
-      "roas": 3.400538777825039,
-      "purchases": 16,
-      "spend": 7053
-     },
-     {
-      "ad": "D",
-      "from": 0.05341726959013638,
-      "to": 0,
-      "stopped": true,
-      "roas": 0.7493510239400057,
-      "purchases": 2,
-      "spend": 3467
-     }
-    ]
-   },
-   "quiet": true
-  },
-  {
-   "seq": 27,
-   "at": 1798019041300,
-   "type": "message",
-   "agent": "analyst",
-   "text": "Ad C moved from 37% to 50% of daily budget and Ad A stayed at 50%, based on ROAS 3.4x and 3.1x. Ads B and D were stopped at 1.0x and 0.7x; both have under 8 purchases, so those results are early.",
-   "round": 1,
-   "step": "Live",
-   "to": "team"
-  },
-  {
-   "seq": 28,
-   "at": 1798019045210,
-   "type": "step",
-   "agent": "system",
-   "text": "Learn",
-   "round": 1,
-   "step": "Learn"
-  },
-  {
-   "seq": 29,
-   "at": 1798019081784,
-   "type": "message",
-   "agent": "analyst",
-   "text": "Combined this round with past ads. Indian pride is strongest for 18-24 and overall; Nostalgia is strongest for 45+. For 25-34, Indian pride beats average. Rhyme and Contradiction lag in older groups.",
-   "round": 1,
-   "step": "Learn",
-   "to": "lead",
-   "data": {
-    "proposed": [
-     {
-      "text": "For ages 18-24, Indian pride did better than Gifting: 61 purchases at 3.6x ROAS versus 13 at 2.0x.",
-      "audience": "18-24",
-      "style": "pride",
-      "direction": "better",
-      "versus": "gifting",
-      "evidence": "Indian pride: 61 purchases at 3.6x ROAS; Gifting: 13 purchases at 2.0x ROAS."
-     },
-     {
-      "text": "For ages 18-24, Indian pride did better than average: 61 purchases at 3.6x ROAS versus 78 at 2.7x.",
-      "audience": "18-24",
-      "style": "pride",
-      "direction": "better",
-      "versus": "average",
-      "evidence": "Indian pride: 61 purchases at 3.6x ROAS; 18-24 average: 78 purchases at 2.7x ROAS."
-     },
-     {
-      "text": "For ages 25-34, Indian pride did better than Gifting: 20 purchases at 2.5x ROAS versus 7 at 1.5x.",
-      "audience": "25-34",
-      "style": "pride",
-      "direction": "better",
-      "versus": "gifting",
-      "evidence": "Indian pride: 20 purchases at 2.5x ROAS; Gifting: 7 purchases at 1.5x ROAS."
-     },
-     {
-      "text": "For ages 45+, Nostalgia did better than Contradiction: 46 purchases at 2.9x ROAS versus 9 at 1.4x.",
-      "audience": "45+",
-      "style": "nostalgia",
-      "direction": "better",
-      "versus": "contradiction",
-      "evidence": "Nostalgia: 46 purchases at 2.9x ROAS; Contradiction: 9 purchases at 1.4x ROAS."
-     },
-     {
-      "text": "Across all ages, Indian pride did better than average: 81 purchases at 3.2x ROAS versus 216 at 2.3x.",
-      "audience": "all",
-      "style": "pride",
-      "direction": "better",
-      "versus": "average",
-      "evidence": "Indian pride: 81 purchases at 3.2x ROAS; all styles: 216 purchases at 2.3x ROAS."
-     }
-    ]
-   }
-  },
-  {
-   "seq": 30,
-   "at": 1798019090097,
-   "type": "lessons",
-   "agent": "lead",
-   "text": "Round 1: two khus rows hit 2.8x, above the 2.5x target; both 25-34 rows missed at 1.0x and 0.7x. Round 2: move spend to \"Indian pride 18-24 khus\" and \"Nostalgia 45+ khus\", cut 25-34. No lessons saved; evidence is too thin.",
-   "round": 1,
-   "step": "Learn",
-   "to": "team",
-   "data": {
-    "lessons": []
-   }
-  },
-  {
-   "seq": 31,
-   "at": 1798019090097,
-   "type": "step",
-   "agent": "system",
-   "text": "Research",
-   "round": 2,
-   "step": "Research"
-  },
-  {
-   "seq": 32,
-   "at": 1798019101670,
-   "type": "message",
-   "agent": "analyst",
-   "text": "Two results are strong: \"Indian pride\" 18-24 khus and \"Nostalgia\" 45+ khus. The 25-34 oudh and mogra results are early at 2 purchases each, so cannot judge. These numbers do not show style or age caused the outcomes.",
-   "round": 2,
-   "step": "Research",
-   "to": "lead",
-   "data": {
     "findings": [
      {
-      "finding": "Strong result for \"Indian pride\" 18-24 khus.",
-      "evidence": "32 purchases, ROAS 2.8x, click rate 2.57%, spend ₹17,144.",
+      "finding": "“Everyday ritual” at 35-44 with mogra is the clearest winner in this set.",
+      "evidence": "26 purchases, ROAS 4.0x, click rate 2.13%, spend ₹8,400.",
       "strength": "strong"
      },
      {
-      "finding": "Strong result for \"Nostalgia\" 45+ khus.",
-      "evidence": "29 purchases, ROAS 2.8x, click rate 2.30%, spend ₹15,624.",
+      "finding": "“Nostalgia” at 18-24 with mogra performed well.",
+      "evidence": "22 purchases, ROAS 3.4x, click rate 1.73%, spend ₹8,400.",
       "strength": "strong"
      },
      {
-      "finding": "Early result for \"Indian pride\" 25-34 oudh.",
-      "evidence": "2 purchases, ROAS 1.0x, click rate 1.53%, spend ₹3,765; under 8 purchases.",
-      "strength": "weak"
+      "finding": "“Nostalgia” at 25-34 with khus performed well.",
+      "evidence": "19 purchases, ROAS 3.4x, click rate 2.73%, spend ₹8,400.",
+      "strength": "strong"
      },
      {
-      "finding": "Early result for \"Nostalgia\" 25-34 mogra.",
-      "evidence": "2 purchases, ROAS 0.7x, click rate 1.14%, spend ₹3,467; under 8 purchases.",
-      "strength": "weak"
-     }
-    ],
-    "rows": [
-     {
-      "id": "R1-07",
-      "style": "pride",
-      "audience": "18-24",
-      "product": "khus",
-      "spend": 17144,
-      "impressions": 63494,
-      "clicks": 1631,
-      "purchases": 32,
-      "value": 47968,
-      "roas": 2.7979468035464303,
-      "cac": 535.75,
-      "ctr": 0.025687466532270765,
-      "cpc": 10.511342734518701
+      "finding": "“Gifting” at 18-24 with oudh performed well.",
+      "evidence": "15 purchases, ROAS 3.2x, click rate 2.78%, spend ₹8,400.",
+      "strength": "strong"
      },
      {
-      "id": "R1-08",
-      "style": "pride",
-      "audience": "25-34",
-      "product": "oudh",
-      "spend": 3765,
-      "impressions": 13944,
-      "clicks": 214,
-      "purchases": 2,
-      "value": 3598,
-      "roas": 0.9556440903054448,
-      "cac": 1882.5,
-      "ctr": 0.015347102696500288,
-      "cpc": 17.593457943925234
+      "finding": "“Nostalgia” at 35-44 with khus is positive but weaker.",
+      "evidence": "10 purchases, ROAS 1.8x, click rate 2.21%, spend ₹8,400.",
+      "strength": "strong"
      },
      {
-      "id": "R1-06",
-      "style": "nostalgia",
-      "audience": "45+",
-      "product": "khus",
-      "spend": 15624,
-      "impressions": 57865,
-      "clicks": 1331,
-      "purchases": 29,
-      "value": 43471,
-      "roas": 2.782322068612391,
-      "cac": 538.7586206896551,
-      "ctr": 0.023001814568391947,
-      "cpc": 11.738542449286252
-     },
-     {
-      "id": "R1-05",
-      "style": "nostalgia",
-      "audience": "25-34",
-      "product": "mogra",
-      "spend": 3467,
-      "impressions": 12842,
-      "clicks": 147,
-      "purchases": 2,
-      "value": 2598,
-      "roas": 0.7493510239400057,
-      "cac": 1733.5,
-      "ctr": 0.011446815137828999,
-      "cpc": 23.58503401360544
+      "finding": "“Nostalgia” at 45+ with oudh is modest.",
+      "evidence": "8 purchases, ROAS 1.7x, click rate 1.27%, spend ₹8,400.",
+      "strength": "strong"
      }
     ]
-   }
+   },
+   "step": "Research",
+   "text": "Best reads: “Everyday ritual” at 35-44 and “Nostalgia” at 18-24 and 25-34. “Contradiction” and “Rhyme” look weak, but several groups have under 8 purchases, so early. These are associations, not proof of cause.",
+   "type": "message",
+   "agent": "analyst",
+   "round": 1
   },
   {
-   "seq": 33,
-   "at": 1798019101670,
+   "at": 1798021167522,
+   "seq": 6,
+   "step": "Ideas",
+   "text": "Ideas",
    "type": "step",
    "agent": "system",
-   "text": "Ideas",
-   "round": 2,
-   "step": "Ideas"
+   "round": 1
   },
   {
-   "seq": 34,
-   "at": 1798019168589,
-   "type": "message",
-   "agent": "lead",
-   "text": "Round 2 brief: reach women 25-34 first, plus 18-24 and 45+ where sales are proven. Make ads feel proud of Indian scent, warm with memory, bold and tender, and glad to gift. Avoid couple-only assumptions.",
-   "round": 2,
-   "step": "Ideas",
+   "at": 1798021203537,
    "to": "creatives",
+   "seq": 7,
    "data": {
-    "brief": "Round 2 is the last round. Reach women 25-34 first, plus 18-24 and 45+ where past sales are proven. Ads should make people feel proud of Indian scent, warm with memory, bold and tender, and glad to gift. Avoid couple-only assumptions; show self-buy and friend or family gifting too. Each style note below gives the age group, product and evidence. Do not move a style to an age group where it sold poorly.",
+    "brief": "Round 1: reach women 25-34 first. Product is the box set only; no gifting angle in copy or framing. Make them feel quietly remembered and close, like a private memory, not a grand romance. Use khus, mogra and oudh boxes. Notes assign each style to its best-selling age group; Gifting style is held because the user ruled out gifting. Keep Contradiction and Rhyme small; evidence is thin.",
     "notes": [
      {
-      "creative": "creative-1",
-      "note": "Contradiction: 25-34, oudh. Best age for this style: 8 purchases at 1.7x. Keep it small; below target. Situation: bold and tender, not couple-only."
+      "note": "Women 25-34, khus box. P1: Nostalgia 25-34 khus, 19 purchases, ROAS 3.4x, CTR 2.73%. Situation: long-distance couple replaying a shared evening. Lead with this; it matches the user's first audience.",
+      "creative": "creative-3"
      },
      {
-      "creative": "creative-2",
-      "note": "Rhyme: 45+, oudh. Best age for this style: 11 purchases at 2.4x. Situation: familiar scent and home ritual, not a couple story."
+      "note": "Women 35-44, mogra box. P8: Everyday ritual 35-44 mogra, 26 purchases, ROAS 4.0x, CTR 2.13%. Situation: the small daily ritual after a long day. Strongest past result; run as secondary.",
+      "creative": "creative-4"
      },
      {
-      "creative": "creative-3",
-      "note": "Nostalgia: 45+, khus. Strongest: 46 purchases at 2.9x across past and round 1. Situation: after-dinner memory of home; use khus again."
+      "note": "Women 18-24, khus box. P6: Contradiction 18-24 khus, 8 purchases, ROAS 1.4x, CTR 1.69%. Situation: new couple, first Valentine's, saying the awkward true thing. Weak; keep spend small.",
+      "creative": "creative-1"
      },
      {
-      "creative": "creative-4",
-      "note": "Indian pride: 18-24, khus. Strongest: 61 purchases at 3.6x across past and round 1. Situation: young buyer proud of Indian scent, self-buy or gift."
+      "note": "Women 35-44, khus box. P10: Rhyme 35-44 khus, 7 purchases, ROAS 1.2x, CTR 1.21%. Situation: a couple who finish each other's lines. Weak; small test only.",
+      "creative": "creative-2"
      },
      {
-      "creative": "creative-5",
-      "note": "Gifting: 18-24, mogra. Best age for this style: 13 purchases at 2.0x. Situation: gift for a friend or sibling, not only a partner."
+      "note": "Hold this round. User ruled out gifting angle. If we need a fifth later, 18-24, oudh box, P11: Gifting 18-24 oudh, 15 purchases, ROAS 3.2x, CTR 2.78%, but strip gift framing.",
+      "creative": "creative-5"
      }
     ]
-   }
+   },
+   "step": "Ideas",
+   "text": "Round 1 brief is in. Lead with women 25-34, no gifting angle, gift boxes only. Ads should feel like a private memory, not a campaign. Each Creative has a note with age group, product and evidence; Gifting style is held.",
+   "type": "message",
+   "agent": "lead",
+   "round": 1
   },
   {
-   "seq": 35,
-   "at": 1798019172595,
-   "type": "ideas",
-   "agent": "creative-1",
-   "text": "Everyone will say drop \"oudh rose\" since it did 1.7x. I'd run it small anyway for 25-34 women; it's our most Indian story. Pair it with \"vetiver and wet earth\" for 45+. Keep both cheap; the 18-24 data is too thin to bet on.",
-   "round": 2,
-   "step": "Ideas",
+   "at": 1798021208322,
    "to": "lead",
+   "seq": 8,
    "data": {
     "ideas": [
      {
-      "id": "R2-01",
-      "style": "contradiction",
-      "creative": "creative-1",
-      "headline": "Buy the oudh. Wear it to your own table.",
-      "text": "Valentine's isn't a reservation for two. Oudh, rose and saffron, ₹1,799, in a gift box you can keep for yourself. Made in India, worn on your terms.",
-      "product": "oudh",
-      "audience": "25-34",
-      "feeling": "Bold and tender, self-buy",
-      "scene": "A steel tiffin and a single rose on a Bengaluru balcony table at dusk; the oudh bottle stands in its open gift box beside a lit diya. No faces.",
-      "facts": [
-       "O1",
-       "O2",
-       "B3",
-       "B4",
-       "B1"
-      ],
-      "problems": []
-     },
-     {
-      "id": "R2-02",
-      "style": "contradiction",
-      "creative": "creative-1",
-      "headline": "His shirt still smells of a June you shared",
-      "text": "Khus, wet earth and lime, ₹1,499. A bottle for the father or friend who never asks for anything. Gift box included, shipped across India.",
-      "product": "khus",
-      "audience": "45+",
-      "feeling": "Warm with memory, family gifting",
-      "scene": "A folded cotton shirt on a charpoy in a Kerala courtyard after rain, wet red earth visible; the khus bottle sits on the woven frame beside it. No faces.",
-      "facts": [
-       "K1",
-       "K2",
-       "B4",
-       "B5"
-      ],
-      "problems": []
-     }
-    ]
-   }
-  },
-  {
-   "seq": 36,
-   "at": 1798019175979,
-   "type": "ideas",
-   "agent": "creative-3",
-   "text": "Two ideas. 'Khus and the verandah after dinner' for 45+ rebuilds the proven khus nostalgia play; 'Mogra in the steel tiffin bag' targets women 25-34, self-buy. I would run the khus one first, evidence is strongest there.",
-   "round": 2,
-   "step": "Ideas",
-   "to": "lead",
-   "data": {
-    "ideas": [
-     {
-      "id": "R2-03",
-      "style": "nostalgia",
-      "creative": "creative-3",
-      "headline": "After dinner, the fan, the khus mats",
-      "text": "Dessert done, everyone drifts to the verandah. Khus screens over the windows, water hissing on them, that green smell filling the courtyard. We bottled it. Khus Monsoon, ₹1,499.",
-      "product": "khus",
-      "audience": "45+",
-      "feeling": "The after-dinner hush of a family home, khus mats hung and wetted against the heat",
-      "scene": "An old Delhi verandah at night, string cot, brass tumbler on the floor, wet khus mats in the window frame, the Khus Monsoon bottle on the cot",
-      "facts": [
-       "K1",
-       "K2",
-       "B1"
-      ],
-      "problems": []
-     },
-     {
-      "id": "R2-04",
-      "style": "nostalgia",
-      "creative": "creative-3",
-      "headline": "Mogra, packed beside the lunch boxes",
-      "text": "Some gifts aren't for a partner. This one is for the friend who carried your tiffin through four years of college. Mogra Evening, jasmine picked at dusk, ₹1,299, gift box ready.",
-      "product": "mogra",
-      "audience": "25-34",
-      "feeling": "Friendship gifting, the college tiffin as a shared memory",
-      "scene": "A Mumbai local train seat at dusk, a steel tiffin and a folded dupatta in a cloth bag, the Mogra Evening gift box resting between them",
-      "facts": [
-       "M1",
-       "M2",
-       "B4"
-      ],
-      "problems": []
-     }
-    ]
-   }
-  },
-  {
-   "seq": 37,
-   "at": 1798019176440,
-   "type": "ideas",
-   "agent": "creative-2",
-   "text": "Two ideas: \"Didi, this one's yours\" for women 25-34 on Instagram, self-buy mogra tied to a mummy's dressing table memory. And \"Ghar ki shaam, oudh ki baat\" for 45+ on Facebook, oudh as an evening home ritual. I would run the mogra one first; 25-34 is our main audience and self-buy fits Round 2. Both copy the note's rhyme style.",
-   "round": 2,
-   "step": "Ideas",
-   "to": "lead",
-   "data": {
-    "ideas": [
-     {
-      "id": "R2-05",
-      "style": "rhyme",
-      "creative": "creative-2",
-      "headline": "Mummy's table had mogra. So does yours.",
-      "text": "Dressing table, diya, mogra in the air. Didi, shame ka time hai, apne liye le lo. Mogra Evening, ₹1,299, gift box mein. Made in India, shipped across India.",
-      "product": "mogra",
-      "audience": "25-34",
-      "feeling": "Warm memory of a mother's dressing table, pride in buying Indian for yourself",
-      "scene": "A woman's dressing table at dusk in a Delhi flat, steel mirror, diya lit, marigolds in a small bowl, the mogra bottle beside them, no faces.",
+      "id": "R1-01",
+      "text": "Valentine's plans talk about dinners and roses. Skip that. Mogra Evening, jasmine picked at dusk, green tea, white musk, ₹1,299, in its own gift box. Yours, not anyone's.",
       "facts": [
        "B1",
        "B2",
@@ -2473,801 +1332,1962 @@
        "M1",
        "M2"
       ],
+      "scene": "A Delhi balcony at dusk, one steel chair, a half-read paperback on it, the mogra gift box open beside the bottle",
+      "style": "contradiction",
+      "feeling": "Quietly remembered, a private moment kept for yourself",
+      "product": "mogra",
+      "audience": "25-34",
+      "creative": "creative-1",
+      "headline": "Buy it for yourself, not for him",
       "problems": []
      },
      {
-      "id": "R2-06",
-      "style": "rhyme",
-      "creative": "creative-2",
-      "headline": "Evening paan nahi, oudh ki baat.",
-      "text": "Terrace, chai, radio slow. Papa ke liye, ya aap hi ke liye. Oudh Rose, rose and saffron with agarwood, ₹1,799, gift box ready. Made in India, shipped pan-India.",
-      "product": "oudh",
-      "audience": "45+",
-      "feeling": "Familiar evening at home, a ritual scent, gifting to a parent or self",
-      "scene": "A home terrace in Lucknow at dusk, two steel chai cups on a small table, a folded newspaper, an old radio, the oudh bottle on the table, no faces.",
+      "id": "R1-02",
+      "text": "Everyone sends red roses in February. Send nothing. Wear Oudh Rose instead: agarwood, rose, a touch of saffron, ₹1,799 in its gift box. A close memory, not a spectacle.",
       "facts": [
        "B1",
+       "B2",
        "B4",
        "O1",
        "O2"
       ],
+      "scene": "A Kolkata kitchen after cooking, mustard oil tin on the counter, the oudh bottle resting in its open gift box beside it",
+      "style": "contradiction",
+      "feeling": "Close and private, like an old shared memory",
+      "product": "oudh",
+      "audience": "25-34",
+      "creative": "creative-1",
+      "headline": "No roses this year",
       "problems": []
      }
     ]
-   }
+   },
+   "step": "Ideas",
+   "text": "Contradiction angle: skip the grand Valentine's gesture entirely. Idea \"Buy it for yourself, not him\" (mogra, 25-34) is the one I'd run; \"No roses this year\" (oudh, 25-34) as the second. Khus evidence at 25-34 is thin so I left it out. No gifting framing, boxes shown as packaging only.",
+   "type": "ideas",
+   "agent": "creative-1",
+   "round": 1
   },
   {
-   "seq": 38,
-   "at": 1798019185542,
-   "type": "ideas",
-   "agent": "creative-4",
-   "text": "Two ideas: 'Khus for the friend' (khus, 18-24, self or friend gift) and 'Mogra for the woman' (mogra, 25-34, gifting to mother). I would run the khus one first; it has the strongest sales proof.",
-   "round": 2,
-   "step": "Ideas",
+   "at": 1798021211431,
    "to": "lead",
+   "seq": 9,
    "data": {
     "ideas": [
      {
-      "id": "R2-07",
-      "style": "pride",
-      "creative": "creative-4",
-      "headline": "Khus for the friend who splits autos",
-      "text": "Khus, wet earth, lime. ₹1,499. Made in India. Buy it for yourself this June, or hand it to the friend who waits with you at the bus stop.",
-      "product": "khus",
-      "audience": "18-24",
-      "feeling": "proud, nostalgic, generous",
-      "scene": "A khus bottle on a hostel windowsill beside a steel tumbler, wet balcony railing and first rain outside, evening light, no faces.",
+      "id": "R1-03",
+      "text": "Kabhi kabhi koi purani yaad aise aati hai, jaise shaam ki mogra. Mogra, green tea, white musk. ₹1,299, gift box ke saath.",
       "facts": [
+       "B4",
+       "M1",
+       "M2",
+       "B1"
+      ],
+      "scene": "A wooden windowsill in an old Bombay flat at dusk, a small brass diya beside the mogra gift box, marigold strings hanging outside the window.",
+      "style": "rhyme",
+      "feeling": "Quietly remembered, a private evening memory",
+      "product": "mogra",
+      "audience": "25-34",
+      "creative": "creative-2",
+      "headline": "Duski yaad, uski mogra",
+      "problems": []
+     },
+     {
+      "id": "R1-04",
+      "text": "Woh baarish jo gilli mitti laati hai, ab ek botal mein. Khus, wet earth, lime. ₹1,499, gift box ke saath.",
+      "facts": [
+       "B4",
        "K1",
        "K2",
        "B1"
       ],
+      "scene": "A rain-soaked veranda in Kerala, two steel tumblers of chai on a wet cane table next to the open khus gift box, rain streaking the green courtyard.",
+      "style": "rhyme",
+      "feeling": "Close and familiar, like finishing each other's lines",
+      "product": "khus",
+      "audience": "35-44",
+      "creative": "creative-2",
+      "headline": "June ki pehli baarish",
+      "problems": []
+     }
+    ]
+   },
+   "step": "Ideas",
+   "text": "Two ideas: \"Duski yaad\" with mogra for 25-34 and \"Pehli baarish\" with khus for 35-44. I would run mogra first; the 35-44 khus data is thin, 7 purchases at 1.2x, so keep it small.",
+   "type": "ideas",
+   "agent": "creative-2",
+   "round": 1
+  },
+  {
+   "at": 1798021212556,
+   "to": "lead",
+   "seq": 10,
+   "data": {
+    "ideas": [
+     {
+      "id": "R1-05",
+      "text": "Somebody you knew smelled like this after the rain. Khus and wet earth, bottled. Comes in a gift box, shipped across India. ₹1,499.",
+      "facts": [
+       "K1",
+       "K2",
+       "B1",
+       "B4",
+       "B5"
+      ],
+      "scene": "A worn steel balcony railing on a Mumbai evening, wet clothes drying inside, a khus perfume bottle on the ledge beside a clay diya.",
+      "style": "ritual",
+      "feeling": "A quiet memory of someone close, almost forgotten until it returns",
+      "product": "khus",
+      "audience": "25-34",
+      "creative": "creative-4",
+      "headline": "Remember the first rain of June",
       "problems": []
      },
      {
-      "id": "R2-08",
-      "style": "pride",
-      "creative": "creative-4",
-      "headline": "Mogra for the woman who raised you",
-      "text": "Mogra and green tea. Mogra Evening is ₹1,299, in a gift box. Give it to your mother this Valentine's, or keep it for the evening you finally sit down.",
+      "id": "R1-06",
+      "text": "The kitchen is finally quiet. Mogra and green tea, for the small ritual that waits for you. Made in India, in a gift box. ₹1,299.",
+      "facts": [
+       "M1",
+       "M2",
+       "B1",
+       "B4"
+      ],
+      "scene": "A small Indian kitchen at night, folded towels on the counter, a mogra perfume bottle beside a steel tumbler of water.",
+      "style": "ritual",
+      "feeling": "The day is done, one small moment belongs only to you",
       "product": "mogra",
+      "audience": "35-44",
+      "creative": "creative-4",
+      "headline": "Your ten minutes after the dishes",
+      "problems": []
+     }
+    ]
+   },
+   "step": "Ideas",
+   "text": "Two ideas: \"Chai and the first rain\" for women 25-34 on khus, and \"After the dishes\" for women 35-44 on mogra. I would run the mogra one first; the 35-44 evening ritual buying is proven (4.0x, 26 purchases). Budget and testing left to you.",
+   "type": "ideas",
+   "agent": "creative-4",
+   "round": 1
+  },
+  {
+   "at": 1798021214400,
+   "to": "lead",
+   "seq": 11,
+   "data": {
+    "ideas": [
+     {
+      "id": "R1-07",
+      "text": "There's a smell only your closest person knows. Khus, wet earth, lime. Like the terrace in June, before anyone else woke up. Ours, ₹1,499.",
+      "facts": [
+       "K1",
+       "K2",
+       "B4"
+      ],
+      "scene": "An old Lucknow terrace at dawn, wet terracotta floor after rain, a steel tumbler near the khus bottle, indigo sky, clothesline rope overhead",
+      "style": "gifting",
+      "feeling": "Quietly remembered, like a private memory between two people",
+      "product": "khus",
       "audience": "25-34",
-      "feeling": "warm, tender, glad to gift",
-      "scene": "A mogra bottle on a kitchen counter beside a brass tumbler and a steel plate of jasmine flowers, warm tube light, no faces.",
+      "creative": "creative-5",
+      "headline": "A memory that doesn't need words",
+      "problems": []
+     },
+     {
+      "id": "R1-08",
+      "text": "Some evenings stay with you. Mogra at dusk, green tea, white musk. The one your mother wore when the day was done. ₹1,299.",
       "facts": [
        "M1",
        "M2",
        "B4"
       ],
+      "scene": "A Kerala courtyard at dusk, mogra flowers in a brass plate, the mogra bottle beside a steel chai tumbler on a red oxide floor",
+      "style": "gifting",
+      "feeling": "Close and familiar, like being quietly taken care of",
+      "product": "mogra",
+      "audience": "25-34",
+      "creative": "creative-5",
+      "headline": "The smell of evening at home",
       "problems": []
      }
     ]
-   }
-  },
-  {
-   "seq": 39,
-   "at": 1798019191009,
+   },
+   "step": "Ideas",
+   "text": "Three ideas for women 25-34, all private-memory moments, no gifting framing. \"Terrace and the first rain\" (khus) feels strongest, closest to a real shared memory. Run that first, keep the others for round 2 if needed.",
    "type": "ideas",
    "agent": "creative-5",
-   "text": "Two gifting ideas, both 18-24, mogra. \"For the friend moving\" is a farewell gift in a shared flat; \"Your sister's first hostel\" is a sibling gift on move-in day. I would run the sister one first, the gift moment is clearer.",
-   "round": 2,
-   "step": "Ideas",
+   "round": 1
+  },
+  {
+   "at": 1798021220159,
    "to": "lead",
+   "seq": 12,
+   "data": {
+    "ideas": [
+     {
+      "id": "R1-09",
+      "text": "You two still talk like the call might drop. Khus Monsoon smells of wet earth and lime, like the June evening you last shared in Pune.",
+      "facts": [
+       "K1",
+       "K2",
+       "B4"
+      ],
+      "scene": "A busy Mumbai local train window at dusk, rain-streaked glass, a khus bottle resting on a folded seat, city blur outside.",
+      "style": "nostalgia",
+      "feeling": "A private, close memory of a shared evening, quietly remembered",
+      "product": "khus",
+      "audience": "25-34",
+      "creative": "creative-3",
+      "headline": "That missed call at 11pm",
+      "problems": []
+     },
+     {
+      "id": "R1-10",
+      "text": "A terrace, wet clothes on the line, chai going cold. Mogra Evening: jasmine picked at dusk, green tea, white musk. Some evenings stay with you.",
+      "facts": [
+       "M1",
+       "B4"
+      ],
+      "scene": "An old Delhi terrace after rain, drying laundry lines, a steel tumbler of chai, mogra bottle on a ledge beside a potted plant.",
+      "style": "nostalgia",
+      "feeling": "Warm nostalgia for evenings on a family terrace during first rain",
+      "product": "mogra",
+      "audience": "25-34",
+      "creative": "creative-3",
+      "headline": "The terrace after first rain",
+      "problems": []
+     }
+    ]
+   },
+   "step": "Ideas",
+   "text": "Two ideas for 25-34 women. \"Missed call at 11pm\" on khus is first: long-distance couple, strong past result, quiet and personal. Second, \"Rooftop after first rain\" on mogra, a shared evening memory. Run the khus one first.",
+   "type": "ideas",
+   "agent": "creative-3",
+   "round": 1
+  },
+  {
+   "at": 1798021220161,
+   "seq": 13,
+   "step": "Review",
+   "text": "Review",
+   "type": "step",
+   "agent": "system",
+   "round": 1
+  },
+  {
+   "at": 1798021226204,
+   "to": "lead",
+   "seq": 14,
+   "data": {
+    "scores": [
+     {
+      "id": "R1-01",
+      "score": 4,
+      "reason": "Good product, but too Valentine-targeted"
+     },
+     {
+      "id": "R1-02",
+      "score": 5,
+      "reason": "Oudh Rose feels rich, but staged"
+     },
+     {
+      "id": "R1-03",
+      "score": 6,
+      "reason": "Mogra memory feels familiar, slightly poetic"
+     },
+     {
+      "id": "R1-04",
+      "score": 7,
+      "reason": "First rain and khus feel honest"
+     },
+     {
+      "id": "R1-05",
+      "score": 3,
+      "reason": "Vague somebody makes it flat"
+     },
+     {
+      "id": "R1-06",
+      "score": 8,
+      "reason": "Quiet ritual after dishes feels real"
+     },
+     {
+      "id": "R1-07",
+      "score": 2,
+      "reason": "Too abstract and slightly forced"
+     },
+     {
+      "id": "R1-08",
+      "score": 9,
+      "reason": "Mother, evening mogra, home memory"
+     },
+     {
+      "id": "R1-09",
+      "score": 1,
+      "reason": "Missed-call drama feels tiresome"
+     },
+     {
+      "id": "R1-10",
+      "score": 10,
+      "reason": "Terrace, wet clothes, cold chai, home"
+     }
+    ]
+   },
+   "step": "Review",
+   "text": "I grew up with attar at home, so memory-based smells catch me. Some ads felt too filmic or pretentious, but the home-evening ones made me pause.",
+   "type": "message",
+   "agent": "panel",
+   "round": 1,
+   "persona": "Suresh, 45+"
+  },
+  {
+   "at": 1798021226250,
+   "to": "lead",
+   "seq": 15,
+   "data": {
+    "scores": [
+     {
+      "id": "R1-01",
+      "score": 6,
+      "reason": "Self-buy angle works, but Valentine's framing feels tired"
+     },
+     {
+      "id": "R1-02",
+      "score": 2,
+      "reason": "Too dramatic and rose cliché put me off"
+     },
+     {
+      "id": "R1-03",
+      "score": 3,
+      "reason": "Hinglish nostalgia feels forced and vague"
+     },
+     {
+      "id": "R1-04",
+      "score": 5,
+      "reason": "Nice monsoon image, but generic gift-box copy"
+     },
+     {
+      "id": "R1-05",
+      "score": 4,
+      "reason": "Somebody memory is vague and slightly manipulative"
+     },
+     {
+      "id": "R1-06",
+      "score": 7,
+      "reason": "Small post-dishes ritual feels real and relatable"
+     },
+     {
+      "id": "R1-07",
+      "score": 3,
+      "reason": "Closest person line feels too precious"
+     },
+     {
+      "id": "R1-08",
+      "score": 8,
+      "reason": "Mother's evening mogra feels specific and warm"
+     },
+     {
+      "id": "R1-09",
+      "score": 6,
+      "reason": "Pune detail helps, but missed call is extra"
+     },
+     {
+      "id": "R1-10",
+      "score": 9,
+      "reason": "Terrace, wet clothes, cold chai felt very real"
+     }
+    ]
+   },
+   "step": "Review",
+   "text": "The ones about ordinary Pune evenings actually made me pause, especially cold chai and terrace details. But too many were trying way too hard to be poetic, and I got bored fast.",
+   "type": "message",
+   "agent": "panel",
+   "round": 1,
+   "persona": "Ananya, 18-24"
+  },
+  {
+   "at": 1798021226290,
+   "to": "lead",
+   "seq": 16,
+   "data": {
+    "scores": [
+     {
+      "id": "R1-01",
+      "score": 6,
+      "reason": "Good anti-Valentine angle, slightly try-hard"
+     },
+     {
+      "id": "R1-02",
+      "score": 4,
+      "reason": "Rose and saffron feel excessive"
+     },
+     {
+      "id": "R1-03",
+      "score": 5,
+      "reason": "Nice Hindi mood, a bit vague"
+     },
+     {
+      "id": "R1-04",
+      "score": 8,
+      "reason": "Petrichor feels vivid and grounded"
+     },
+     {
+      "id": "R1-05",
+      "score": 3,
+      "reason": "Too sentimental and generic"
+     },
+     {
+      "id": "R1-06",
+      "score": 9,
+      "reason": "Quiet ritual after dishes feels real"
+     },
+     {
+      "id": "R1-07",
+      "score": 7,
+      "reason": "Intimate image, slightly over-poetic"
+     },
+     {
+      "id": "R1-08",
+      "score": 10,
+      "reason": "Mother, evening, mogra feel deeply familiar"
+     },
+     {
+      "id": "R1-09",
+      "score": 2,
+      "reason": "Missed-call drama feels contrived"
+     },
+     {
+      "id": "R1-10",
+      "score": 1,
+      "reason": "Too many details, confusing product link"
+     }
+    ]
+   },
+   "step": "Review",
+   "text": "I was bored mid-scroll, but the quiet domestic ones caught me. Too many Valentine references felt forced; I would pay for something calm, familiar, and well-made, not dramatic romance.",
+   "type": "message",
+   "agent": "panel",
+   "round": 1,
+   "persona": "Farah, 35-44"
+  },
+  {
+   "at": 1798021226299,
+   "to": "lead",
+   "seq": 17,
+   "data": {
+    "scores": [
+     {
+      "id": "R1-01",
+      "score": 6,
+      "reason": "Anti-Valentine angle felt a bit staged"
+     },
+     {
+      "id": "R1-02",
+      "score": 4,
+      "reason": "Trying too hard to be poetic"
+     },
+     {
+      "id": "R1-03",
+      "score": 3,
+      "reason": "Hindi nostalgia felt generic"
+     },
+     {
+      "id": "R1-04",
+      "score": 7,
+      "reason": "Concrete rain image, clean details"
+     },
+     {
+      "id": "R1-05",
+      "score": 5,
+      "reason": "Nice memory, vague person"
+     },
+     {
+      "id": "R1-06",
+      "score": 8,
+      "reason": "Specific everyday ritual, not loud"
+     },
+     {
+      "id": "R1-07",
+      "score": 4,
+      "reason": "Too intimate, unclear payoff"
+     },
+     {
+      "id": "R1-08",
+      "score": 6,
+      "reason": "Relatable evening, slightly sentimental"
+     },
+     {
+      "id": "R1-09",
+      "score": 2,
+      "reason": "Too forced and story-heavy"
+     },
+     {
+      "id": "R1-10",
+      "score": 9,
+      "reason": "Vivid scene, feels honest"
+     }
+    ]
+   },
+   "step": "Review",
+   "text": "Most of these felt like they were trying too hard to make me emotional about a perfume. The ones with a concrete moment, like dishes done or terrace after rain, felt less salesy, but I still want clearer notes and pricing.",
+   "type": "message",
+   "agent": "panel",
+   "round": 1,
+   "persona": "Rohit, 25-34"
+  },
+  {
+   "at": 1798021248956,
+   "to": "lead",
+   "seq": 18,
+   "data": {
+    "objections": []
+   },
+   "step": "Review",
+   "text": "Main risks: product-scent mismatch, Valentine's occasion drift, gendered assumptions, and five rain/terrace ideas blurring together. Details below.",
+   "type": "message",
+   "agent": "critic",
+   "round": 1
+  },
+  {
+   "at": 1798021248957,
+   "seq": 19,
+   "step": "Decide",
+   "text": "Decide",
+   "type": "step",
+   "agent": "system",
+   "round": 1
+  },
+  {
+   "at": 1798021266871,
+   "to": "critic",
+   "seq": 20,
+   "data": {
+    "draft": true,
+    "picks": [
+     {
+      "id": "R1-10",
+      "style": "nostalgia",
+      "reason": "Nostalgia at 25-34 has 19 purchases and 3.4x ROAS, and the 25-34 panel score is 9.",
+      "audience": "25-34",
+      "headline": "The terrace after first rain"
+     },
+     {
+      "id": "R1-09",
+      "style": "nostalgia",
+      "reason": "Same proven Nostalgia 25-34 record, 19 purchases at 3.4x ROAS, so it earns a second slot.",
+      "audience": "25-34",
+      "headline": "That missed call at 11pm"
+     },
+     {
+      "id": "R1-05",
+      "style": "ritual",
+      "reason": "Everyday ritual has 26 purchases and 4.0x ROAS at other ages; this is the one never-run ad allowed.",
+      "audience": "25-34",
+      "headline": "Remember the first rain of June"
+     },
+     {
+      "id": "R1-06",
+      "style": "ritual",
+      "reason": "Strongest record overall at 26 purchases and 4.0x ROAS, worth one slot despite the older age group.",
+      "audience": "35-44",
+      "headline": "Your ten minutes after the dishes"
+     }
+    ],
+    "replies": [
+     {
+      "reply": "The exact style and age record is 19 purchases at 3.4x ROAS, which is stronger evidence than a panel score; keep it and watch early sales.",
+      "objection": "R1-09 scored only 2 with the 25-34 panel."
+     },
+     {
+      "reply": "It has the best purchase record, 26 purchases at 4.0x ROAS. One of four slots tests that strength while the other three stay on 25-34.",
+      "objection": "R1-06 is aimed at 35-44, not the requested 25-34 first audience."
+     },
+     {
+      "reply": "It is the single new ad allowed, and its style has 26 purchases at 4.0x ROAS at other ages, so it is the safest new bet.",
+      "objection": "R1-05 has never run before."
+     }
+    ]
+   },
+   "step": "Decide",
+   "text": "Round 1 picks: two 'terrace after first rain' and 'missed call at 11pm' Nostalgia ads at 25-34, plus 'Remember the first rain of June' as the one new ad, and 'Your ten minutes after the dishes' for its 26-purchase record. Gifting style stays out.",
+   "type": "decision",
+   "agent": "lead",
+   "round": 1
+  },
+  {
+   "at": 1798021277537,
+   "to": "lead",
+   "seq": 21,
+   "data": {
+    "doubts": [
+     "No Valentine's-specific creative or gift-box message; the chosen ads sell rain, nostalgia and daily ritual, not gifting.",
+     "Two slots use the same proven Nostalgia 25-34 record in \"terrace after first rain\" and \"missed call at 11pm\", narrowing the mix; \"first rain of June\" is never-run and \"ten minutes after dishes\" targets 35-44."
+    ]
+   },
+   "step": "Decide",
+   "text": "Likely misses: no Valentine's gifting ad; all four are rain or everyday ritual, so gift-box intent is absent. Also two slots repeat the same Nostalgia 25-34 record in \"terrace after first rain\" and \"missed call at 11pm\", while \"first rain of June\" is untested.",
+   "type": "message",
+   "agent": "critic",
+   "round": 1
+  },
+  {
+   "at": 1798021291035,
+   "to": "team",
+   "seq": 22,
+   "data": {
+    "draft": false,
+    "picks": [
+     {
+      "id": "R1-06",
+      "style": "ritual",
+      "reason": "Strongest sales record: 26 purchases at 4.0x ROAS, and the panel scored it well with 25-34.",
+      "audience": "35-44",
+      "headline": "Your ten minutes after the dishes"
+     },
+     {
+      "id": "R1-09",
+      "style": "nostalgia",
+      "reason": "Proven Nostalgia 25-34 record: 19 purchases at 3.4x ROAS, matching the target age group.",
+      "audience": "25-34",
+      "headline": "That missed call at 11pm"
+     },
+     {
+      "id": "R1-10",
+      "style": "nostalgia",
+      "reason": "Same proven Nostalgia 25-34 record at 19 purchases and 3.4x ROAS, with the strongest 25-34 panel score.",
+      "audience": "25-34",
+      "headline": "The terrace after first rain"
+     },
+     {
+      "id": "R1-05",
+      "style": "ritual",
+      "reason": "Our one new ad: Everyday ritual has the best style record at 26 purchases and 4.0x ROAS, and it names the gift box.",
+      "audience": "25-34",
+      "headline": "Remember the first rain of June"
+     }
+    ],
+    "replies": [
+     {
+      "reply": "The user explicitly said no gifting angle, so a Valentine's gifting ad would break the brief. Gift boxes are the product format, and 'Remember the first rain of June' and 'Your ten minutes after the dishes' both name the gift box.",
+      "objection": "No Valentine's-specific creative or gift-box message; the chosen ads sell rain, nostalgia and daily ritual, not gifting."
+     },
+     {
+      "reply": "That record is our most reliable at 25-34: 19 purchases and 3.4x ROAS. We are allowed two ads in the same style and age group when that is what sells, and we kept the mix to one new ad.",
+      "objection": "Two slots use the same proven Nostalgia 25-34 record in 'terrace after first rain' and 'missed call at 11pm', narrowing the mix."
+     },
+     {
+      "reply": "Only one pick is new, which is allowed, and it uses our best style record: 26 purchases at 4.0x ROAS. 'Your ten minutes after the dishes' has the same 26-purchase record and scored 8 with 25-34 panelists, so the age gap is a calculated tradeoff.",
+      "objection": "'Remember the first rain of June' is never-run and 'ten minutes after dishes' targets 35-44."
+     }
+    ]
+   },
+   "step": "Decide",
+   "text": "Running 'Your ten minutes after the dishes', 'That missed call at 11pm', 'The terrace after first rain', and 'Remember the first rain of June'. Three proven records plus one new ad in our strongest style. Gifting stays out per the brief.",
+   "type": "decision",
+   "agent": "lead",
+   "round": 1
+  },
+  {
+   "at": 1798021291036,
+   "seq": 23,
+   "step": "Live",
+   "text": "Live",
+   "type": "step",
+   "agent": "system",
+   "round": 1
+  },
+  {
+   "at": 1798021293647,
+   "seq": 24,
+   "data": {
+    "day": 2,
+    "moves": [
+     {
+      "ad": "A",
+      "to": 0.39181608702855575,
+      "from": 0.25,
+      "roas": 2.271773347324239,
+      "spend": 2859,
+      "stopped": false,
+      "purchases": 5
+     },
+     {
+      "ad": "B",
+      "to": 0.21487188087081605,
+      "from": 0.25,
+      "roas": 1.5740287014350718,
+      "spend": 2857,
+      "stopped": false,
+      "purchases": 3
+     },
+     {
+      "ad": "C",
+      "to": 0.268964878818906,
+      "from": 0.25,
+      "roas": 1.8186909345467273,
+      "spend": 2857,
+      "stopped": false,
+      "purchases": 4
+     },
+     {
+      "ad": "D",
+      "to": 0.12434715328172218,
+      "from": 0.25,
+      "roas": 1.0493524676233812,
+      "spend": 2857,
+      "stopped": false,
+      "purchases": 2
+     }
+    ]
+   },
+   "step": "Live",
+   "text": "Day 2: budget moved.",
+   "type": "budget",
+   "agent": "system",
+   "quiet": true,
+   "round": 1
+  },
+  {
+   "at": 1798021298938,
+   "to": "team",
+   "seq": 25,
+   "step": "Live",
+   "text": "Budget moved to A (25% to 39%) and C (25% to 27%), from B (25% to 21%) and D (25% to 12%). A: 5 purchases, ROAS 2.3x; C: 4, 1.8x; B: 3, 1.6x; D: 2, 1.0x. All under 8 purchases, so early.",
+   "type": "message",
+   "agent": "analyst",
+   "round": 1
+  },
+  {
+   "at": 1798021301545,
+   "seq": 26,
+   "data": {
+    "day": 4,
+    "moves": [
+     {
+      "ad": "A",
+      "to": 0.3571390511861601,
+      "from": 0.39181608702855575,
+      "roas": 2.30036779730282,
+      "spend": 7341,
+      "stopped": false,
+      "purchases": 13
+     },
+     {
+      "ad": "B",
+      "to": 0.17659306165452765,
+      "from": 0.21487188087081605,
+      "roas": 1.6934663905102618,
+      "spend": 5311,
+      "stopped": false,
+      "purchases": 6
+     },
+     {
+      "ad": "C",
+      "to": 0.4662678871593123,
+      "from": 0.268964878818906,
+      "roas": 2.6291111485916683,
+      "spend": 5929,
+      "stopped": false,
+      "purchases": 12
+     },
+     {
+      "ad": "D",
+      "to": 0,
+      "from": 0.12434715328172218,
+      "roas": 0.7009586158522328,
+      "spend": 4277,
+      "stopped": true,
+      "purchases": 2
+     }
+    ]
+   },
+   "step": "Live",
+   "text": "Day 4: budget moved, ad D stopped.",
+   "type": "budget",
+   "agent": "system",
+   "quiet": true,
+   "round": 1
+  },
+  {
+   "at": 1798021306029,
+   "to": "team",
+   "seq": 27,
+   "step": "Live",
+   "text": "Ad C rose 27% to 47% after 12 purchases at 2.6x ROAS. Ad A fell 39% to 36% (13 purchases, 2.3x). Ad B fell 21% to 18%; 6 purchases at 1.7x is early. Ad D stopped; 2 purchases at 0.7x is early.",
+   "type": "message",
+   "agent": "analyst",
+   "round": 1
+  },
+  {
+   "at": 1798021309940,
+   "seq": 28,
+   "step": "Learn",
+   "text": "Learn",
+   "type": "step",
+   "agent": "system",
+   "round": 1
+  },
+  {
+   "at": 1798021336461,
+   "to": "lead",
+   "seq": 29,
+   "data": {
+    "proposed": [
+     {
+      "text": "For ages 25-34, Nostalgia does better than Everyday ritual.",
+      "style": "nostalgia",
+      "versus": "ritual",
+      "audience": "25-34",
+      "evidence": "Nostalgia: 65 purchases at 3.0x ROAS; Everyday ritual: 2 purchases at 0.7x ROAS.",
+      "direction": "better"
+     },
+     {
+      "text": "For ages 35-44, Everyday ritual does better than Nostalgia.",
+      "style": "ritual",
+      "versus": "nostalgia",
+      "audience": "35-44",
+      "evidence": "Everyday ritual: 53 purchases at 3.1x ROAS; Nostalgia: 10 purchases at 1.8x ROAS.",
+      "direction": "better"
+     },
+     {
+      "text": "For ages 18-24, Nostalgia does better than Contradiction.",
+      "style": "nostalgia",
+      "versus": "contradiction",
+      "audience": "18-24",
+      "evidence": "Nostalgia: 22 purchases at 3.4x ROAS; Contradiction: 8 purchases at 1.4x ROAS.",
+      "direction": "better"
+     },
+     {
+      "text": "For ages 18-24, Gifting does better than Rhyme.",
+      "style": "gifting",
+      "versus": "rhyme",
+      "audience": "18-24",
+      "evidence": "Gifting: 15 purchases at 3.2x ROAS; Rhyme: 7 purchases at 1.2x ROAS.",
+      "direction": "better"
+     },
+     {
+      "text": "Across all ages, Nostalgia does better than Contradiction.",
+      "style": "nostalgia",
+      "versus": "contradiction",
+      "audience": "all",
+      "evidence": "Nostalgia: 105 purchases at 2.7x ROAS; Contradiction: 14 purchases at 0.9x ROAS.",
+      "direction": "better"
+     }
+    ]
+   },
+   "step": "Learn",
+   "text": "Four lessons below compare styles by age. Nostalgia and Everyday ritual look strongest; Contradiction and Rhyme lag. Evidence combines this round and past ads.",
+   "type": "message",
+   "agent": "analyst",
+   "round": 1
+  },
+  {
+   "at": 1798021369402,
+   "to": "team",
+   "seq": 30,
+   "data": {
+    "lessons": [
+     {
+      "at": 1798021369402,
+      "id": "778e4e03-37b8-49af-b179-d50287c97b64",
+      "text": "For ages 25-34, Nostalgia does better than Everyday ritual.",
+      "round": 1,
+      "runId": "7a899b57-1846-456d-8596-9939efe6f718",
+      "style": "nostalgia",
+      "market": "market-1",
+      "versus": "ritual",
+      "audience": "25-34",
+      "evidence": "Nostalgia: 65 purchases at 3.0x ROAS; Everyday ritual: 2 purchases at 0.7x ROAS.",
+      "direction": "better",
+      "confidence": "low"
+     }
+    ]
+   },
+   "step": "Learn",
+   "text": "Round 1 landed at 2.52x overall, just over the 2.5x target. The 25-34 khus test under \"Everyday ritual\" dragged at 0.7x, while the 25-34 mogra ad hit 3.3x. In round 2 I will move spend from that khus test to the mogra ad.",
+   "type": "lessons",
+   "agent": "lead",
+   "round": 1
+  },
+  {
+   "at": 1798021369403,
+   "seq": 31,
+   "step": "Research",
+   "text": "Research",
+   "type": "step",
+   "agent": "system",
+   "round": 2
+  },
+  {
+   "at": 1798021388839,
+   "to": "lead",
+   "seq": 32,
+   "data": {
+    "rows": [
+     {
+      "id": "R1-06",
+      "cac": 498.6666666666667,
+      "cpc": 11.904509283819628,
+      "ctr": 0.02268078450246661,
+      "roas": 2.604946524064171,
+      "spend": 13464,
+      "style": "ritual",
+      "value": 35073,
+      "clicks": 1131,
+      "product": "mogra",
+      "audience": "35-44",
+      "purchases": 27,
+      "impressions": 49866
+     },
+     {
+      "id": "R1-09",
+      "cac": 758,
+      "cpc": 9.72928821470245,
+      "ctr": 0.027751691978886692,
+      "roas": 1.9775725593667544,
+      "spend": 8338,
+      "style": "nostalgia",
+      "value": 16489,
+      "clicks": 857,
+      "product": "khus",
+      "audience": "25-34",
+      "purchases": 11,
+      "impressions": 30881
+     },
+     {
+      "id": "R1-10",
+      "cac": 397.74285714285713,
+      "cpc": 8.805186590765338,
+      "ctr": 0.03066271018793274,
+      "roas": 3.2659291717549026,
+      "spend": 13921,
+      "style": "nostalgia",
+      "value": 45465,
+      "clicks": 1581,
+      "product": "mogra",
+      "audience": "25-34",
+      "purchases": 35,
+      "impressions": 51561
+     },
+     {
+      "id": "R1-05",
+      "cac": 2138.5,
+      "cpc": 25.92121212121212,
+      "ctr": 0.01041535159702058,
+      "roas": 0.7009586158522328,
+      "spend": 4277,
+      "style": "ritual",
+      "value": 2998,
+      "clicks": 165,
+      "product": "khus",
+      "audience": "25-34",
+      "purchases": 2,
+      "impressions": 15842
+     }
+    ],
+    "findings": [
+     {
+      "finding": "'Nostalgia mogra' at 25-34 shows the best observed result: 35 purchases, 3.3x ROAS, 3.07% click rate.",
+      "evidence": "R1-10: spend ₹13,921, 35 purchases, ROAS 3.3x, click rate 3.07%.",
+      "strength": "strong"
+     },
+     {
+      "finding": "'Everyday ritual mogra' at 35-44 shows a solid result: 27 purchases, 2.6x ROAS, 2.27% click rate.",
+      "evidence": "R1-06: spend ₹13,464, 27 purchases, ROAS 2.6x, click rate 2.27%.",
+      "strength": "strong"
+     },
+     {
+      "finding": "'Nostalgia khus' at 25-34 is positive but smaller: 11 purchases, 2.0x ROAS, 2.78% click rate.",
+      "evidence": "R1-09: spend ₹8,338, 11 purchases, ROAS 2.0x, click rate 2.78%.",
+      "strength": "strong"
+     },
+     {
+      "finding": "'Everyday ritual khus' at 25-34 is too early to judge: 2 purchases, 0.7x ROAS, 1.04% click rate.",
+      "evidence": "R1-05: spend ₹4,277, 2 purchases, ROAS 0.7x, click rate 1.04%.",
+      "strength": "weak"
+     },
+     {
+      "finding": "These results do not show why a style or age group performed better, and no other ages or scents were compared.",
+      "evidence": "Only four combinations are reported; no comparison rows for other ages or scents.",
+      "strength": "weak"
+     }
+    ]
+   },
+   "step": "Research",
+   "text": "At 25-34, 'Nostalgia mogra' leads: 35 purchases, 3.3x ROAS. 'Nostalgia khus' has 11 purchases at 2.0x. 'Everyday ritual mogra' at 35-44 has 27 at 2.6x. 'Everyday ritual khus' at 25-34 has 2 purchases, too early. Observed results, not proof of cause.",
+   "type": "message",
+   "agent": "analyst",
+   "round": 2
+  },
+  {
+   "at": 1798021388839,
+   "seq": 33,
+   "step": "Ideas",
+   "text": "Ideas",
+   "type": "step",
+   "agent": "system",
+   "round": 2
+  },
+  {
+   "at": 1798021408899,
+   "to": "creatives",
+   "seq": 34,
+   "data": {
+    "brief": "Reach women 25-34 first, then 18-24 and 35-44 where each style has sold. Round 1 closed at 2.52x. Nostalgia at 25-34 with mogra is our best record (35 purchases, 3.3x); Everyday ritual at 35-44 with mogra is next (27 purchases, 2.6x). Contradiction and Rhyme are weak, so each gets only its best age group. No gifting angle per the user. Ads should feel like a private memory: one concrete domestic moment, calm and specific. The panel said filmic and poetic ads bored them and asked for clearer notes and pricing, so name the scent and the price.",
+    "notes": [
+     {
+      "note": "Ages 18-24, khus. Your best record: 8 purchases at 1.4x; 35-44 and 45+ were worse. Situation: a new couple's first Valentine's and the awkwardness of saying it. Keep the contrast plain, not clever.",
+      "creative": "creative-1"
+     },
+     {
+      "note": "Ages 35-44, khus. Rhyme sold 7 purchases at 1.2x at both 18-24 and 35-44; 35-44 keeps the age spread. Situation: a long-married couple's evening banter. Light, not poetic.",
+      "creative": "creative-2"
+     },
+     {
+      "note": "Ages 25-34, mogra. Strongest record: 35 purchases at 3.3x, click rate 3.07%. Situation: long distance, the missed call at 11pm. Keep the detail concrete and name the scent.",
+      "creative": "creative-3"
+     },
+     {
+      "note": "Ages 35-44, mogra. 27 purchases at 2.6x this round, 53 at 3.1x overall. Situation: the ten minutes after the dishes. Do not send to 25-34; khus there did 0.7x.",
+      "creative": "creative-4"
+     },
+     {
+      "note": "Held out. User ruled out any gifting angle, so no ad this round. Its best record was 18-24 oudh at 3.2x, but the brief keeps gifting out.",
+      "creative": "creative-5"
+     }
+    ]
+   },
+   "step": "Ideas",
+   "text": "Round 2 brief: reach women 25-34 first, then 18-24 and 35-44 where each style has sold. Ads should feel like a private memory, calm and specific, not a campaign. Gifting stays out. Notes below.",
+   "type": "message",
+   "agent": "lead",
+   "round": 2
+  },
+  {
+   "at": 1798021412933,
+   "to": "lead",
+   "seq": 35,
+   "data": {
+    "ideas": [
+     {
+      "id": "R2-01",
+      "text": "February isn't June. But if saying 'I love you' on day one of being official feels too big, wear Khus Monsoon instead. Vetiver, wet earth, lime. ₹1,499.",
+      "facts": [
+       "K1",
+       "K2"
+      ],
+      "scene": "A small Varanasi hostel rooftop at dusk, a drying line of kurtas, two steel chai glasses on the floor, and a khus perfume bottle between them.",
+      "style": "contradiction",
+      "feeling": "The awkwardness of a new couple's first Valentine's Day, when the word love feels too heavy to say out loud",
+      "product": "khus",
+      "audience": "18-24",
+      "creative": "creative-1",
+      "headline": "Skip the roses, wear the monsoon",
+      "problems": []
+     },
+     {
+      "id": "R2-02",
+      "text": "Valentine's is crowded with roses and boxes. Wear Mogra Evening instead: jasmine picked at dusk, green tea, white musk. Yours, not his gift. ₹1,299.",
+      "facts": [
+       "M1",
+       "M2",
+       "B4"
+      ],
+      "scene": "A Kolkata 1BHK kitchen at dusk, a pressure cooker clicking on the stove, mogra flowers in a steel tumbler, and a Mogra Evening bottle on the counter.",
+      "style": "contradiction",
+      "feeling": "Quiet stubborn self-possession on a day built around being someone's someone",
+      "product": "mogra",
+      "audience": "25-34",
+      "creative": "creative-1",
+      "headline": "Everyone gifts perfume today. Wear yours.",
+      "problems": []
+     }
+    ]
+   },
+   "step": "Ideas",
+   "text": "Two ideas below. Idea 1 is \"khus for the awkward first Valentine\" for 18-24; Idea 2 is mogra nostalgia for 25-34, our best record. I'd run Idea 2 and hold khus for round 2 only if budget allows.",
+   "type": "ideas",
+   "agent": "creative-1",
+   "round": 2
+  },
+  {
+   "at": 1798021416759,
+   "to": "lead",
+   "seq": 36,
+   "data": {
+    "ideas": [
+     {
+      "id": "R2-03",
+      "text": "Jhadoo lagane waali chappal utaaro, khus laga lo. Baarish wali mitti, halki lime. ₹1,499, gift box mein.",
+      "facts": [
+       "K1",
+       "K2",
+       "B4"
+      ],
+      "scene": "A pukka courtyard in old Lucknow at dusk, wet broom leaning on the wall, a pair of rubber chappals by the step, the khus bottle on a low stone ledge.",
+      "style": "rhyme",
+      "feeling": "Ending the day's work and switching into evening at home",
+      "product": "khus",
+      "audience": "35-44",
+      "creative": "creative-2",
+      "headline": "Chappal chhodo, khus lagao",
+      "problems": []
+     },
+     {
+      "id": "R2-04",
+      "text": "Baarish ruk gayi, baat adhoori. Khus laga lo, June ki poori baat ho jaye. Vetiver, mitti, lime. ₹1,499.",
+      "facts": [
+       "K1",
+       "K2",
+       "B4"
+      ],
+      "scene": "A terrace in a Kanpur housing block just after rain, clothesline dripping, two plastic chairs facing each other, the khus bottle on a small upturned crate.",
+      "style": "rhyme",
+      "feeling": "A couple finishing an interrupted chat on the terrace",
+      "product": "khus",
+      "audience": "35-44",
+      "creative": "creative-2",
+      "headline": "Barsaat aadhi adhoori",
+      "problems": []
+     }
+    ]
+   },
+   "step": "Ideas",
+   "text": "Two rhyme ideas for khus at 35-44, both built on a married couple's evening banter at home. I'd run \"Chappal aur khus\" first; the terrace one is the backup if we need a second angle.",
+   "type": "ideas",
+   "agent": "creative-2",
+   "round": 2
+  },
+  {
+   "at": 1798021417279,
+   "to": "lead",
+   "seq": 37,
+   "data": {
+    "ideas": [
+     {
+      "id": "R2-05",
+      "text": "Dishes done, kitchen light off. Mogra Evening: jasmine picked at dusk, green tea, white musk. 50 ml, ₹1,299, in a gift box. Yours tonight.",
+      "facts": [
+       "B1",
+       "B3",
+       "B4",
+       "B5",
+       "M1",
+       "M2"
+      ],
+      "scene": "A dim Indian kitchen at night, steel sink wiped clean, a wet drying rack, one 50 ml perfume bottle standing beside a steel tumbler on the counter.",
+      "style": "ritual",
+      "feeling": "The small calm after the kitchen is finally quiet",
+      "product": "mogra",
+      "audience": "35-44",
+      "creative": "creative-4",
+      "headline": "Ten quiet minutes at the sink",
+      "problems": []
+     },
+     {
+      "id": "R2-06",
+      "text": "A string of mogra by the window, evenings on the charpai. Mogra Evening: jasmine picked at dusk, green tea, white musk. 50 ml, ₹1,299.",
+      "facts": [
+       "B1",
+       "B3",
+       "M1",
+       "M2"
+      ],
+      "scene": "A grandmother's courtyard in an Indian small town at dusk, a charpai with a folded cotton quilt, a 50 ml perfume bottle resting on a wooden stool near a jasmine plant.",
+      "style": "ritual",
+      "feeling": "Remembering a grandmother's courtyard in summer",
+      "product": "mogra",
+      "audience": "25-34",
+      "creative": "creative-4",
+      "headline": "The jasmine grandma grew",
+      "problems": []
+     }
+    ]
+   },
+   "step": "Ideas",
+   "text": "Two ideas: \"Ten quiet minutes at the sink\" keeps the Everyday ritual style for women 35-44 on mogra, our second-best record (27 purchases, 2.6x). \"The jasmine grandma grew\" is Nostalgia for women 25-34 on Facebook, where that style did 3.0x. I would run the 35-44 ritual ad first; the 25-34 nostalgia style is lower confidence (65 purchases, 3.0x) but worth a second round. Ages 18-24 have no record here, so no idea for them.",
+   "type": "ideas",
+   "agent": "creative-4",
+   "round": 2
+  },
+  {
+   "at": 1798021417659,
+   "to": "lead",
+   "seq": 38,
+   "data": {
+    "ideas": [
+     {
+      "id": "R2-07",
+      "text": "Jasmine climbing the courtyard wall, evenings that smelled of it. Mogra Evening brings that back. Notes of mogra, green tea and white musk. 50 ml, ₹1,299.",
+      "facts": [
+       "M1",
+       "M2",
+       "B3"
+      ],
+      "scene": "A quiet courtyard in an old Indian home at dusk, a brass tumbler on a charpai, jasmine flowers scattered near a clay tulsi pot, the mogra bottle resting on the charpai's woven frame.",
+      "style": "gifting",
+      "feeling": "Standing in your grandmother's courtyard at dusk, jasmine in the air, nothing to do and nowhere to be",
+      "product": "mogra",
+      "audience": "25-34",
+      "creative": "creative-5",
+      "headline": "Nani ke aangan mein mogra thi",
+      "problems": []
+     },
+     {
+      "id": "R2-08",
+      "text": "The kitchen is shut, the house is quiet. One moment that is only yours. Mogra Evening, notes of mogra, green tea and white musk. 50 ml, ₹1,299.",
+      "facts": [
+       "M1",
+       "M2",
+       "B3"
+      ],
+      "scene": "A small Indian kitchen at night after dinner, steel plates drying on a rack, a folded cotton dupatta on the counter, the mogra bottle standing beside a glass of water under warm tube light.",
+      "style": "gifting",
+      "feeling": "The small exhale after everyone is fed and the day finally belongs to you",
+      "product": "mogra",
+      "audience": "35-44",
+      "creative": "creative-5",
+      "headline": "Dinner ke baad, aap ka liya waqt",
+      "problems": []
+     }
+    ]
+   },
+   "step": "Ideas",
+   "text": "User ruled out gifting, so both ideas drop the gift box and go private-memory instead. Idea one is \"Nani ki aangan ka mogra\" for women 25-34, our strongest age for Nostalgia. Idea two is \"Dinner ke baad ka ek minute\" for women 35-44, matching Everyday ritual. I would run idea one first. Pricing named in both, as the panel asked.",
+   "type": "ideas",
+   "agent": "creative-5",
+   "round": 2
+  },
+  {
+   "at": 1798021417661,
+   "to": "lead",
+   "seq": 39,
    "data": {
     "ideas": [
      {
       "id": "R2-09",
-      "style": "gifting",
-      "creative": "creative-5",
-      "headline": "For the friend moving cities",
-      "text": "She's leaving the shared flat in Pune for a job in Bengaluru. Mogra Evening, ₹1,299, comes in a gift box she can open on her first night alone. Notes of mogra, green tea, white musk.",
-      "product": "mogra",
-      "audience": "18-24",
-      "feeling": "The quiet pride of being the friend who noticed she was going.",
-      "scene": "A shared flat room in Pune, half-packed suitcase open on the bed, Mogra Evening bottle on a steel table beside a folded dupatta, evening light through a barred window.",
+      "text": "U.S. waali didi called once a month. Missed call, hum call back karte the. Har baat ke baad thoda sukoon. Woh sukoon ab mogra, green tea aur white musk mein. Mogra Evening, ₹1,299.",
       "facts": [
        "M1",
        "M2",
+       "B3",
        "B4"
       ],
+      "scene": "A dim hostel-style room at night, a Nokia phone on a steel study table beside a warm lamp, a window with a curtain, and a 50 ml perfume bottle in its gift box next to a diary.",
+      "style": "nostalgia",
+      "feeling": "The 11pm missed call from someone far away, and calling back on the landline",
+      "product": "mogra",
+      "audience": "25-34",
+      "creative": "creative-3",
+      "headline": "Woh 11 baje ka missed call",
       "problems": []
      },
      {
       "id": "R2-10",
-      "style": "gifting",
-      "creative": "creative-5",
-      "headline": "Your sister's first hostel room",
-      "text": "You're dropping her at the Delhi hostel and driving home. Leave Mogra Evening, ₹1,299, on her bed, box tied. Mogra, green tea and white musk, for a room that smells like home.",
-      "product": "mogra",
-      "audience": "18-24",
-      "feeling": "The older-sibling urge to leave something behind so the room feels less new.",
-      "scene": "A Delhi college hostel bunk bed, Mogra Evening bottle on the study table next to a new spiral notebook and a steel water bottle, morning light, no people.",
+      "text": "School se lautte hue, gol-gappé haath mein, UP waali gali mein pehli baarish. Geeli mitti ki khushbuaan ab khus, wet earth aur lime ke saath. Khus Monsoon, ₹1,499.",
       "facts": [
-       "M1",
-       "M2",
-       "B4"
+       "K1",
+       "K2",
+       "B3"
       ],
+      "scene": "An old Indian street in July rain, cycle parked under a wet neem tree, water dripping from a corrugated awning, and a 50 ml perfume bottle standing on a rain-speckled window sill inside.",
+      "style": "nostalgia",
+      "feeling": "First monsoon rain in a hometown lane on the way back from school",
+      "product": "khus",
+      "audience": "25-34",
+      "creative": "creative-3",
+      "headline": "July ki chhat pe pehli baarish",
       "problems": []
      }
     ]
-   }
+   },
+   "step": "Ideas",
+   "text": "Two nostalgia ideas for 25-34. \"Missed call diary\" recreates a landline-era missed call; \"Monsoon window grill\" is a first-rain memory with khus. I would run \"Missed call diary\" on mogra, our best record.",
+   "type": "ideas",
+   "agent": "creative-3",
+   "round": 2
   },
   {
+   "at": 1798021417661,
    "seq": 40,
-   "at": 1798019191009,
+   "step": "Review",
+   "text": "Review",
    "type": "step",
    "agent": "system",
-   "text": "Review",
-   "round": 2,
-   "step": "Review"
+   "round": 2
   },
   {
+   "at": 1798021419711,
+   "to": "lead",
    "seq": 41,
-   "at": 1798019195107,
-   "type": "message",
-   "agent": "panel",
-   "text": "I am a 52-year-old bank manager, and most of these felt too staged for my taste. The khus monsoon one actually made me pause; the rest were sweet, but a bit Instagram-first.",
-   "round": 2,
-   "step": "Review",
-   "to": "lead",
-   "persona": "Suresh, 45+",
    "data": {
     "scores": [
      {
       "id": "R2-01",
-      "score": 7,
-      "reason": "Oudh, rose, saffron feel grown-up"
+      "score": 6,
+      "reason": "Nice monsoon idea, too festival-led"
      },
      {
       "id": "R2-02",
-      "score": 4,
-      "reason": "Nice line, but too sentimental"
+      "score": 5,
+      "reason": "Good thought, crowded Valentine angle"
      },
      {
       "id": "R2-03",
+      "score": 2,
+      "reason": "Too gimmicky, almost comic"
+     },
+     {
+      "id": "R2-04",
+      "score": 4,
+      "reason": "Poetic but incomplete feeling"
+     },
+     {
+      "id": "R2-05",
+      "score": 7,
+      "reason": "Quiet evening after daily work"
+     },
+     {
+      "id": "R2-06",
+      "score": 8,
+      "reason": "Grandma mogra feels genuine"
+     },
+     {
+      "id": "R2-07",
       "score": 9,
-      "reason": "That verandah khus memory felt real"
-     },
-     {
-      "id": "R2-04",
-      "score": 5,
-      "reason": "Tiffin friend sweet, slightly forced"
-     },
-     {
-      "id": "R2-05",
-      "score": 6,
-      "reason": "Mummy and mogra felt familiar"
-     },
-     {
-      "id": "R2-06",
-      "score": 8,
-      "reason": "Papa, chai, oudh felt natural"
-     },
-     {
-      "id": "R2-07",
-      "score": 3,
-      "reason": "Auto-sharing gift angle felt thin"
+      "reason": "Nani courtyard memory hits home"
      },
      {
       "id": "R2-08",
       "score": 6,
-      "reason": "Mother angle works, green tea odd"
-     },
-     {
-      "id": "R2-09",
-      "score": 5,
-      "reason": "Pune to Bengaluru too specific"
-     },
-     {
-      "id": "R2-10",
-      "score": 4,
-      "reason": "Hostel scene nice, but daughter-only"
-     }
-    ]
-   }
-  },
-  {
-   "seq": 42,
-   "at": 1798019199011,
-   "type": "message",
-   "agent": "panel",
-   "text": "I’m bored by most perfume copy unless it feels like my actual life. The Pune shared-flat one got me; some others felt too staged or too mother-focused.",
-   "round": 2,
-   "step": "Review",
-   "to": "lead",
-   "persona": "Ananya, 18-24",
-   "data": {
-    "scores": [
-     {
-      "id": "R2-01",
-      "score": 7,
-      "reason": "Anti-Valentine angle felt fresh"
-     },
-     {
-      "id": "R2-02",
-      "score": 4,
-      "reason": "Nice image, but dad-gift vibe"
-     },
-     {
-      "id": "R2-03",
-      "score": 6,
-      "reason": "Very sensory, slightly poetic"
-     },
-     {
-      "id": "R2-04",
-      "score": 7,
-      "reason": "Tiffin friend detail felt real"
-     },
-     {
-      "id": "R2-05",
-      "score": 3,
-      "reason": "Too traditional, a bit guilt-trippy"
-     },
-     {
-      "id": "R2-06",
-      "score": 5,
-      "reason": "Cute Hinglish, but dad again"
-     },
-     {
-      "id": "R2-07",
-      "score": 8,
-      "reason": "Splits autos, very my generation"
-     },
-     {
-      "id": "R2-08",
-      "score": 4,
-      "reason": "Mother angle not for me"
+      "reason": "Relatable, slightly generic wording"
      },
      {
       "id": "R2-09",
       "score": 10,
-      "reason": "Pune to Bengaluru, straight at me"
+      "reason": "Missed call memory feels personal"
      },
      {
       "id": "R2-10",
+      "score": 3,
+      "reason": "Too specific, not my Nagpur"
+     }
+    ]
+   },
+   "step": "Review",
+   "text": "I am a sucker for khus and mogra memories, but some captions try too hard. The monsoon ones feel more real than the Valentine packaging talk.",
+   "type": "message",
+   "agent": "panel",
+   "round": 2,
+   "persona": "Suresh, 45+"
+  },
+  {
+   "at": 1798021419712,
+   "to": "lead",
+   "seq": 42,
+   "data": {
+    "scores": [
+     {
+      "id": "R2-01",
+      "score": 4,
+      "reason": "Cute line, but forced Valentine's angle"
+     },
+     {
+      "id": "R2-02",
+      "score": 6,
+      "reason": "Clear positioning, slightly salesy tone"
+     },
+     {
+      "id": "R2-03",
       "score": 2,
-      "reason": "Hostel sister scene feels far"
-     }
-    ]
-   }
-  },
-  {
-   "seq": 43,
-   "at": 1798019199547,
-   "type": "message",
-   "agent": "panel",
-   "text": "Most of these feel like the same gift-box pitch with different relatives attached. The khus monsoon memory was the only one that made me pause; the rest felt like Instagram copy trying too hard.",
-   "round": 2,
-   "step": "Review",
-   "to": "lead",
-   "persona": "Rohit, 25-34",
-   "data": {
-    "scores": [
-     {
-      "id": "R2-01",
-      "score": 6,
-      "reason": "Anti-Valentine angle works, price feels pushy"
-     },
-     {
-      "id": "R2-02",
-      "score": 3,
-      "reason": "Nice memory, but dad-gift cliché"
-     },
-     {
-      "id": "R2-03",
-      "score": 9,
-      "reason": "Specific sensory memory, not obviously salesy"
+      "reason": "Confusing and gimmicky Hinglish"
      },
      {
       "id": "R2-04",
-      "score": 5,
-      "reason": "College tiffin detail okay, gift-box repeat"
-     },
-     {
-      "id": "R2-05",
-      "score": 4,
-      "reason": "Hindi line feels forced and dated"
-     },
-     {
-      "id": "R2-06",
-      "score": 5,
-      "reason": "Terrace vibe nice, copy too calculated"
-     },
-     {
-      "id": "R2-07",
-      "score": 7,
-      "reason": "Auto-splitting friend feels real and local"
-     },
-     {
-      "id": "R2-08",
-      "score": 4,
-      "reason": "Mother card plus Valentine’s feels confused"
-     },
-     {
-      "id": "R2-09",
-      "score": 6,
-      "reason": "Bengaluru move relatable, still very branded"
-     },
-     {
-      "id": "R2-10",
-      "score": 5,
-      "reason": "Hostel moment is sweet but over-scripted"
-     }
-    ]
-   }
-  },
-  {
-   "seq": 44,
-   "at": 1798019206713,
-   "type": "message",
-   "agent": "panel",
-   "text": "I was scrolling half bored, but the verandah-khus one made me pause. Too many are pushing Valentine's or guilt-gifting, which puts me off. I'd pay for something that feels like my own evening, not another obligation.",
-   "round": 2,
-   "step": "Review",
-   "to": "lead",
-   "persona": "Farah, 35-44",
-   "data": {
-    "scores": [
-     {
-      "id": "R2-01",
-      "score": 6,
-      "reason": "Good anti-Valentine angle, but a bit smug"
-     },
-     {
-      "id": "R2-02",
-      "score": 4,
-      "reason": "Poetic, but father-gift push felt forced"
-     },
-     {
-      "id": "R2-03",
-      "score": 9,
-      "reason": "Specific memory, very Lucknow, genuinely tempting"
-     },
-     {
-      "id": "R2-04",
-      "score": 6,
-      "reason": "Sweet college tiffin reference, slightly sentimental"
-     },
-     {
-      "id": "R2-05",
-      "score": 5,
-      "reason": "Nice mogra image, but 'shame ka time' irked me"
-     },
-     {
-      "id": "R2-06",
-      "score": 7,
-      "reason": "Terrace chai mood works, line feels gimmicky"
-     },
-     {
-      "id": "R2-07",
       "score": 3,
-      "reason": "Auto-splitting friend idea felt thin"
+      "reason": "Nice phrase, unclear emotional payoff"
+     },
+     {
+      "id": "R2-05",
+      "score": 7,
+      "reason": "Specific quiet moment feels believable"
+     },
+     {
+      "id": "R2-06",
+      "score": 6,
+      "reason": "Nostalgic but a bit generic"
+     },
+     {
+      "id": "R2-07",
+      "score": 5,
+      "reason": "Good imagery, familiar granma trope"
      },
      {
       "id": "R2-08",
-      "score": 5,
-      "reason": "Mother angle okay, Valentine's framing felt tired"
+      "score": 3,
+      "reason": "Too generic, sounds like spa copy"
      },
      {
       "id": "R2-09",
       "score": 8,
-      "reason": "Moving-city detail felt real and touching"
+      "reason": "Very specific memory, genuinely interesting"
      },
      {
       "id": "R2-10",
-      "score": 6,
-      "reason": "Hostel room is warm, but too niche"
+      "score": 9,
+      "reason": "Strong scene, smell and place connect"
      }
     ]
-   }
-  },
-  {
-   "seq": 45,
-   "at": 1798019311860,
-   "type": "message",
-   "agent": "critic",
-   "text": "Main risks: 'His shirt' implies the scent lasts on fabric, which is banned. 'Mummy's table' says 'shame ka time', which reads as shame. 'Khus for the friend' points to June, not Valentine's. Several mogra gifting stories blur together.",
-   "round": 2,
+   },
    "step": "Review",
-   "to": "lead",
-   "data": {
-    "objections": []
-   }
-  },
-  {
-   "seq": 46,
-   "at": 1798019311860,
-   "type": "step",
-   "agent": "system",
-   "text": "Decide",
-   "round": 2,
-   "step": "Decide"
-  },
-  {
-   "seq": 47,
-   "at": 1798019399361,
-   "type": "decision",
-   "agent": "lead",
-   "text": "Round 2: 'Khus for the friend' and 'After dinner, the fan' for strongest records; 'Mogra for the woman' for 25-34 at target; keep the round 1 khus winner. Fix the June line in 'Khus for the friend' for Valentine's.",
-   "round": 2,
-   "step": "Decide",
-   "to": "critic",
-   "data": {
-    "picks": [
-     {
-      "id": "R2-07",
-      "reason": "Strongest record: 61 purchases at 3.6x in this style and age.",
-      "headline": "Khus for the friend who splits autos",
-      "style": "pride",
-      "audience": "18-24"
-     },
-     {
-      "id": "R2-03",
-      "reason": "46 purchases at 2.9x for 45+ nostalgia, above target and panel-backed.",
-      "headline": "After dinner, the fan, the khus mats",
-      "style": "nostalgia",
-      "audience": "45+"
-     },
-     {
-      "id": "R2-08",
-      "reason": "20 purchases at 2.5x in the priority 25-34 group, meeting target.",
-      "headline": "Mogra for the woman who raised you",
-      "style": "pride",
-      "audience": "25-34"
-     },
-     {
-      "id": "R1-07",
-      "reason": "Round 1 winner: 32 purchases at 2.8x, above target, so it keeps a slot.",
-      "headline": "June rain, wrapped for them",
-      "style": "pride",
-      "audience": "18-24"
-     }
-    ],
-    "replies": [
-     {
-      "objection": "Khus for the friend points to June, not Valentine's.",
-      "reply": "It has the strongest record, 61 purchases at 3.6x; the June phrase is one line to change to Valentine's gifting, not the reason it sold."
-     }
-    ],
-    "draft": true
-   }
-  },
-  {
-   "seq": 48,
-   "at": 1798019408094,
+   "text": "Most of these felt like Valentine's Day trying too hard to be nostalgic. The ones with specific everyday moments worked; the rest felt like copywriting homework.",
    "type": "message",
-   "agent": "critic",
-   "text": "Two likely causes. \"Khus for the friend\" and \"June rain, wrapped\" both target 18-24 with the same khus story, so they competed instead of adding reach. And \"After dinner, the fan\" plus \"June rain\" read as summer, not Valentine's gifting, so the mix missed couples buying for each other.",
+   "agent": "panel",
    "round": 2,
-   "step": "Decide",
-   "to": "lead",
-   "data": {
-    "doubts": [
-     "\"Khus for the friend\" and \"June rain, wrapped\" are the same ad twice: khus, Indian pride, 18-24, ₹1,499. Running both split one audience and one product instead of covering new ground.",
-     "\"After dinner, the fan\" is a June monsoon memory and \"Khus for the friend\" literally says buy it this June. Neither fits a Valentine's purchase, so occasion intent was low across most of the mix.",
-     "No ad speaks to partners gifting each other. \"Mogra for the woman\" is a mother gift and the rest are self-buy or friend gifts, so the core Valentine's shopper had nothing aimed at them."
-    ]
-   }
+   "persona": "Rohit, 25-34"
   },
   {
-   "seq": 49,
-   "at": 1798019430851,
-   "type": "decision",
-   "agent": "lead",
-   "text": "Round 2: 'Khus for the friend' replaces the round 1 khus ad, 'After dinner, the fan' and 'Mogra for the woman' carry proven records, and 'Evening paan nahi' adds premium oudh for 45+.",
-   "round": 2,
-   "step": "Decide",
-   "to": "team",
+   "at": 1798021419826,
+   "to": "lead",
+   "seq": 43,
    "data": {
-    "picks": [
+    "scores": [
      {
-      "id": "R2-07",
-      "reason": "61 purchases at 3.6x is the strongest record, and it replaces the round 1 khus ad instead of running both.",
-      "headline": "Khus for the friend who splits autos",
-      "style": "pride",
-      "audience": "18-24"
+      "id": "R2-01",
+      "score": 6,
+      "reason": "Nice thought, slightly try-hard line"
+     },
+     {
+      "id": "R2-02",
+      "score": 5,
+      "reason": "Good ownership angle, crowded holiday"
      },
      {
       "id": "R2-03",
-      "reason": "46 purchases at 2.9x is the strongest 45+ record and clears the 2.5x target.",
-      "headline": "After dinner, the fan, the khus mats",
-      "style": "nostalgia",
-      "audience": "45+"
+      "score": 2,
+      "reason": "Too forced, almost annoying"
      },
      {
-      "id": "R2-08",
-      "reason": "20 purchases at 2.5x is the only 25-34 idea at target and covers gifting or self-buy.",
-      "headline": "Mogra for the woman who raised you",
-      "style": "pride",
-      "audience": "25-34"
+      "id": "R2-04",
+      "score": 3,
+      "reason": "Poetic but not convincing"
+     },
+     {
+      "id": "R2-05",
+      "score": 8,
+      "reason": "Quiet personal moment, easy to feel"
      },
      {
       "id": "R2-06",
-      "reason": "11 purchases at 2.4x is the closest fourth record and adds a ₹1,799 premium oudh option for 45+.",
-      "headline": "Evening paan nahi, oudh ki baat.",
-      "style": "rhyme",
-      "audience": "45+"
+      "score": 7,
+      "reason": "Nostalgic and clear, warm imagery"
+     },
+     {
+      "id": "R2-07",
+      "score": 9,
+      "reason": "Strong memory hook, very Lucknow"
+     },
+     {
+      "id": "R2-08",
+      "score": 6,
+      "reason": "Relatable but a little generic"
+     },
+     {
+      "id": "R2-09",
+      "score": 10,
+      "reason": "Specific, emotional, stopped my scroll"
+     },
+     {
+      "id": "R2-10",
+      "score": 4,
+      "reason": "Nice memory, too long and schooly"
+     }
+    ]
+   },
+   "step": "Review",
+   "text": "I was half-scrolling between clinic messages and homework checks. The sink and missed-call ones felt real; forced Valentine's angles and too much Hinglish lost me.",
+   "type": "message",
+   "agent": "panel",
+   "round": 2,
+   "persona": "Farah, 35-44"
+  },
+  {
+   "at": 1798021421727,
+   "to": "lead",
+   "seq": 44,
+   "data": {
+    "scores": [
+     {
+      "id": "R2-01",
+      "score": 4,
+      "reason": "Cute line, too early-relationship cringe"
+     },
+     {
+      "id": "R2-02",
+      "score": 7,
+      "reason": "Feels like buying for myself"
+     },
+     {
+      "id": "R2-03",
+      "score": 2,
+      "reason": "Funny but messy and pushy"
+     },
+     {
+      "id": "R2-04",
+      "score": 3,
+      "reason": "Poetic but unclear and repetitive"
+     },
+     {
+      "id": "R2-05",
+      "score": 8,
+      "reason": "Quiet after-work mood gets me"
+     },
+     {
+      "id": "R2-06",
+      "score": 6,
+      "reason": "Nice imagery, slightly generic grandma nostalgia"
+     },
+     {
+      "id": "R2-07",
+      "score": 9,
+      "reason": "Nani reference feels real and warm"
+     },
+     {
+      "id": "R2-08",
+      "score": 5,
+      "reason": "Relatable, but a bit plain"
+     },
+     {
+      "id": "R2-09",
+      "score": 10,
+      "reason": "Specific missed-call memory is beautiful"
+     },
+     {
+      "id": "R2-10",
+      "score": 1,
+      "reason": "Too detailed, not my vibe"
+     }
+    ]
+   },
+   "step": "Review",
+   "text": "I liked the ones that felt like a small personal ritual, not a Valentine's sales pitch. Too many monsoon nostalgia ads started sounding the same after a while.",
+   "type": "message",
+   "agent": "panel",
+   "round": 2,
+   "persona": "Ananya, 18-24"
+  },
+  {
+   "at": 1798021449710,
+   "to": "lead",
+   "seq": 45,
+   "data": {
+    "objections": []
+   },
+   "step": "Review",
+   "text": "Chappal chhodo reads as mocking homemakers; Woh 11 baje claims the perfume gives peace; Everyone gifts perfume undercuts gifting and assumes a male giver; Ten quiet minutes repeats the kitchen stereotype; Nani ke aangan and jasmine grandma grew are near-identical nostalgia and imply memory restoration.",
+   "type": "message",
+   "agent": "critic",
+   "round": 2
+  },
+  {
+   "at": 1798021449710,
+   "seq": 46,
+   "step": "Decide",
+   "text": "Decide",
+   "type": "step",
+   "agent": "system",
+   "round": 2
+  },
+  {
+   "at": 1798021532825,
+   "to": "critic",
+   "seq": 47,
+   "data": {
+    "draft": true,
+    "picks": [
+     {
+      "id": "R1-10",
+      "style": "nostalgia",
+      "reason": "Kept because it beat target: 35 purchases at 3.3x ROAS at 25-34.",
+      "audience": "25-34",
+      "headline": "The terrace after first rain"
+     },
+     {
+      "id": "R2-05",
+      "style": "ritual",
+      "reason": "Strongest Everyday ritual record: 53 purchases at 3.1x ROAS at 35-44.",
+      "audience": "35-44",
+      "headline": "Ten quiet minutes at the sink"
+     },
+     {
+      "id": "R2-09",
+      "style": "nostalgia",
+      "reason": "Nostalgia 25-34 mogra has 65 purchases at 2.9x ROAS and high panel scores.",
+      "audience": "25-34",
+      "headline": "Woh 11 baje ka missed call"
+     },
+     {
+      "id": "R2-10",
+      "style": "nostalgia",
+      "reason": "Same strong Nostalgia 25-34 record, 65 purchases at 2.9x, and adds khus to the mix.",
+      "audience": "25-34",
+      "headline": "July ki chhat pe pehli baarish"
      }
     ],
     "replies": [
      {
-      "objection": "\"Khus for the friend\" and \"June rain, wrapped\" are the same ad twice: khus, Indian pride, 18-24, ₹1,499. Running both split one audience and one product instead of covering new ground.",
-      "reply": "We are not running both. The round 1 khus ad is dropped, so \"Khus for the friend\" is the only 18-24 khus ad in the mix."
+      "reply": "The line ties sukoon to the missed-call memory and says the scent recalls it; no treatment claim. If needed, swap 'woh sukoon ab' to 'woh yaad ab'.",
+      "objection": "Woh 11 baje claims the perfume gives peace."
      },
      {
-      "objection": "\"After dinner, the fan\" is a June monsoon memory and \"Khus for the friend\" literally says buy it this June. Neither fits a Valentine's purchase, so occasion intent was low across most of the mix.",
-      "reply": "The June line in \"Khus for the friend\" will be changed to Valentine's. \"After dinner, the fan\" stays because 46 purchases at 2.9x is the strongest 45+ record, and memory can carry the occasion."
+      "reply": "It is a specific after-dishes moment, not a claim about her role; it has the strongest Everyday ritual record at 53 purchases and 3.1x ROAS.",
+      "objection": "Ten quiet minutes repeats the kitchen stereotype."
      },
      {
-      "objection": "No ad speaks to partners gifting each other. \"Mogra for the woman\" is a mother gift and the rest are self-buy or friend gifts, so the core Valentine's shopper had nothing aimed at them.",
-      "reply": "No partner-gifting idea has a sales record. \"Mogra for the woman\" covers 25-34 gifting at 2.5x, and we will not force a partner angle with weaker evidence."
+      "reply": "The overlap is deliberate: that record is 65 purchases at 2.9x, and R1-10 alone did 35 at 3.3x. R2-10 adds khus so the product is not identical.",
+      "objection": "Two slots repeat the same Nostalgia 25-34 record."
+     }
+    ]
+   },
+   "step": "Decide",
+   "text": "Round 2: keep 'That missed call at 11pm'; add 'Ten quiet minutes at the sink', 'Woh 11 baje ka missed call', 'July ki chhat pe pehli baarish'. Three proven Nostalgia 25-34 records plus strongest Everyday ritual 35-44; gifting stays out.",
+   "type": "decision",
+   "agent": "lead",
+   "round": 2
+  },
+  {
+   "at": 1798021545109,
+   "to": "lead",
+   "seq": 48,
+   "data": {
+    "doubts": [
+     "Mix is overconcentrated: three of four chosen ads are Mogra Evening and 25-34 nostalgia, with 'terrace after first rain' and 'Woh 11 baje' likely competing for the same audience.",
+     "No Valentine's Day gifting creative despite gift boxes in stock; all chosen ads are solo ritual or nostalgia, so the occasion and gift-box offer are absent."
+    ]
+   },
+   "step": "Decide",
+   "text": "Three of four ads push Mogra Evening to 25-34 nostalgia; 'terrace after first rain' and 'Woh 11 baje' overlap, so frequency rises and returns fall. None mentions Valentine's gifting or the in-stock gift box, so the occasion has no occasion creative.",
+   "type": "message",
+   "agent": "critic",
+   "round": 2
+  },
+  {
+   "at": 1798021569486,
+   "to": "team",
+   "seq": 49,
+   "data": {
+    "draft": false,
+    "picks": [
+     {
+      "id": "R1-10",
+      "style": "nostalgia",
+      "reason": "Proven 35 purchases at 3.3x ROAS and beat the 2.5x target.",
+      "audience": "25-34",
+      "headline": "The terrace after first rain"
      },
      {
-      "objection": "All four sit at ₹1,299-1,499. There is no entry price to catch unsure buyers and no premium gift option to lift order value.",
-      "reply": "\"Mogra for the woman\" is ₹1,299 as the entry price, and \"Evening paan nahi\" is ₹1,799 as the premium gift option."
+      "id": "R2-05",
+      "style": "ritual",
+      "reason": "Strongest Everyday ritual 35-44 record: 53 purchases at 3.1x ROAS.",
+      "audience": "35-44",
+      "headline": "Ten quiet minutes at the sink"
+     },
+     {
+      "id": "R2-09",
+      "style": "nostalgia",
+      "reason": "Strongest Nostalgia 25-34 record: 65 purchases at 2.9x ROAS, with strong panel scores.",
+      "audience": "25-34",
+      "headline": "Woh 11 baje ka missed call"
+     },
+     {
+      "id": "R2-10",
+      "style": "nostalgia",
+      "reason": "Same strong Nostalgia 25-34 record at 65 purchases and 2.9x ROAS, and adds a khus product.",
+      "audience": "25-34",
+      "headline": "July ki chhat pe pehli baarish"
      }
     ],
-    "draft": false
-   }
+    "replies": [
+     {
+      "reply": "Sales records justify the concentration: Nostalgia 25-34 is 65 purchases at 2.9x and R1-10 is 35 at 3.3x. R2-10 uses khus, so product differs; R2-05 adds 35-44.",
+      "objection": "Mix is overconcentrated: three of four chosen ads are Mogra Evening and 25-34 nostalgia, with 'terrace after first rain' and 'Woh 11 baje' likely competing for the same audience."
+     },
+     {
+      "reply": "The user brief says no gifting angle; gift boxes are packaging only. I will not add a gifting creative against that instruction.",
+      "objection": "No Valentine's Day gifting creative despite gift boxes in stock; all chosen ads are solo ritual or nostalgia, so the occasion and gift-box offer are absent."
+     },
+     {
+      "reply": "It is the strongest Everyday ritual 35-44 record at 53 purchases and 3.1x; the copy is a quiet sink moment, not a homemaker joke.",
+      "objection": "Ten quiet minutes repeats the kitchen stereotype."
+     },
+     {
+      "reply": "The claim is framed as memory and scent, not a therapeutic promise; it has the strongest Nostalgia 25-34 record at 65 purchases and 2.9x.",
+      "objection": "Woh 11 baje claims the perfume gives peace."
+     }
+    ]
+   },
+   "step": "Decide",
+   "text": "Running 'That missed call at 11pm', 'Ten quiet minutes at the sink', 'Woh 11 baje ka missed call', and 'July ki chhat pe pehli baarish'. Three proven Nostalgia 25-34 records plus strongest Everyday ritual 35-44; gifting stays out per brief.",
+   "type": "decision",
+   "agent": "lead",
+   "round": 2
   },
   {
+   "at": 1798021569487,
    "seq": 50,
-   "at": 1798019430852,
+   "step": "Live",
+   "text": "Live",
    "type": "step",
    "agent": "system",
-   "text": "Live",
-   "round": 2,
-   "step": "Live"
+   "round": 2
   },
   {
+   "at": 1798021572094,
    "seq": 51,
-   "at": 1798019433460,
-   "type": "budget",
-   "agent": "system",
-   "text": "Day 2: budget moved.",
-   "round": 2,
-   "step": "Live",
    "data": {
     "day": 2,
     "moves": [
      {
       "ad": "E",
+      "to": 0.23214436889696627,
       "from": 0.25,
-      "to": 0.31957280520532977,
+      "roas": 2.7251748251748253,
+      "spend": 4290,
       "stopped": false,
-      "roas": 3.144755244755245,
-      "purchases": 9,
-      "spend": 4290
+      "purchases": 9
      },
      {
       "ad": "F",
+      "to": 0.1810120354490138,
       "from": 0.25,
-      "to": 0.407181867205636,
+      "roas": 2.425204200700117,
+      "spend": 4285,
       "stopped": false,
-      "roas": 3.498249708284714,
-      "purchases": 10,
-      "spend": 4285
+      "purchases": 8
      },
      {
       "ad": "G",
+      "to": 0.1810120354490138,
       "from": 0.25,
-      "to": 0.13810577658621268,
+      "roas": 2.425204200700117,
+      "spend": 4285,
       "stopped": false,
-      "roas": 2.122053675612602,
-      "purchases": 7,
-      "spend": 4285
+      "purchases": 8
      },
      {
       "ad": "H",
+      "to": 0.4058315602050062,
       "from": 0.25,
-      "to": 0.1351395510028216,
+      "roas": 3.498249708284714,
+      "spend": 4285,
       "stopped": false,
-      "roas": 2.099183197199533,
-      "purchases": 5,
-      "spend": 4285
+      "purchases": 10
      }
     ]
    },
-   "quiet": true
-  },
-  {
-   "seq": 52,
-   "at": 1798019436689,
-   "type": "message",
-   "agent": "analyst",
-   "text": "E rose 25% to 32% and F 25% to 41% on ROAS 3.1x and 3.5x. G dropped 25% to 14% and H 25% to 14% at 2.1x each. G has 7 purchases and H 5, so both are early.",
-   "round": 2,
    "step": "Live",
-   "to": "team"
-  },
-  {
-   "seq": 53,
-   "at": 1798019439296,
+   "text": "Day 2: budget moved.",
    "type": "budget",
    "agent": "system",
-   "text": "Day 4: budget moved.",
-   "round": 2,
+   "quiet": true,
+   "round": 2
+  },
+  {
+   "at": 1798021574488,
+   "to": "team",
+   "seq": 52,
    "step": "Live",
+   "text": "Ad H rose from 25% to 41% of daily budget after 10 purchases at 3.5x ROAS. Ad E fell to 23% (9 purchases, 2.7x); F and G fell to 18% each (8 purchases, 2.4x).",
+   "type": "message",
+   "agent": "analyst",
+   "round": 2
+  },
+  {
+   "at": 1798021577094,
+   "seq": 53,
    "data": {
     "day": 4,
     "moves": [
      {
       "ad": "E",
-      "from": 0.31957280520532977,
-      "to": 0.33746443979301577,
+      "to": 0.32023582057996836,
+      "from": 0.23214436889696627,
+      "roas": 3.4547872340425534,
+      "spend": 8272,
       "stopped": false,
-      "roas": 3.067949242734343,
-      "purchases": 20,
-      "spend": 9772
+      "purchases": 22
      },
      {
       "ad": "F",
-      "from": 0.407181867205636,
-      "to": 0.4339010433161102,
-      "stopped": false,
-      "roas": 3.3272662700878985,
-      "purchases": 25,
-      "spend": 11263
+      "to": 0,
+      "from": 0.1810120354490138,
+      "roas": 1.5826451874915393,
+      "spend": 7387,
+      "stopped": true,
+      "purchases": 9
      },
      {
       "ad": "G",
-      "from": 0.13810577658621268,
-      "to": 0.129531888965006,
+      "to": 0.2468159720315515,
+      "from": 0.1810120354490138,
+      "roas": 3.1652903749830785,
+      "spend": 7387,
       "stopped": false,
-      "roas": 2.1483987370320254,
-      "purchases": 11,
-      "spend": 6651
+      "purchases": 18
      },
      {
       "ad": "H",
-      "from": 0.1351395510028216,
-      "to": 0.09910262792586794,
+      "to": 0.4329482073884801,
+      "from": 0.4058315602050062,
+      "roas": 3.733831509652166,
+      "spend": 11241,
       "stopped": false,
-      "roas": 1.9077412513255567,
-      "purchases": 7,
-      "spend": 6601
+      "purchases": 28
      }
     ]
    },
-   "quiet": true
+   "step": "Live",
+   "text": "Day 4: budget moved, ad F stopped.",
+   "type": "budget",
+   "agent": "system",
+   "quiet": true,
+   "round": 2
   },
   {
+   "at": 1798021580666,
+   "to": "team",
    "seq": 54,
-   "at": 1798019441856,
+   "step": "Live",
+   "text": "Budget moved from F to E, G and H. F stopped at 1.6x ROAS on 9 purchases; E rose to 32% on 3.5x and 22 purchases, G to 25% on 3.2x and 18, H to 43% on 3.7x and 28.",
    "type": "message",
    "agent": "analyst",
-   "text": "E went 32% to 34% and F 41% to 43%, after ROAS 3.1x and 3.3x. G fell 14% to 13% and H 14% to 10%, after 2.1x and 1.9x. H has 7 purchases, so its result is early.",
-   "round": 2,
-   "step": "Live",
-   "to": "team"
+   "round": 2
   },
   {
+   "at": 1798021584572,
    "seq": 55,
-   "at": 1798019445766,
+   "step": "Learn",
+   "text": "Learn",
    "type": "step",
    "agent": "system",
-   "text": "Learn",
-   "round": 2,
-   "step": "Learn"
+   "round": 2
   },
   {
-   "seq": 56,
-   "at": 1798019471603,
-   "type": "message",
-   "agent": "analyst",
-   "text": "Five lessons below compare styles by age. Indian pride leads overall; Nostalgia holds 45+; Rhyme beats Gifting at 35-44. Small samples for 25-34 and 35-44, so treat those lightly.",
-   "round": 2,
-   "step": "Learn",
+   "at": 1798021602738,
    "to": "lead",
+   "seq": 56,
    "data": {
     "proposed": [
      {
-      "text": "For ages 18-24, Indian pride did better than Gifting.",
-      "audience": "18-24",
-      "style": "pride",
-      "direction": "better",
-      "versus": "gifting",
-      "evidence": "Indian pride: 107 purchases at 3.6x; Gifting: 13 purchases at 2.0x."
-     },
-     {
-      "text": "For ages 25-34, Indian pride did better than Gifting.",
-      "audience": "25-34",
-      "style": "pride",
-      "direction": "better",
-      "versus": "gifting",
-      "evidence": "Indian pride: 34 purchases at 2.2x; Gifting: 7 purchases at 1.5x."
-     },
-     {
-      "text": "For ages 45+, Nostalgia did better than Rhyme.",
-      "audience": "45+",
+      "text": "For ages 25-34, Nostalgia beat Everyday ritual.",
       "style": "nostalgia",
-      "direction": "better",
-      "versus": "rhyme",
-      "evidence": "Nostalgia: 91 purchases at 2.9x; Rhyme: 24 purchases at 2.5x."
+      "versus": "ritual",
+      "audience": "25-34",
+      "evidence": "Nostalgia: 197 purchases at 3.3x ROAS; Everyday ritual: 2 purchases at 0.7x ROAS.",
+      "direction": "better"
      },
      {
-      "text": "For ages 35-44, Rhyme did better than Gifting.",
-      "audience": "35-44",
-      "style": "rhyme",
-      "direction": "better",
-      "versus": "gifting",
-      "evidence": "Rhyme: 12 purchases at 2.1x; Gifting: 8 purchases at 1.7x."
-     },
-     {
-      "text": "Across all ages, Indian pride did better than Nostalgia.",
-      "audience": "all",
-      "style": "pride",
-      "direction": "better",
+      "text": "For ages 35-44, Everyday ritual beat Nostalgia.",
+      "style": "ritual",
       "versus": "nostalgia",
-      "evidence": "Indian pride: 141 purchases at 3.2x; Nostalgia: 93 purchases at 2.8x."
+      "audience": "35-44",
+      "evidence": "Everyday ritual: 62 purchases at 2.75x ROAS; Nostalgia: 10 purchases at 1.8x ROAS.",
+      "direction": "better"
+     },
+     {
+      "text": "For ages 18-24, Nostalgia beat Rhyme.",
+      "style": "nostalgia",
+      "versus": "rhyme",
+      "audience": "18-24",
+      "evidence": "Nostalgia: 22 purchases at 3.4x ROAS; Rhyme: 7 purchases at 1.2x ROAS.",
+      "direction": "better"
+     },
+     {
+      "text": "For ages 18-24, Gifting beat Rhyme.",
+      "style": "gifting",
+      "versus": "rhyme",
+      "audience": "18-24",
+      "evidence": "Gifting: 15 purchases at 3.2x ROAS; Rhyme: 7 purchases at 1.2x ROAS.",
+      "direction": "better"
+     },
+     {
+      "text": "Across all ages, Nostalgia beat Everyday ritual.",
+      "style": "nostalgia",
+      "versus": "ritual",
+      "audience": "all",
+      "evidence": "Nostalgia: 237 purchases at 3.1x ROAS; Everyday ritual: 64 purchases at 2.5x ROAS.",
+      "direction": "better"
      }
     ]
-   }
+   },
+   "step": "Learn",
+   "text": "Nostalgia is the clearest repeat winner, especially for 25-34. Everyday ritual works for 35-44. Small samples for 45+ and 18-24, so treat those as leads.",
+   "type": "message",
+   "agent": "analyst",
+   "round": 2
   },
   {
-   "seq": 57,
-   "at": 1798019491576,
-   "type": "lessons",
-   "agent": "lead",
-   "text": "Round 2 beat the 2.5x target overall; three of four ads cleared it. Next campaign: put budget behind \"Indian pride\" for 18-24 khus and \"Nostalgia\" for 45+ khus; skip \"Indian pride\" 25-34 mogra (1.8x).",
-   "round": 2,
-   "step": "Learn",
+   "at": 1798021626902,
    "to": "team",
+   "seq": 57,
    "data": {
     "lessons": [
      {
-      "id": "7027c64a-509d-42cc-9e7e-cd159c619e29",
-      "runId": "a551d612-48f9-4400-91ac-27cad213a7bf",
-      "market": "market-2",
+      "at": 1798021626902,
+      "id": "fa78f4d5-3b13-4435-86bc-bf92fa53a794",
+      "text": "For ages 25-34, Nostalgia beat Everyday ritual.",
       "round": 2,
-      "at": 1798019491576,
-      "text": "For ages 18-24, Indian pride did better than Gifting.",
-      "audience": "18-24",
-      "style": "pride",
-      "direction": "better",
-      "versus": "gifting",
-      "evidence": "Indian pride: 107 purchases at 3.6x; Gifting: 13 purchases at 2.0x.",
-      "confidence": "high"
-     },
-     {
-      "id": "aef87848-52d6-42a3-b600-4745a0fca966",
-      "runId": "a551d612-48f9-4400-91ac-27cad213a7bf",
-      "market": "market-2",
-      "round": 2,
-      "at": 1798019491576,
-      "text": "For ages 45+, Nostalgia did better than Rhyme.",
-      "audience": "45+",
+      "runId": "7a899b57-1846-456d-8596-9939efe6f718",
       "style": "nostalgia",
+      "market": "market-1",
+      "versus": "ritual",
+      "audience": "25-34",
+      "evidence": "Nostalgia: 197 purchases at 3.3x ROAS; Everyday ritual: 2 purchases at 0.7x ROAS.",
       "direction": "better",
-      "versus": "rhyme",
-      "evidence": "Nostalgia: 91 purchases at 2.9x; Rhyme: 24 purchases at 2.5x.",
-      "confidence": "high"
+      "confidence": "low"
      },
      {
-      "id": "c4a70ede-a689-49e0-acc3-4e043f0f62dd",
-      "runId": "a551d612-48f9-4400-91ac-27cad213a7bf",
-      "market": "market-2",
+      "at": 1798021626902,
+      "id": "d04d81d5-8b41-4aee-b082-56f508ac502f",
+      "text": "For ages 18-24, Nostalgia beat Rhyme.",
       "round": 2,
-      "at": 1798019491576,
-      "text": "Across all ages, Indian pride did better than Nostalgia.",
-      "audience": "all",
-      "style": "pride",
+      "runId": "7a899b57-1846-456d-8596-9939efe6f718",
+      "style": "nostalgia",
+      "market": "market-1",
+      "versus": "rhyme",
+      "audience": "18-24",
+      "evidence": "Nostalgia: 22 purchases at 3.4x ROAS; Rhyme: 7 purchases at 1.2x ROAS.",
       "direction": "better",
-      "versus": "nostalgia",
-      "evidence": "Indian pride: 141 purchases at 3.2x; Nostalgia: 93 purchases at 2.8x.",
+      "confidence": "low"
+     },
+     {
+      "at": 1798021626902,
+      "id": "89859841-7d93-478c-a84e-434dbc8acf86",
+      "text": "Across all ages, Nostalgia beat Everyday ritual.",
+      "round": 2,
+      "runId": "7a899b57-1846-456d-8596-9939efe6f718",
+      "style": "nostalgia",
+      "market": "market-1",
+      "versus": "ritual",
+      "audience": "all",
+      "evidence": "Nostalgia: 237 purchases at 3.1x ROAS; Everyday ritual: 64 purchases at 2.5x ROAS.",
+      "direction": "better",
       "confidence": "medium"
      }
     ]
-   }
+   },
+   "step": "Learn",
+   "text": "Round 2: \"Nostalgia\" at 25-34 with mogra and khus hit 3.2x to 3.6x, above the 2.5x target. \"Everyday ritual\" at 35-44 missed at 1.6x. Next campaign: scale \"Nostalgia\" for 25-34; pause \"Everyday ritual\" for 35-44.",
+   "type": "lessons",
+   "agent": "lead",
+   "round": 2
   },
   {
+   "at": 1798021627005,
    "seq": 58,
-   "at": 1798019491690,
+   "step": "Learn",
+   "text": "Campaign finished.",
    "type": "system",
    "agent": "system",
-   "text": "Campaign finished.",
-   "round": 2,
-   "step": "Learn"
+   "round": 2
   }
  ],
  "images": {}

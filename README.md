@@ -1,64 +1,105 @@
 # Growth
 
-A growth team made of AI agents. Give it an occasion, a budget and a target, and it researches, writes ads, argues about them, picks four, runs them, moves the budget as results arrive, and uses what it learned in a second round.
+Growth is a working prototype of a marketing team made of AI agents. You give it an occasion, a budget and a sales target. The agents study the market, write the ads, criticise each other's work, choose what to run, and use the results to plan a second round.
 
-Ad results are simulated. The ideas, reviews and decisions come from real language models.
+![A campaign on day 4, with the team on the left, their conversation in the middle and the ads on the right](docs/screenshots/campaign.png)
+
+## About this prototype
+
+- **The brand is made up.** Sohra Perfumes is a fictional Indian perfume brand with three products: Mogra Evening, Khus Monsoon and Oudh Rose.
+- **The ad results are simulated.** Nothing is published and no money is spent on ads. A simulator plays the part of the customers, with random variation in who clicks and who buys.
+- **The agents are real.** Every idea, objection and decision is written by a language model while the campaign runs.
+- **Ads are text only for now.** Each one comes with a suggested photo, described in words.
 
 ## The team
 
-| Agent | Does |
+| Agent | Role |
 |---|---|
-| Lead | Holds the goal and the full context, asks the others, decides |
-| Researcher | Finds what competitors say and what nobody is saying |
-| Analyst | Explains results and proposes lessons |
-| Creatives (5) | Write ads, one style each: contradiction, rhyme, nostalgia, everyday ritual, gifting |
-| Critic | Looks for ways an idea or plan could fail |
-| Customer panel | Four people of different ages react to every idea |
+| **Lead** | Runs the campaign. Asks you questions, briefs the team and makes the final decisions |
+| **Researcher** | Looks at what competing perfume brands say and finds what they have missed |
+| **Analyst** | Reads the sales figures and separates strong evidence from weak |
+| **Creatives** | Five copywriters with one style each: contradiction, rhyme, nostalgia, everyday ritual and gifting |
+| **Critic** | Looks for reasons an idea could fail, then challenges the Lead's plan |
+| **Customer panel** | Four fictional shoppers, aged 21 to 52, who react to every ad |
 
-You can answer the Lead's questions and add information at any time. The agents make the decisions.
+Your part is to provide information, such as stock, timing or anything to avoid. You can add more at any point, and the Lead takes it into account. The agents make the decisions.
 
-## What code decides
+## How a campaign works
 
-- Budgets, spending limits and when a weak ad stops
-- Every number: ROAS, acquisition cost, click rate
-- Which claims are not allowed in an ad
-- How simulated customers behave. Their tastes are hidden from the agents and shown once the campaign ends
+A campaign has two rounds. Each round covers seven simulated days and follows the same six steps.
 
-After each campaign, the agents' picks are compared with random picks from the same ideas, and each lesson is checked against the customers' real tastes.
+**1. Research.** The Researcher reviews competitors, the Analyst reviews past ads, and the Lead asks you up to three questions.
 
-## Run it
+![The Lead asking three questions before the campaign starts](docs/screenshots/question.png)
 
-Needs Node 22 or later, and pnpm.
+**2. Ideas.** The Lead writes a brief, and each Creative returns two ads.
+
+**3. Review.** Ads that break a rule are removed automatically. The Customer panel scores the rest, and the Critic points out problems.
+
+**4. Decide.** The Lead picks four ads and explains why. The Critic questions the plan once, and the Lead answers before confirming.
+
+![Customers and the Critic responding to the ideas for round 2](docs/screenshots/review.png)
+
+**5. Live.** The ads run with an equal share of the budget. After day 2, money moves towards the ads that sell. After day 4, weak ads can be stopped.
+
+**6. Learn.** The Analyst suggests lessons and the Lead decides which to keep. They guide round 2 and later campaigns.
+
+## Reading the results
+
+![Results page showing return by day, agents compared with random choice, and lessons](docs/screenshots/results.png)
+
+The main figure is ROAS, or return on ad spend: the sales made for every ₹1 spent on ads. A ROAS of 2.5x means ₹2.50 in sales for each rupee.
+
+Two checks help you judge the agents fairly:
+
+- **Agents against random choice.** The campaign is replayed 200 times with the agents' ads and 200 times with ads picked at random from the same ideas.
+- **Lessons against real preferences.** The simulated customers have preferences that the agents never see. When the campaign ends, each lesson is marked right, wrong or unclear against them.
+
+The app includes one recorded campaign, so you can look around before starting your own. In that campaign the agents' ads returned 3.06x, against 2.16x for random picks. This shows how the system behaves with simulated customers. It does not predict real sales.
+
+## What the agents do not control
+
+Some things are handled by ordinary code instead of a language model:
+
+- The figures on the dashboard, including spend, orders and ROAS
+- Budget limits. No ad can take more than half of a day's budget
+- A check for banned claims, such as how long a scent lasts, health benefits, reviews and discounts. It catches common wording, so real ads would still need a person to approve them
+- The limit on AI cost for each campaign
+
+A campaign takes 7 to 8 minutes and uses roughly $0.03 of AI credit.
+
+## Running it
+
+You need Node.js 22 or later, pnpm, and a [DeepInfra](https://deepinfra.com) API key.
 
 ```bash
 pnpm install
 pnpm build
-DEEPINFRA_API_KEY=... APP_PASSWORD=... SESSION_SECRET=... node server.js
+pnpm start
 ```
 
-| Setting | |
-|---|---|
-| `DEEPINFRA_API_KEY` | Required. Runs the language models |
-| `APP_PASSWORD` | Required. Shared password for signing in, at least 10 characters |
-| `SESSION_SECRET` | Required. Any long random text |
-| `DATABASE_URL` | `mysql://user:password@host:3306/name`. Without it, campaigns are lost on restart. Encode special characters in the password |
-| `DATABASE_TLS` | Databases on another host must use verified encryption. Set to `off` only for a private network |
-| `PORT` | Defaults to 3000 |
+Set these as environment variables on your computer or hosting service. Do not save real values in the repository.
 
-Tables are created on first start.
+| Variable | Required | Purpose |
+|---|---|---|
+| `DEEPINFRA_API_KEY` | Yes | Access to the language models |
+| `APP_PASSWORD` | Yes | The password people use to sign in. At least 10 characters |
+| `SESSION_SECRET` | Yes | Long random text that keeps sign-ins secure |
+| `DATABASE_URL` | Recommended | `mysql://user:password@host:3306/name`. Without it, campaigns are lost when the app restarts |
+| `DATABASE_TLS` | No | Set to `off` only if the database is on a private network without encryption |
+| `PORT` | No | Defaults to 3000 |
 
-```bash
-pnpm test
-```
+Tables are created the first time the app starts. If the database password contains symbols such as `#` or `@`, write them in URL form (`%23`, `%40`). Run the tests with `pnpm test`. They do not use AI credit.
 
-## Layout
+## Built with
 
-| Path | |
+Node.js and Express, React, MySQL, and open language models from the DeepSeek, GLM, Hunyuan and MiniMax families, hosted by DeepInfra.
+
+| Where to look | What is there |
 |---|---|
 | `server/engine.js` | The campaign, step by step |
-| `server/prompts.js` | What each agent is told and must return |
+| `server/prompts.js` | What each agent is told |
 | `server/simulator.js` | Simulated customers and the budget rule |
-| `server/rules.js` | Limits agents cannot override |
-| `server/config.js` | Models, creative styles, limits |
-| `data/brand.json` | Brand facts and products. The brand is made up |
-| `web/` | The screen |
+| `server/config.js` | Models, creative styles and limits |
+| `data/brand.json` | Products and brand facts |
+| `web/` | The interface |
