@@ -11,7 +11,10 @@ if (missing.length) {
 }
 
 const store = DATABASE_URL ? mysqlStore(DATABASE_URL, { tls: DATABASE_TLS !== 'off' }) : memoryStore();
-if (APP_PASSWORD.trim().length < 10) console.warn('APP_PASSWORD is short. Use at least 10 characters.');
+if (APP_PASSWORD.trim().length < 10) {
+  console.error('Not started. APP_PASSWORD must have at least 10 characters.');
+  process.exit(1);
+}
 if (store.kind === 'memory') console.warn('DATABASE_URL is not set. Campaigns and lessons will be lost when the app restarts.');
 
 for (let attempt = 1; ; attempt += 1) {

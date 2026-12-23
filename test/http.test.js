@@ -30,6 +30,12 @@ test('nothing is readable without the password, and guesses are limited', async 
   assert.equal((await call('/api/login', { password: 'right' })).status, 429);
 });
 
+test('parallel guesses cannot get past the limit', async (t) => {
+  const { call } = await serve(t);
+  const results = await Promise.all(Array.from({ length: 40 }, () => call('/api/login', { password: 'wrong' })));
+  assert.equal(results.filter((r) => r.status === 401).length, 10);
+});
+
 test('many failed guesses elsewhere do not lock out the right password', async (t) => {
   const { call } = await serve(t);
   for (let i = 0; i < 110; i += 1) await call('/api/login', { password: 'wrong' }, { 'x-forwarded-for': `10.0.0.${i}` });

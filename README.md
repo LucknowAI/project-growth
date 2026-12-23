@@ -39,7 +39,7 @@ DEEPINFRA_API_KEY=... APP_PASSWORD=... SESSION_SECRET=... node server.js
 | Setting | |
 |---|---|
 | `DEEPINFRA_API_KEY` | Required. Text and image models |
-| `APP_PASSWORD` | Required. Shared password for signing in |
+| `APP_PASSWORD` | Required. Shared password for signing in, at least 10 characters |
 | `SESSION_SECRET` | Required. Any long random text |
 | `DATABASE_URL` | `mysql://user:password@host:3306/name`. Without it, campaigns are lost on restart. Encode special characters in the password |
 | `DATABASE_TLS` | Databases on another host must use verified encryption. Set to `off` only for a private network |

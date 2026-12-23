@@ -49,7 +49,7 @@ export function mysqlStore(url, { tls = true } = {}) {
   const local = ['localhost', '127.0.0.1', '[::1]'].includes(new URL(url).hostname);
   const pool = mysql.createPool({
     uri: url, connectionLimit: 5, charset: 'utf8mb4', connectTimeout: 10000, allowPublicKeyRetrieval: local,
-    ...(local || !tls ? {} : { ssl: { minVersion: 'TLSv1.2', rejectUnauthorized: true } }),
+    ...(local || !tls ? {} : { ssl: { minVersion: 'TLSv1.2', rejectUnauthorized: true, verifyIdentity: true } }),
   });
   // Writes run one after another, so the engine never waits for the database and order is kept.
   let queue = Promise.resolve();

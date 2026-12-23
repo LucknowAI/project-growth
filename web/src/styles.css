@@ -98,7 +98,7 @@ button:disabled { cursor: default; }
 .main > .loading { padding: 32px; }
 
 /* Tables */
-.table-wrap { overflow-x: auto; }
+.table-wrap { position: relative; overflow-x: auto; }
 .table { width: 100%; border-collapse: collapse; }
 .table th { text-align: left; font-size: 12.5px; font-weight: 500; color: var(--muted); padding: 8px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .table th.num { text-align: right; }
@@ -387,6 +387,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 0; 
   .products { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 560px) {
+  .table.rows { min-width: 680px; }
   .pair { grid-template-columns: 1fr; }
   .tabs { gap: 16px; flex-wrap: wrap; }
   .steps { margin-left: -8px; width: 100%; }
