@@ -4,19 +4,28 @@ Growth is a working prototype of a marketing team made of AI agents. You give it
 
 ![A campaign on day 4, with the team on the left, their conversation in the middle and the ads on the right](docs/screenshots/campaign.png)
 
-## About this prototype
+## What is real and what is simulated
 
-- **The brand is made up.** Sohra Perfumes is a fictional Indian perfume brand with three products: Mogra Evening, Khus Monsoon and Oudh Rose.
-- **The ad results are simulated.** Nothing is published and no money is spent on ads. A simulator plays the part of the customers, with random variation in who clicks and who buys.
-- **The agents are real.** Every idea, objection and decision is written by a language model while the campaign runs.
-- **Ads are text only for now.** Each one comes with a suggested photo, described in words.
+| Part | Status | Details |
+|---|---|---|
+| Agents' ideas, reviews and decisions | **Real, live** | Written by language models while the campaign runs. Nothing is scripted |
+| Your answers and notes | **Real, live** | Passed to the Lead during the campaign |
+| Competitor messages | **Real, collected earlier** | Nine published messages from Indian fragrance brands, saved in the project with links to their sources. The Researcher does not search the web |
+| Brand and products | **Made up** | Sohra Perfumes is a fictional Indian brand with three products: Mogra Evening, Khus Monsoon and Oudh Rose |
+| Past ads and their sales | **Simulated** | Generated to give the Analyst some history to work from |
+| Customers, clicks, orders and sales | **Simulated** | Produced day by day by a simulator with some random variation. No ads are published and no ad money is spent |
+| Customer panel | **Fictional people, live reactions** | A language model plays four made-up shoppers |
+
+The app is not connected to Meta, Google or an online store. The ad budget and the figures on the dashboard, such as ROAS, orders and sales, describe the simulation. Budget moves and totals are calculated live from those simulated results.
+
+Ads are text only for now. Each one comes with a suggested photo, described in words.
 
 ## The team
 
 | Agent | Role |
 |---|---|
 | **Lead** | Runs the campaign. Asks you questions, briefs the team and makes the final decisions |
-| **Researcher** | Looks at what competing perfume brands say and finds what they have missed |
+| **Researcher** | Studies a saved list of competitor messages and finds what they have missed |
 | **Analyst** | Reads the sales figures and separates strong evidence from weak |
 | **Creatives** | Five copywriters with one style each: contradiction, rhyme, nostalgia, everyday ritual and gifting |
 | **Critic** | Looks for reasons an idea could fail, then challenges the Lead's plan |
@@ -28,7 +37,7 @@ Your part is to provide information, such as stock, timing or anything to avoid.
 
 A campaign has two rounds. Each round covers seven simulated days and follows the same six steps.
 
-**1. Research.** The Researcher reviews competitors, the Analyst reviews past ads, and the Lead asks you up to three questions.
+**1. Research.** In round 1, the Researcher reviews the competitor list, the Analyst reviews past ads, and the Lead asks you up to three questions. In round 2, the Analyst reviews the round 1 results.
 
 ![The Lead asking three questions before the campaign starts](docs/screenshots/question.png)
 
