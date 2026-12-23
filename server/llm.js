@@ -6,6 +6,9 @@ const BASE = 'https://api.deepinfra.com/v1';
 const ACCOUNT = { 401: 'DeepInfra rejected the API key. Correct it and restart the app.', 402: 'The DeepInfra account is out of credit. Add credit, then resume.' };
 const failure = (status) => Object.assign(new Error(`HTTP ${status}`), { account: ACCOUNT[status] });
 
+// Multilingual models sometimes slip a Chinese, Japanese or Korean word into English text.
+const FOREIGN = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
+
 function parseJson(text) {
   const body = String(text ?? '').trim().replace(/^```(?:json)?\s*|\s*```$/g, '');
   const start = body.indexOf('{');
@@ -38,9 +41,11 @@ export function createLlm({ apiKey, fetchImpl = fetch, timeoutMs = 45000 }) {
     if (!response.ok) throw failure(response.status);
     const cost = Number(body.usage?.estimated_cost) || 0;
     try {
-      return { data: schema.parse(parseJson(body.choices?.[0]?.message?.content)), cost };
+      const data = schema.parse(parseJson(body.choices?.[0]?.message?.content));
+      if (FOREIGN.test(JSON.stringify(data))) throw new TypeError('it contained Chinese, Japanese or Korean characters. Write in English only');
+      return { data, cost };
     } catch (error) {
-      const reason = error instanceof z.ZodError ? z.prettifyError(error).slice(0, 300) : 'it was not valid JSON';
+      const reason = error instanceof TypeError ? error.message : error instanceof z.ZodError ? z.prettifyError(error).slice(0, 300) : 'it was not valid JSON';
       throw Object.assign(new Error(reason), { cost, invalid: true });
     }
   }

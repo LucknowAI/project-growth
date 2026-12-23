@@ -9,13 +9,12 @@ export function RoasChart({ run, height = 210 }) {
     <div role="img" aria-label={`ROAS to date by day, now ${times(run.totals.roas, 2)} against a target of ${times(run.brief.targetRoas)}`}>
       <ResponsiveContainer width="100%" height={height}>
         <AreaChart data={run.series} margin={{ top: 14, right: 8, bottom: 0, left: -18 }}>
-          <defs><linearGradient id="roas-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="var(--accent)" stopOpacity={0.2} /><stop offset="1" stopColor="var(--accent)" stopOpacity={0} /></linearGradient></defs>
           <CartesianGrid vertical={false} stroke="var(--line)" />
           <XAxis dataKey="day" type="number" domain={[1, 14]} ticks={[1, 4, 7, 10, 14]} tickLine={false} axisLine={false} tick={{ fontSize: 12, fill: 'var(--muted)' }} />
           <YAxis domain={[0, Math.ceil(top + 0.3)]} allowDecimals={false} tickLine={false} axisLine={false} tick={{ fontSize: 12, fill: 'var(--muted)' }} tickFormatter={(v) => `${v}x`} />
           <Tooltip cursor={{ stroke: 'var(--line-strong)' }} contentStyle={{ border: '1px solid var(--line)', borderRadius: 8, fontSize: 13, boxShadow: 'var(--shadow)' }} labelFormatter={(d) => `Day ${d}`} formatter={(v, name) => [times(v, 2), name]} />
           <ReferenceLine y={run.brief.targetRoas} stroke="var(--muted)" strokeDasharray="4 4" label={{ value: 'Target', position: 'insideTopRight', fontSize: 12, fill: 'var(--muted)' }} />
-          <Area name="To date" dataKey="roas" stroke="var(--accent)" strokeWidth={2.25} fill="url(#roas-fill)" dot={false} activeDot={{ r: 4, strokeWidth: 2, stroke: '#fff' }} isAnimationActive={false} />
+          <Area name="To date" dataKey="roas" stroke="var(--accent)" strokeWidth={2.25} fill="var(--accent)" fillOpacity={0.08} dot={false} activeDot={{ r: 4, strokeWidth: 2, stroke: '#fff' }} isAnimationActive={false} />
         </AreaChart>
       </ResponsiveContainer>
     </div>
