@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { addressKey } from '../server/auth.js';
 import { createApp } from '../server/app.js';
 import { memoryStore } from '../server/store.js';
 import { stubLlm } from './stub.js';
@@ -28,6 +29,13 @@ test('nothing is readable without the password, and guesses are limited', async 
   assert.equal((await call('/api/login', { password: ['right'] })).status, 401);
   for (let i = 0; i < 9; i += 1) await call('/api/login', { password: 'wrong' });
   assert.equal((await call('/api/login', { password: 'right' })).status, 429);
+});
+
+test('IPv6 addresses in one /64 share a limit, however they are written', () => {
+  const same = ['2001:db8::1', '2001:db8:0:0:a:b:c:d', '2001:0db8::a:b:c:d', '2001:db8::1%eth0'];
+  assert.equal(new Set(same.map(addressKey)).size, 1);
+  assert.notEqual(addressKey('2001:db8:0:1::1'), addressKey('2001:db8::1'));
+  assert.equal(addressKey('::ffff:10.0.0.1'), '10.0.0.1');
 });
 
 test('parallel guesses cannot get past the limit', async (t) => {
