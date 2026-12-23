@@ -35,6 +35,7 @@ export function createApp({ store, llm, password, secret, secure = false, runOpt
   const auth = createAuth({ password, secret, secure });
   const recorded = loadRecorded();
   let active = null;
+  let finished = Promise.resolve();
   let starting = false;
 
   app.disable('x-powered-by');
@@ -107,7 +108,7 @@ export function createApp({ store, llm, password, secret, secure = false, runOpt
       const lessons = (await store.listLessons(brief.market)).slice(0, 12).map(({ check, ...lesson }) => lesson); // agents never see the check
       const run = new Run({ brief, llm, store, lessons, ...runOptions });
       active = run;
-      run.start().catch((error) => console.error('[run]', error)).finally(() => { if (active === run) active = null; });
+      finished = run.start().catch((error) => console.error('[run]', error)).finally(() => { if (active === run) active = null; });
       res.status(201).json({ id: run.id });
     } finally {
       starting = false;
@@ -149,7 +150,8 @@ export function createApp({ store, llm, password, secret, secure = false, runOpt
     api.post(`/runs/:id/${action}`, (req, res) => {
       const run = live(req, res);
       if (!run) return;
-      run[action]();
+      if (action === 'stop') run.stop();
+      else run[action]();
       res.json({ ok: true });
     });
   }
@@ -176,6 +178,6 @@ export function createApp({ store, llm, password, secret, secure = false, runOpt
     return res.status(bad ? 400 : 500).json({ error: bad ? 'That request could not be read.' : 'Something went wrong. Try again.' });
   });
 
-  app.locals.stopActive = async () => { if (active) { active.stop(); await store.flush(); } };
+  app.locals.stopActive = async () => { if (active) { active.stop('interrupted'); await finished; await store.flush(); } };
   return app;
 }

@@ -44,10 +44,13 @@ const TABLES = [
     id CHAR(36) PRIMARY KEY, run_id CHAR(36) NOT NULL, market VARCHAR(20) NOT NULL, content JSON NOT NULL, at BIGINT NOT NULL, INDEX (market, at))`,
 ];
 
-export function mysqlStore(url) {
+export function mysqlStore(url, { tls = true } = {}) {
   // Fetching the server's key without TLS is only safe when the traffic never leaves this machine.
   const local = ['localhost', '127.0.0.1', '[::1]'].includes(new URL(url).hostname);
-  const pool = mysql.createPool({ uri: url, connectionLimit: 5, charset: 'utf8mb4', connectTimeout: 10000, allowPublicKeyRetrieval: local });
+  const pool = mysql.createPool({
+    uri: url, connectionLimit: 5, charset: 'utf8mb4', connectTimeout: 10000, allowPublicKeyRetrieval: local,
+    ...(local || !tls ? {} : { ssl: { minVersion: 'TLSv1.2', rejectUnauthorized: true } }),
+  });
   // Writes run one after another, so the engine never waits for the database and order is kept.
   let queue = Promise.resolve();
   const later = (sql, values) => {

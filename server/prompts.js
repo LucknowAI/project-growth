@@ -140,7 +140,7 @@ export const explain = ({ day, moves }) => ({
 });
 
 export const proposeLessons = ({ rows, past }) => ({
-  system: `${HOUSE}\nYou are the Analyst. Propose up to five lessons for future campaigns. Each compares creative styles for one age group, or for "all": the style does "better" or "worse" than another style, or than "average". Combine this round with past ads. Prefer lessons several purchases support. "text" is one plain sentence. "evidence" gives the numbers.`,
+  system: `${HOUSE}\nYou are the Analyst. Propose up to five lessons for future campaigns. Each compares creative styles for one age group, or for "all": the style does "better" or "worse" than another style, or than "average". Combine this round with past ads. Prefer lessons several purchases support. "text" is one plain sentence that uses the full style names: Contradiction, Rhyme, Nostalgia, Humour, Indian pride, Everyday ritual, Gifting. "evidence" gives purchases and ROAS for both sides, without ad ids.`,
   user: `${info('This campaign', resultsText(rows))}\n${info('Past ads', resultsText(past))}`,
   schema: z.object({ message, lessons: z.array(z.object({
     text: z.string(), audience: z.enum([...AUDIENCES, 'all']), style: z.enum(STYLE_IDS), direction: z.enum(['better', 'worse']),

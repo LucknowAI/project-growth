@@ -2,7 +2,7 @@ import { createApp } from './server/app.js';
 import { createLlm } from './server/llm.js';
 import { memoryStore, mysqlStore } from './server/store.js';
 
-const { DEEPINFRA_API_KEY, APP_PASSWORD, SESSION_SECRET, DATABASE_URL, PORT = 3000, NODE_ENV } = process.env;
+const { DEEPINFRA_API_KEY, APP_PASSWORD, SESSION_SECRET, DATABASE_URL, DATABASE_TLS, PORT = 3000, NODE_ENV } = process.env;
 
 const missing = Object.entries({ DEEPINFRA_API_KEY, APP_PASSWORD, SESSION_SECRET }).filter(([, v]) => !v?.trim()).map(([k]) => k);
 if (missing.length) {
@@ -10,7 +10,8 @@ if (missing.length) {
   process.exit(1);
 }
 
-const store = DATABASE_URL ? mysqlStore(DATABASE_URL) : memoryStore();
+const store = DATABASE_URL ? mysqlStore(DATABASE_URL, { tls: DATABASE_TLS !== 'off' }) : memoryStore();
+if (APP_PASSWORD.trim().length < 10) console.warn('APP_PASSWORD is short. Use at least 10 characters.');
 if (store.kind === 'memory') console.warn('DATABASE_URL is not set. Campaigns and lessons will be lost when the app restarts.');
 
 for (let attempt = 1; ; attempt += 1) {
@@ -19,7 +20,10 @@ for (let attempt = 1; ; attempt += 1) {
     break;
   } catch (error) {
     console.error(`Database not ready (attempt ${attempt} of 5): ${error.message}`);
-    if (attempt === 5) process.exit(1);
+    if (attempt === 5) {
+      if (/ssl|tls|certificate/i.test(error.message)) console.error('This database does not offer verified encryption. If it is on a private network, set DATABASE_TLS=off.');
+      process.exit(1);
+    }
     await new Promise((resolve) => { setTimeout(resolve, attempt * 1000); });
   }
 }

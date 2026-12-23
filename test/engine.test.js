@@ -112,3 +112,21 @@ test('unanswered opening questions can be skipped', async () => {
   await done;
   assert.equal(run.view.status, 'done');
 });
+
+test('running out of credit pauses with a clear reason instead of dropping agents', async () => {
+  const working = stubLlm({ questions: 0 });
+  let empty = false;
+  const run = new Run({ brief, store: memoryStore(), dayMs: 1, llm: { image: working.image, chat: async (role, req) => {
+    if (empty && role === 'critic') throw Object.assign(new Error('x'), { account: 'The DeepInfra account is out of credit.' });
+    return working.chat(role, req);
+  } } });
+  empty = true;
+  const done = run.start();
+  await until(() => run.view.status === 'paused');
+  assert.match(run.view.error, /out of credit/);
+  empty = false;
+  run.resume();
+  await done;
+  assert.equal(run.view.status, 'done');
+  assert.ok(!run.events.some((e) => e.text.includes('Critic did not respond')));
+});

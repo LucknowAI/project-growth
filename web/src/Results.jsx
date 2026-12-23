@@ -3,7 +3,7 @@ import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Too
 import { percent, times } from './lib.js';
 import { Tag, useMeta, useNames } from './ui.jsx';
 
-export function RoasChart({ run, height = 240 }) {
+export function RoasChart({ run, height = 210 }) {
   const top = Math.max(run.brief.targetRoas, ...run.series.map((s) => s.roas ?? 0));
   return (
     <div role="img" aria-label={`ROAS to date by day, now ${times(run.totals.roas, 2)} against a target of ${times(run.brief.targetRoas)}`}>

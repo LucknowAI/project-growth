@@ -13,7 +13,8 @@ export function createAuth({ password, secret, secure }) {
   const allowed = (key, limit) => {
     const now = Date.now();
     const recent = (attempts.get(key) ?? []).filter((t) => now - t < 15 * 60000);
-    attempts.set(key, recent);
+    if (recent.length) attempts.set(key, recent);
+    else attempts.delete(key);
     return recent.length < limit;
   };
   const valid = (req) => {
@@ -29,11 +30,12 @@ export function createAuth({ password, secret, secure }) {
       if (valid(req)) return next();
       return res.status(401).json({ error: 'Sign in to continue.' });
     },
-    login(req, res) {
-      // The per-address limit can be dodged by faking proxy headers, so there is a limit for everyone too.
-      if (!allowed(req.ip, 10) || !allowed('all', 100)) return res.status(429).json({ error: 'Too many attempts. Try again in 15 minutes.' });
+    async login(req, res) {
+      if (!allowed(req.ip, 10)) return res.status(429).json({ error: 'Too many attempts. Try again in 15 minutes.' });
+      // Many failures across addresses slow sign-in down but never shut out someone with the right password.
+      if (!allowed('all', 100)) await new Promise((resolve) => { setTimeout(resolve, 1500); });
       if (typeof req.body?.password !== 'string' || !same(req.body.password, password)) {
-        for (const key of [req.ip, 'all']) attempts.get(key).push(Date.now());
+        for (const key of [req.ip, 'all']) attempts.set(key, [...(attempts.get(key) ?? []), Date.now()].slice(-200));
         return res.status(401).json({ error: 'That password is not right.' });
       }
       const expires = Date.now() + WEEK;

@@ -79,8 +79,10 @@ export class Run {
     this.save();
   }
 
-  stop() {
+  /** reason 'interrupted' is used when the app itself is shutting down. */
+  stop(reason = 'stopped') {
     this.stopped = true;
+    this.endStatus = reason;
     this.answerQuestion?.(null);
   }
 
@@ -115,7 +117,7 @@ export class Run {
         if (error instanceof Stopped) throw error;
         console.error(`[run ${this.id}] ${id}: ${error.message}`);
         this.pause();
-        this.view.error = `${id === 'lead' ? 'The Lead' : 'The Analyst'} could not be reached. Resume to try again.`;
+        this.view.error = error.account ? `${error.account} Fix this, then resume.` : `${id === 'lead' ? 'The Lead' : 'The Analyst'} could not be reached. Resume to try again.`;
         this.save();
         await this.gate();
       }
@@ -128,6 +130,8 @@ export class Run {
     } catch (error) {
       if (error instanceof Stopped) throw error;
       console.error(`[run ${this.id}] ${id}: ${error.message}`);
+      // Without credit every agent fails, so wait for a fix instead of carrying on without them.
+      if (error.account) return this.must(id, role, task, request);
       return null;
     }
   }
@@ -177,8 +181,8 @@ export class Run {
       this.finish();
     } catch (error) {
       if (error instanceof Stopped) {
-        this.view.status = 'stopped';
-        this.event('system', 'system', 'Run stopped.');
+        this.view.status = this.endStatus;
+        this.event('system', 'system', this.endStatus === 'stopped' ? 'Campaign stopped.' : 'The app restarted before this campaign finished.');
       } else {
         console.error(`[run ${this.id}]`, error);
         this.view.status = 'failed';

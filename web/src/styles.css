@@ -56,7 +56,7 @@ button:disabled { cursor: default; }
 .sidebar nav a[aria-current] { background: #e9eaee; color: var(--ink); }
 .account { margin-top: auto; display: flex; align-items: center; justify-content: space-between; padding: 12px 4px 0 10px; border-top: 1px solid var(--line); }
 .workspace { font-weight: 500; font-size: 13px; }
-.main { overflow-y: auto; min-width: 0; }
+.main { position: relative; overflow-y: auto; min-width: 0; }
 .main > .notice { margin: 16px 32px 0; }
 .center { display: grid; place-items: center; min-height: 100dvh; }
 .center .loading { width: 320px; }
@@ -180,8 +180,8 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 0; 
 
 .columns { flex: 1; min-height: 0; display: grid; grid-template-columns: 232px minmax(0, 1fr) 348px; }
 .columns > section { min-height: 0; overflow-y: auto; padding-top: 16px; }
-.team { padding-right: 16px; }
-.columns .side { padding-left: 20px; }
+.columns > .team { padding-inline: 10px 16px; margin-left: -10px; }
+.columns .side { padding-inline: 20px 4px; }
 .columns .activity { display: flex; flex-direction: column; overflow: hidden; border-inline: 1px solid var(--line); padding: 0; }
 .side-title { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; margin-bottom: 8px; }
 .side-title span { font-weight: 400; font-size: 12.5px; color: var(--muted); }
@@ -323,6 +323,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 0; 
 .facts > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--line); }
 .facts dt { color: var(--muted); }
 .facts dd { color: var(--ink); }
+.facts dd::first-letter { text-transform: uppercase; }
 .facts.narrow > div { grid-template-columns: 90px minmax(0, 1fr); }
 .side-title.spaced { margin-top: 24px; }
 .facts.wide > div { grid-template-columns: 200px minmax(0, 1fr); padding: 12px 0; }

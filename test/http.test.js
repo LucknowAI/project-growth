@@ -30,6 +30,12 @@ test('nothing is readable without the password, and guesses are limited', async 
   assert.equal((await call('/api/login', { password: 'right' })).status, 429);
 });
 
+test('many failed guesses elsewhere do not lock out the right password', async (t) => {
+  const { call } = await serve(t);
+  for (let i = 0; i < 110; i += 1) await call('/api/login', { password: 'wrong' }, { 'x-forwarded-for': `10.0.0.${i}` });
+  assert.equal((await call('/api/login', { password: 'right' }, { 'x-forwarded-for': '10.1.1.1' })).status, 200);
+});
+
 test('a campaign can be started, answered, read and is limited to one at a time', async (t) => {
   const { call } = await serve(t);
   const login = await call('/api/login', { password: 'right' });
