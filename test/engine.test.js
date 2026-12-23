@@ -31,7 +31,7 @@ test('a campaign runs two rounds, spends within budget and records everything', 
   assert.equal(view.ads.length, 8);
   assert.equal(view.series.length, 14);
   assert.ok(view.totals.spend <= brief.budget && view.totals.spend > brief.budget * 0.99, `spent ${view.totals.spend}`);
-  assert.ok(view.ads.every((a) => a.image === 'ready'));
+  assert.ok(view.ads.every((a) => a.image === 'none'));
   assert.ok(view.result.comparison.random > 0);
   assert.ok(view.lessons.length === 1 && view.lessons[0].check);
   assert.equal(run.events.filter((e) => e.type === 'budget').length, 4);
@@ -56,11 +56,11 @@ test('no prompt or live event contains hidden data', async () => {
 });
 
 test('a failed Creative does not end the run', async () => {
-  const { run, done } = begin({ failCreative: 'Humour' });
+  const { run, done } = begin({ failCreative: 'Gifting' });
   await answer(run);
   await done;
   assert.equal(run.view.status, 'done');
-  assert.ok(run.events.some((e) => e.text.includes('Humour did not respond')));
+  assert.ok(run.events.some((e) => e.text.includes('Gifting did not respond')));
 });
 
 test('an invalid choice is repaired after a second failure', async () => {

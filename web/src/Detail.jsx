@@ -106,9 +106,10 @@ export function AdPanel({ run, ad, onClose }) {
       <div className="ad-figures"><div><strong className={m.roas >= run.brief.targetRoas ? 'good' : ''}>{times(m.roas, 2)}</strong><small>ROAS</small></div><div><strong>{rupees(m.spend)}</strong><small>Spend</small></div><div><strong>{ad.status === 'stopped' ? 'Stopped' : percent(ad.share)}</strong><small>Budget share</small></div></div>
       <dl className="facts">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       <h3>Why the Lead chose it</h3><p>{ad.reason}</p>
+      {ad.image === 'none' && ad.scene && <><h3>Suggested photo</h3><p>{ad.scene}</p></>}
       {ad.days.length > 0 && <><h3>By day</h3><div className="table-wrap"><table className="table compact"><thead><tr><th>Day</th><th className="num">Spend</th><th className="num">Views</th><th className="num">Clicks</th><th className="num">Orders</th><th className="num">Sales</th></tr></thead>
         <tbody>{ad.days.map((d) => <tr key={d.day}><td>{d.day}</td><td className="num">{rupees(d.spend)}</td><td className="num">{count(d.impressions)}</td><td className="num">{count(d.clicks)}</td><td className="num">{count(d.purchases)}</td><td className="num">{rupees(d.value)}</td></tr>)}</tbody></table></div></>}
-      <p className="quiet">The image is AI-generated and does not affect simulated results.</p>
+      {ad.image !== 'none' && <p className="quiet">The image is AI-generated and does not affect simulated results.</p>}
     </Drawer>
   );
 }

@@ -11,7 +11,7 @@ Ad results are simulated. The ideas, reviews and decisions come from real langua
 | Lead | Holds the goal and the full context, asks the others, decides |
 | Researcher | Finds what competitors say and what nobody is saying |
 | Analyst | Explains results and proposes lessons |
-| Creatives (7) | Write ads, one style each: contradiction, rhyme, nostalgia, humour, Indian pride, everyday ritual, gifting |
+| Creatives (5) | Write ads, one style each: contradiction, rhyme, nostalgia, Indian pride, gifting |
 | Critic | Looks for ways an idea or plan could fail |
 | Customer panel | Four people of different ages react to every idea |
 
@@ -38,7 +38,7 @@ DEEPINFRA_API_KEY=... APP_PASSWORD=... SESSION_SECRET=... node server.js
 
 | Setting | |
 |---|---|
-| `DEEPINFRA_API_KEY` | Required. Text and image models |
+| `DEEPINFRA_API_KEY` | Required. Runs the language models |
 | `APP_PASSWORD` | Required. Shared password for signing in, at least 10 characters |
 | `SESSION_SECRET` | Required. Any long random text |
 | `DATABASE_URL` | `mysql://user:password@host:3306/name`. Without it, campaigns are lost on restart. Encode special characters in the password |

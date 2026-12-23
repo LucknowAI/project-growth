@@ -9,9 +9,7 @@ export const STYLES = [
   { id: 'contradiction', name: 'Contradiction', how: 'Say the opposite of what everyone else says on this occasion.' },
   { id: 'rhyme', name: 'Rhyme', how: 'A short line with rhyme or rhythm that people repeat. Simple Hindi-English mixes are fine.' },
   { id: 'nostalgia', name: 'Nostalgia', how: 'A specific shared Indian memory: a school corridor, a landline call, the first rain.' },
-  { id: 'humour', name: 'Humour', how: 'A dry, observed joke about how people really behave. No puns on scent.' },
   { id: 'pride', name: 'Indian pride', how: 'Indian fragrance as an equal of French perfume, without lecturing.' },
-  { id: 'ritual', name: 'Everyday ritual', how: 'A small daily moment the perfume belongs to, rather than a grand occasion.' },
   { id: 'gifting', name: 'Gifting', how: 'The person who has to choose a gift, and what the gift says about them.' },
 ];
 export const styleName = (id) => STYLES.find((s) => s.id === id)?.name ?? id;
@@ -31,13 +29,15 @@ export const MODELS = {
   creativeB: { model: DEEPSEEK, backup: GLM, temperature: 0.9, effort: 'low' },
   wording: { model: 'MiniMaxAI/MiniMax-M3', backup: 'google/gemma-4-31B-it-turbo', temperature: 0, effort: 'none' },
 };
+// Ads are text only while this is false, and no image model is called.
+export const AD_IMAGES = false;
 // Tried in order. cost is DeepInfra's price per image in dollars.
 export const IMAGE_MODELS = [
   { model: 'black-forest-labs/FLUX-2-klein-9b', cost: 0.015 },
   { model: 'google/nano-banana-2-lite', cost: 0.034 },
 ];
 
-export const CREATIVES = STYLES.map((style, i) => ({ id: `creative-${i + 1}`, style, role: i < 4 ? 'creativeA' : 'creativeB' }));
+export const CREATIVES = STYLES.map((style, i) => ({ id: `creative-${i + 1}`, style, role: i < 3 ? 'creativeA' : 'creativeB' }));
 
 export const PERSONAS = [
   { name: 'Ananya', age: '18-24', about: '21, final-year student in Pune. Lives on Instagram, splits bills, buys small things for herself.' },
@@ -52,4 +52,4 @@ export const MARKETS = [
   { id: 'market-3', name: 'Market 3', seed: 4303 },
 ];
 
-export const LIMITS = { runsPerDay: 20, maxAdShare: 0.5, minSpendToStop: 2000, earlyPurchases: 8, leadQuestions: 4, runCost: 0.75, userMessages: 30 };
+export const LIMITS = { runsPerDay: 20, maxAdShare: 0.5, minSpendToStop: 2000, earlyPurchases: 8, leadQuestions: 4, runCost: 0.25, userMessages: 30 };

@@ -72,7 +72,7 @@ test('a campaign can be started, answered, read and is limited to one at a time'
   assert.equal(state.run.seed, undefined);
   const last = state.events.at(-1).seq;
   assert.equal((await call(`/api/runs/${id}?after=${last}`)).body.events.length, 0);
-  assert.equal((await call(`/api/runs/${id}/ads/${state.run.ads[0].id}/image`)).status, 200);
+  assert.equal((await call(`/api/runs/${id}/ads/${state.run.ads[0].id}/image`)).status, 404);
   assert.equal((await call(`/api/runs/${id}/pause`, {})).status, 409);
   assert.equal((await call('/api/runs/none')).status, 404);
   assert.equal((await call('/api/lessons')).body.lessons.length, 1);

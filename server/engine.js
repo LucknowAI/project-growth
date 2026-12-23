@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import { randomUUID } from 'node:crypto';
-import { AUDIENCES, CREATIVES, LIMITS, MARKETS, PERSONAS, STYLES, brand, competitors, styleName } from './config.js';
+import { AD_IMAGES, AUDIENCES, CREATIVES, LIMITS, MARKETS, PERSONAS, STYLES, brand, competitors, styleName } from './config.js';
 import * as ask from './prompts.js';
 import { checkIdea, checkPicks } from './rules.js';
 import { rupees, summarise, times } from './metrics.js';
@@ -300,7 +300,7 @@ export class Run {
       this.event('ideas', creative.id, reply.message, { to: 'lead', data: { ideas } });
       return null;
     }));
-    if (replies < 4 || pool.length < 4) {
+    if (replies < 3 || pool.length < 4) {
       await this.hold('Too few usable ideas came back. Resume to ask the Creatives again.');
       return this.createIdeas(n);
     }
@@ -437,13 +437,13 @@ export class Run {
       return {
         id: kept ? `${id}-kept` : id, letter: letters[offset + i], round: n, keptFrom: kept?.letter ?? null, ideaId: id, reason: clip(reason, 300),
         style: idea.style, creative: idea.creative, headline: idea.headline, text: idea.text, product: idea.product, audience: idea.audience, scene: idea.scene,
-        image: kept ? kept.image : 'pending', imageOf: kept?.imageOf ?? id, status: 'live', share: 1 / picks.length, chance: null, days: [], seen: kept?.seen ?? 0,
+        image: kept ? kept.image : AD_IMAGES ? 'pending' : 'none', imageOf: kept?.imageOf ?? id, status: 'live', share: 1 / picks.length, chance: null, days: [], seen: kept?.seen ?? 0,
         metrics: summarise([]), frequency: null,
       };
     });
     view.ads.push(...ads);
     this.save();
-    for (const ad of ads) if (!ad.keptFrom) this.images.push(this.makeImage(ad));
+    if (AD_IMAGES) for (const ad of ads) if (!ad.keptFrom) this.images.push(this.makeImage(ad));
 
     this.step('Live');
     const budget = this.roundBudget(n);

@@ -90,5 +90,5 @@ test('lessons are marked against the hidden tastes', () => {
   assert.equal(checkLesson(market, lesson), 'right');
   assert.equal(checkLesson(market, { ...lesson, direction: 'worse' }), 'wrong');
   assert.equal(checkLesson(market, { ...lesson, audience: '45+' }), 'unclear');
-  assert.equal(checkLesson(market, { ...lesson, audience: 'all', versus: 'humour' }), 'right');
+  assert.equal(checkLesson(market, { ...lesson, audience: 'all', versus: 'gifting' }), 'right');
 });

@@ -59,6 +59,7 @@ export function useNames() {
 }
 
 export function AdImage({ runId, ad, className = '' }) {
+  if (ad.image === 'none') return null;
   if (ad.image === 'pending') return <div className={`ad-image skeleton ${className}`} role="img" aria-label="Image being made" />;
   const src = ad.image === 'ready' ? `/api/runs/${runId}/ads/${encodeURIComponent(ad.imageOf)}/image` : `/api/products/${ad.product}/image`;
   return <img className={`ad-image ${className}`} src={src} alt={ad.scene || ad.headline} loading="lazy" />;

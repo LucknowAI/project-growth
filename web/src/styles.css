@@ -279,7 +279,8 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 0; 
 .ad-group h3 { margin: 4px 0 6px; color: var(--muted); font-weight: 500; }
 .ad-group + .ad-group { margin-top: 16px; }
 .ad-list { display: grid; gap: 2px; }
-.ad-list button { display: grid; grid-template-columns: 60px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; padding: 8px; margin-left: -8px; border-radius: 10px; transition: background 150ms; }
+.ad-list button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; padding: 8px; margin-left: -8px; border-radius: 10px; transition: background 150ms; }
+.ad-list button:has(.ad-image) { grid-template-columns: 60px minmax(0, 1fr) auto; }
 .ad-list button:hover { background: var(--hover); }
 .ad-list .ad-image { width: 60px; height: 60px; }
 .ad-list .off .ad-image { filter: grayscale(1); opacity: 0.55; }
@@ -317,6 +318,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 0; 
 .post-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #efe6d8; color: #6d5024; font-weight: 600; }
 .post .ad-image { width: 100%; aspect-ratio: 1; border-radius: 0; }
 .post-copy { padding: 14px; }
+.post figcaption + .post-copy { border-top: 1px solid var(--line); }
 .post-copy b { font-size: 15px; }
 .ad-figures { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 18px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
 .ad-figures strong { display: block; font-size: 18px; font-variant-numeric: tabular-nums; }
