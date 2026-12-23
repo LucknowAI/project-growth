@@ -2,6 +2,7 @@ import { createHmac, createHash, timingSafeEqual } from 'node:crypto';
 
 const COOKIE = 'session';
 const WEEK = 7 * 24 * 3600 * 1000;
+const LOCAL = new Set(['localhost', '127.0.0.1', '[::1]']); // the only places sign-in may use plain HTTP
 const WINDOW = 15 * 60000;
 const TRIES = 30; // people on one office network share an address
 
@@ -28,7 +29,7 @@ export function createAuth({ password, secret }) {
     const [expires, signature] = (cookie ?? '').split('.');
     return Boolean(signature) && Number(expires) > Date.now() && same(signature, sign(expires));
   };
-  const cookie = (req, value, maxAge) => `${COOKIE}=${value}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAge}${req.secure ? '; Secure' : ''}`;
+  const cookie = (req, value, maxAge) => `${COOKIE}=${value}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAge}${LOCAL.has(req.hostname) ? '' : '; Secure'}`;
 
   return {
     valid,

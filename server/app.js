@@ -45,6 +45,7 @@ export function createApp({ store, llm, password, secret, runOptions = {} }) {
       'Content-Security-Policy': "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
       'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'same-origin', 'X-Robots-Tag': 'noindex',
     });
+    if (req.secure) res.set('Strict-Transport-Security', 'max-age=15552000');
     next();
   });
   app.use(express.json({ limit: '20kb' }));

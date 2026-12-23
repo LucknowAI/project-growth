@@ -54,7 +54,7 @@ test('a campaign can be started, answered, read and is limited to one at a time'
   const { call } = await serve(t);
   const login = await call('/api/login', { password: 'right' });
   assert.match(login.headers.get('set-cookie'), /HttpOnly; SameSite=Lax/);
-  const https = await call('/api/login', { password: 'right' }, { 'x-forwarded-proto': 'https' });
+  const https = await call('/api/login', { password: 'right' }, { 'x-forwarded-host': 'demo.example' });
   assert.match(https.headers.get('set-cookie'), /; Secure/);
   for (const bad of [{ budget: 5 }, { budget: '100000' }, { targetRoas: 99 }, { product: 'x' }, { market: 'x' }, { occasion: '' }, { notes: 'x'.repeat(601) }]) {
     assert.equal((await call('/api/runs', { ...brief, ...bad })).status, 400, JSON.stringify(bad));
