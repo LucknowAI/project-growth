@@ -79,7 +79,7 @@ Some things are handled by ordinary code instead of a language model:
 - The sources behind each trend. A trend is shown only if at least two articles support it
 - The limit on AI cost for each campaign
 
-A campaign takes 7 to 8 minutes and uses roughly $0.03 of AI credit.
+A campaign takes 7 to 11 minutes and uses roughly $0.03 of AI credit.
 
 ## Running it
 
