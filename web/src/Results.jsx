@@ -2,6 +2,7 @@ import React from 'react';
 import { Area, AreaChart, CartesianGrid, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { percent, times } from './lib.js';
 import { Tag, useMeta, useNames } from './ui.jsx';
+import { YourView } from './Review.jsx';
 
 export function RoasChart({ run, height = 210 }) {
   const top = Math.max(run.brief.targetRoas, ...run.series.map((s) => s.roas ?? 0));
@@ -64,12 +65,12 @@ export function Results({ run }) {
 }
 const shade = (v) => (v >= 1 ? `rgba(21, 128, 84, ${Math.min(0.34, (v - 1) * 0.3)})` : `rgba(196, 50, 50, ${Math.min(0.26, (1 - v) * 0.4)})`);
 
-export function LessonTable({ lessons, showMarket }) {
+export function LessonTable({ lessons, showMarket, showYours }) {
   const names = useNames();
   return (
     <div className="table-wrap">
-      <table className="table"><thead><tr><th>Lesson</th>{showMarket && <th>Market</th>}<th>Confidence</th><th title="Compared with the simulated customers’ real preferences">Check</th></tr></thead>
-        <tbody>{lessons.map((l) => <tr key={l.id}><td className="lesson"><b>{l.text}</b><small>{l.evidence}</small></td>{showMarket && <td>{names.market(l.market)}</td>}<td className="cap">{l.confidence}</td><td>{l.check ? <Tag tone={CHECK[l.check][1]}>{CHECK[l.check][0]}</Tag> : '–'}</td></tr>)}</tbody></table>
+      <table className="table"><thead><tr><th>Lesson</th>{showMarket && <th>Market</th>}<th>Confidence</th>{showYours && <th>Your view</th>}<th title="Compared with the simulated customers’ real preferences">Check</th></tr></thead>
+        <tbody>{lessons.map((l) => <tr key={l.id}><td className="lesson"><b>{l.text}</b><small>{l.evidence}</small></td>{showMarket && <td>{names.market(l.market)}</td>}<td className="cap">{l.confidence}</td>{showYours && <td><YourView verdict={l.yours} /></td>}<td>{l.check ? <Tag tone={CHECK[l.check][1]}>{CHECK[l.check][0]}</Tag> : '–'}</td></tr>)}</tbody></table>
     </div>
   );
 }

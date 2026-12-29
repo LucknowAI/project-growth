@@ -9,7 +9,7 @@ export function Lessons() {
   if (error && !data) return <Problem error={error} retry={reload} />;
   return (
     <Page title="Lessons">
-      {!data ? <Loading /> : data.lessons.length === 0 ? <div className="empty"><h2>No lessons yet</h2><p>Lessons are saved when a campaign finishes.</p></div> : <LessonTable lessons={data.lessons} showMarket />}
+      {!data ? <Loading /> : data.lessons.length === 0 ? <div className="empty"><h2>No lessons yet</h2><p>Lessons are saved when a campaign finishes.</p></div> : <LessonTable lessons={data.lessons} showMarket showYours />}
     </Page>
   );
 }

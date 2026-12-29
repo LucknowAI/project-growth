@@ -6,6 +6,7 @@ import { z } from 'zod';
 import { AUDIENCES, CREATIVES, LIMITS, MARKETS, MODELS, STYLES, brand, campaigns, competitors } from './config.js';
 import { Run, STEPS } from './engine.js';
 import { createAuth } from './auth.js';
+import { CHANGES, reviewItems, verdictOn } from './founder.js';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const text = (max) => z.string().trim().max(max);
@@ -19,6 +20,12 @@ const newRun = z.object({
   notes: text(600).default(''),
 });
 const message = z.object({ questionId: z.string().max(64).optional(), answers: z.array(text(400)).max(3).optional(), text: text(600).optional() });
+const review = z.object({
+  target: text(64).min(1),
+  verdict: z.enum(['agree', 'disagree']).nullable().default(null),
+  change: z.enum(Object.keys(CHANGES)).nullable().default(null),
+  reason: text(400).default(''),
+});
 
 function loadRecorded() {
   try {
@@ -107,8 +114,10 @@ export function createApp({ store, llm, password, secret, news = async () => ({ 
       if (await store.countRunsSince(Date.now() - 24 * 3600 * 1000) >= LIMITS.runsPerDay) {
         return void res.status(429).json({ error: `The limit of ${LIMITS.runsPerDay} campaigns in 24 hours has been reached.` });
       }
-      const lessons = (await store.listLessons(brief.market)).slice(0, 12).map(({ check, ...lesson }) => lesson); // agents never see the check
-      const run = new Run({ brief, llm, store, lessons, news, ...runOptions });
+      const reviews = await store.listReviews(brief.market);
+      const verdict = verdictOn(reviews);
+      const lessons = (await store.listLessons(brief.market)).filter((l) => verdict(l)?.verdict !== 'disagree').slice(0, 12).map(({ check, ...lesson }) => lesson); // agents never see the check
+      const run = new Run({ brief, llm, store, lessons, reviews, news, ...runOptions });
       active = run;
       finished = run.start().catch((error) => console.error('[run]', error)).finally(() => { if (active === run) active = null; });
       res.status(201).json({ id: run.id });
@@ -165,7 +174,50 @@ export function createApp({ store, llm, password, secret, news = async () => ({ 
     res.json({ ok: true });
   });
 
-  api.get('/lessons', async (req, res) => res.json({ lessons: await store.listLessons() }));
+  // --- The founder's review of a finished campaign ---
+  const reviewable = async (req, res) => {
+    const run = await lookup(req.params.id);
+    if (!run) res.status(404).json({ error: 'Campaign not found.' });
+    else if (run.status !== 'done') res.status(409).json({ error: 'You can review a campaign once it has finished.' });
+    else return run;
+    return null;
+  };
+  const reviewView = async (run) => {
+    const [own, all] = await Promise.all([store.getReviews(run.id), store.listReviews(run.brief.market)]);
+    const others = all.filter((r) => r.runId !== run.id);
+    return { items: reviewItems(run).map((item) => ({
+      ...item, review: own.find((r) => r.target === item.target) ?? null,
+      earlier: item.kind === 'lesson' ? others.find((r) => r.claim === item.claim) ?? null : null,
+    })) };
+  };
+  api.get('/runs/:id/review', async (req, res) => {
+    const run = await reviewable(req, res);
+    if (run) res.json(await reviewView(run));
+  });
+  api.post('/runs/:id/review', async (req, res) => {
+    const body = parse(review, req, res);
+    const run = body && await reviewable(req, res);
+    if (!run) return;
+    const item = reviewItems(run).find((i) => i.target === body.target);
+    if (!item) return void res.status(404).json({ error: 'That is not part of this campaign.' });
+    const { verdict, reason } = body;
+    if (verdict === 'disagree' && !reason) return void res.status(400).json({ error: 'Say why you disagree, so the team can learn from it.' });
+    if (item.kind === 'campaign' ? !reason : !verdict) await store.deleteReview(run.id, item.target);
+    else {
+      await store.saveReview({
+        ...item, runId: run.id, market: run.brief.market, at: Date.now(), reason,
+        verdict: item.kind === 'campaign' ? null : verdict, change: item.kind === 'ad' ? body.change : null,
+      });
+    }
+    res.json(await reviewView(run));
+  });
+
+  api.get('/lessons', async (req, res) => {
+    const [lessons, reviews] = await Promise.all([store.listLessons(), store.listReviews()]);
+    const byMarket = {};
+    const verdict = (l) => (byMarket[l.market] ??= verdictOn(reviews.filter((r) => r.market === l.market)))(l)?.verdict ?? null;
+    res.json({ lessons: lessons.map((l) => ({ ...l, yours: verdict(l) })) });
+  });
   api.use((req, res) => res.status(404).json({ error: 'Not found.' }));
   app.use('/api', api);
 

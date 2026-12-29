@@ -6,6 +6,8 @@ export function memoryStore() {
   const events = new Map();
   const images = new Map();
   let lessons = [];
+  const reviews = new Map();
+  const newest = (list) => list.sort((a, b) => b.at - a.at);
   return {
     kind: 'memory',
     async init() {},
@@ -22,6 +24,10 @@ export function memoryStore() {
     async countRunsSince(time) { return [...runs.values()].filter((r) => r.startedAt >= time).length; },
     saveLessons(list) { lessons = [...lessons, ...list]; },
     async listLessons(market) { return lessons.filter((l) => !market || l.market === market).sort((a, b) => b.at - a.at); },
+    async saveReview(r) { reviews.set(`${r.runId}:${r.target}`, r); },
+    async deleteReview(runId, target) { reviews.delete(`${runId}:${target}`); },
+    async getReviews(runId) { return newest([...reviews.values()].filter((r) => r.runId === runId)); },
+    async listReviews(market) { return newest([...reviews.values()].filter((r) => !market || r.market === market)); },
   };
 }
 
@@ -42,6 +48,9 @@ const TABLES = [
     clicks INT NOT NULL, purchases INT NOT NULL, value INT NOT NULL, PRIMARY KEY (run_id, ad_id, day))`,
   `CREATE TABLE IF NOT EXISTS lessons (
     id CHAR(36) PRIMARY KEY, run_id CHAR(36) NOT NULL, market VARCHAR(20) NOT NULL, content JSON NOT NULL, at BIGINT NOT NULL, INDEX (market, at))`,
+  `CREATE TABLE IF NOT EXISTS founder_reviews (
+    run_id CHAR(36) NOT NULL, target VARCHAR(64) NOT NULL, market VARCHAR(20) NOT NULL, content JSON NOT NULL, at BIGINT NOT NULL,
+    PRIMARY KEY (run_id, target), INDEX (market, at))`,
 ];
 
 export function mysqlStore(url, { tls = true } = {}) {
@@ -147,6 +156,21 @@ export function mysqlStore(url, { tls = true } = {}) {
       const [rows] = market
         ? await pool.query('SELECT content FROM lessons WHERE market = ? ORDER BY at DESC LIMIT 200', [market])
         : await pool.query('SELECT content FROM lessons ORDER BY at DESC LIMIT 200');
+      return rows.map((r) => json(r.content));
+    },
+    // Not queued like the engine's writes: the founder is waiting and must be told if it was not saved.
+    async saveReview(r) {
+      await pool.query('REPLACE INTO founder_reviews (run_id, target, market, content, at) VALUES (?, ?, ?, ?, ?)', [r.runId, r.target, r.market, JSON.stringify(r), r.at]);
+    },
+    async deleteReview(runId, target) { await pool.query('DELETE FROM founder_reviews WHERE run_id = ? AND target = ?', [runId, target]); },
+    async getReviews(runId) {
+      const [rows] = await pool.query('SELECT content FROM founder_reviews WHERE run_id = ? ORDER BY at DESC', [runId]);
+      return rows.map((r) => json(r.content));
+    },
+    async listReviews(market) {
+      const [rows] = market
+        ? await pool.query('SELECT content FROM founder_reviews WHERE market = ? ORDER BY at DESC', [market])
+        : await pool.query('SELECT content FROM founder_reviews ORDER BY at DESC');
       return rows.map((r) => json(r.content));
     },
   };

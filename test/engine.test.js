@@ -187,3 +187,38 @@ test('a campaign still runs when the news cannot be loaded', async () => {
   assert.equal(run.view.status, 'done');
   assert.ok(run.events.some((e) => e.text.includes('news could not be loaded')));
 });
+
+const lesson = { style: 'nostalgia', audience: '18-24', versus: 'rhyme', direction: 'better', text: 'Nostalgia beat Rhyme.', evidence: '9 purchases', confidence: 'low' };
+const reviewOf = (l, extra) => ({ runId: 'old', target: 'l1', kind: 'lesson', title: l.text, reading: l.evidence, claim: `${l.style}|${l.audience}|${l.versus}|${l.direction}`, verdict: 'disagree', reason: 'It was the festival week', at: 1, ...extra });
+const adReview = { runId: 'old', target: 'R1-01', kind: 'ad', title: 'Old headline', detail: 'Rhyme, ages 18-24', reading: 'Fell short: 1.2x from 9 orders.', verdict: 'disagree', change: 'caption', reason: 'Idea was right, caption was flat', at: 2 };
+
+test('the founder’s views reach every deciding agent in both rounds, and a rejected lesson is not used', async () => {
+  const { run, llm, done } = begin({}, { lessons: [lesson], reviews: [adReview, reviewOf(lesson)] });
+  await answer(run);
+  await done;
+  assert.equal(run.view.status, 'done');
+  const told = (p) => p.text.includes('Idea was right, caption was flat') && p.text.includes('would change the caption') && p.text.includes('It was the festival week');
+  const writers = llm.prompts.filter((p) => p.text.includes('You are an advertising copywriter'));
+  assert.equal(writers.length, 10);
+  assert.ok(writers.every(told));
+  assert.ok(llm.prompts.filter((p) => p.role === 'lead').every(told));
+  assert.ok(llm.prompts.every((p) => !p.text.includes('Nostalgia beat Rhyme. (low confidence')), 'not passed on as a lesson');
+  assert.ok(llm.prompts.filter((p) => ['critic', 'panel', 'wording', 'analyst'].includes(p.role)).every((p) => !told(p)), 'the reviewers stay independent');
+  assert.equal(run.events.find((e) => e.data?.views).data.views.length, 2);
+});
+
+test('a rejected claim that comes back is recorded but not used in round 2', async () => {
+  const again = { style: 'contradiction', audience: '18-24', versus: 'average', direction: 'better', text: 'Contradiction works', evidence: 'x' };
+  const { run, llm, done } = begin({}, { reviews: [reviewOf(again)] });
+  await answer(run);
+  await done;
+  assert.equal(run.view.lessons.length, 1);
+  assert.ok(llm.prompts.every((p) => !p.text.includes('Contradiction works (medium confidence')));
+});
+
+test('prompts do not mention the founder when nothing has been reviewed', async () => {
+  const { run, llm, done } = begin();
+  await answer(run);
+  await done;
+  assert.ok(llm.prompts.every((p) => !p.text.toLowerCase().includes('founder')));
+});

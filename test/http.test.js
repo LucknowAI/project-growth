@@ -22,7 +22,7 @@ async function serve(t, options = {}) {
 
 test('nothing is readable without the password, and guesses are limited', async (t) => {
   const { call, setCookie } = await serve(t);
-  for (const path of ['/api/runs', '/api/meta', '/api/lessons', '/api/news', '/api/runs/recorded', '/api/products/mogra/image']) assert.equal((await call(path)).status, 401, path);
+  for (const path of ['/api/runs', '/api/meta', '/api/lessons', '/api/news', '/api/runs/recorded', '/api/runs/recorded/review', '/api/products/mogra/image']) assert.equal((await call(path)).status, 401, path);
   assert.equal((await call('/api/runs', brief)).status, 401);
   setCookie(`session=${Date.now() + 1e6}.forged`);
   assert.equal((await call('/api/runs')).status, 401);
@@ -84,4 +84,48 @@ test('the news and the campaign library are available after signing in', async (
   await call('/api/login', { password: 'right' });
   assert.deepEqual((await call('/api/news')).body, { checkedAt: 1, items });
   assert.ok((await call('/api/meta')).body.campaigns.length >= 30);
+});
+
+test('the founder reviews a finished campaign, and the next one uses it', async (t) => {
+  const llm = stubLlm({ questions: 0 });
+  const { call } = await serve(t, { llm });
+  await call('/api/login', { password: 'right' });
+  const play = async () => {
+    const { id } = (await call('/api/runs', brief)).body;
+    let run;
+    for (let i = 0; i < 300 && run?.status !== 'done'; i += 1) { run = (await call(`/api/runs/${id}`)).body.run; await new Promise((r) => { setTimeout(r, 10); }); }
+    await new Promise((r) => { setTimeout(r, 30); });
+    return run;
+  };
+  const started = (await call('/api/runs', brief)).body.id;
+  assert.equal((await call(`/api/runs/${started}/review`)).status, 409, 'not while it is running');
+  await call(`/api/runs/${started}/stop`, {});
+  await new Promise((r) => { setTimeout(r, 50); });
+
+  const run = await play();
+  const path = `/api/runs/${run.id}/review`;
+  const { items } = (await call(path)).body;
+  assert.deepEqual(items.map((i) => i.kind), ['lesson', ...Array(8).fill('ad'), 'campaign']);
+  const [saved] = run.lessons;
+  assert.equal((await call(path, { target: 'nope', verdict: 'agree' })).status, 404);
+  assert.equal((await call(path, { target: saved.id, verdict: 'maybe' })).status, 400);
+  assert.match((await call(path, { target: saved.id, verdict: 'disagree', reason: '  ' })).body.error, /why/);
+  assert.equal((await call('/api/runs/none/review', { target: 'x', verdict: 'agree' })).status, 404);
+
+  assert.equal((await call(path, { target: saved.id, verdict: 'disagree', reason: 'त्योहार का असर था' })).status, 200);
+  await call(path, { target: run.ads[0].id, verdict: 'agree' });
+  await call(path, { target: run.ads[1].id, verdict: 'agree' });
+  await call(path, { target: run.ads[1].id, verdict: null });
+  const after = (await call(path, { target: 'campaign', reason: 'Teach before you sell' })).body.items;
+  assert.deepEqual(after.filter((i) => i.review).map((i) => i.target), [saved.id, run.ads[0].id, 'campaign']);
+  assert.equal((await call('/api/lessons')).body.lessons[0].yours, 'disagree');
+
+  llm.prompts.length = 0;
+  const next = await play();
+  const lead = llm.prompts.filter((p) => p.role === 'lead');
+  assert.ok(lead.length && lead.every((p) => p.text.includes('त्योहार का असर था') && p.text.includes('Teach before you sell')));
+  assert.ok(llm.prompts.every((p) => !p.text.includes('Contradiction works (medium confidence')));
+  const [again] = (await call(`/api/runs/${next.id}/review`)).body.items;
+  assert.equal(again.review, null);
+  assert.equal(again.earlier.reason, 'त्योहार का असर था');
 });

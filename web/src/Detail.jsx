@@ -42,6 +42,7 @@ export function EventDetail({ event: e, run, open, expanded = false }) {
   if (d.brief) parts.push(<More key="brief" label="Full brief" start={expanded}><p className="prose">{d.brief}</p>{d.notes?.length > 0 && <Notes notes={d.notes} />}</More>);
   if (d.moves) parts.push(<Moves key="moves" moves={d.moves} run={run} open={open} />);
   if (d.removed) parts.push(<More key="removed" label="Show" start={expanded}><ul className="bullets">{d.removed.map((r) => <li key={r.id}><b>{r.headline}</b> {r.problems.join(', ')}</li>)}</ul></More>);
+  if (d.views?.length) parts.push(<More key="views" label={plural(d.views.length, 'view')} start={expanded}><ul className="bullets">{d.views.map((v) => <li key={v}>{v}</li>)}</ul></More>);
   if (d.lessons?.length) parts.push(<ul key="lessons" className="lines">{d.lessons.map((l) => <li key={l.id}><Tag>{l.confidence}</Tag><span><b>{l.text}</b> {l.evidence}</span></li>)}</ul>);
   return parts.length ? <div className="detail">{parts}</div> : null;
 }

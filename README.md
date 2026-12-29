@@ -10,6 +10,7 @@ Growth is a working prototype of a marketing team made of AI agents. You give it
 |---|---|---|
 | Agents' ideas, reviews and decisions | **Real, live** | Written by language models while the campaign runs. Nothing is scripted |
 | Your answers and notes | **Real, live** | Passed to the Lead during the campaign |
+| Your review | **Real** | Your view of a finished campaign, passed to the Lead and the Creatives in the next one |
 | Advertising news | **Real, live** | Headlines and short summaries from seven marketing news sites, read when a campaign starts and kept for 30 minutes. The Researcher does not open the full articles or search the wider web |
 | Campaign library | **Real, collected earlier** | 30 well-known campaigns from many industries, 1948 to 2026, each with a link to its source. They are included for awards, reach or lasting recognition, which is not proof that they increased sales |
 | Competitor messages | **Real, collected earlier** | Nine published messages from Indian fragrance brands, with links to their sources |
@@ -33,7 +34,7 @@ Ads are text only for now. Each one comes with a suggested photo, described in w
 | **Critic** | Looks for reasons an idea could fail, then challenges the Lead's plan |
 | **Customer panel** | Four fictional shoppers, aged 21 to 52, who react to every ad |
 
-Your part is to provide information, such as stock, timing or anything to avoid. You can add more at any point, and the Lead takes it into account. The agents make the decisions.
+Your part is to provide information, such as stock, timing or anything to avoid. You can add more at any point, and the Lead takes it into account. The agents make the decisions while a campaign runs. When it ends, you have the last word on what it taught.
 
 ## How a campaign works
 
@@ -54,6 +55,18 @@ A campaign has two rounds. Each round covers seven simulated days and follows th
 **5. Live.** The ads run with an equal share of the budget. After day 2, money moves towards the ads that sell. After day 4, weak ads can be stopped.
 
 **6. Learn.** The Analyst suggests lessons and the Lead decides which to keep. They guide round 2 and later campaigns.
+
+## Your review
+
+The team can only read the numbers. When a campaign finishes, the **Your review** tab asks where you see it differently.
+
+![The review tab, with a lesson the founder disagrees with and an ad whose caption they would change](docs/screenshots/your-review.png)
+
+- **Lessons.** Agree or disagree with each one. A lesson you disagree with is not used again, even if a later campaign suggests it once more. You can change your mind at any time.
+- **Ads.** Each ad shows the team's reading of its figures. Agree or disagree, and say what you would change: the caption, the idea, the audience, the timing or nothing.
+- **Anything the numbers missed.** A note about the campaign as a whole.
+
+Disagreeing needs a reason, because the reason is what the team learns from. Your views go to the Lead and the Creatives at the start of the next campaign in the same market, and that campaign's Activity tab lists exactly what they were told. The team is asked to follow your view even where the figures point the other way, and to say so once when they do. The Analyst, the Critic and the Customer panel are not told, so their reading stays independent. The rules on claims still apply.
 
 ## Reading the results
 
@@ -112,6 +125,7 @@ Node.js and Express, React, MySQL, and open language models from the DeepSeek, G
 |---|---|
 | `server/engine.js` | The campaign, step by step |
 | `server/prompts.js` | What each agent is told |
+| `server/founder.js` | Your review, and how it is passed on |
 | `server/simulator.js` | Simulated customers and the budget rule |
 | `server/config.js` | Models, creative styles and limits |
 | `server/news.js` | The advertising news reader |

@@ -31,6 +31,11 @@ export const resultsText = (rows) => list(rows.map(resultRow));
 export const ideaText = (i) => `${i.id} [${styleName(i.style)}, ages ${i.audience}, ${i.product}] "${i.headline}" / ${i.text}`;
 export const lessonsText = (lessons) => list(lessons.map((l) => `${l.text} (${l.confidence} confidence. ${l.evidence})`));
 
+/** Added only when the founder has reviewed an earlier campaign. */
+const founderRule = (views) => (views.length ? `
+"Founder's views" is how the founder judged earlier campaigns. On what kind of work to make, their judgement comes before the sales record and the lessons: work the way they ask. If the figures point the other way, say so once in "message", politely and with the number, then follow the founder. If they disagreed with a result, treat it as unsettled, not as proof that the idea works or fails. Their views never override the rules on claims.` : '');
+const founderInfo = (views) => (views.length ? `\n${info("Founder's views", list(views))}` : '');
+
 const audience = z.enum(AUDIENCES);
 const message = z.string();
 
@@ -46,10 +51,10 @@ export function evidence(rows, style, ages) {
 }
 const evidenceTable = (rows) => list(STYLE_IDS.flatMap((style) => AUDIENCES.filter((a) => rows.some((x) => x.style === style && x.audience === a)).map((a) => `${styleName(style)}, ages ${a}: ${evidence(rows.filter((x) => x.audience === a), style, a).replace('this style and age: ', '')}`)));
 
-export const kickoff = ({ brief, lessons }) => ({
+export const kickoff = ({ brief, lessons, views = [] }) => ({
   system: `${HOUSE}\nYou are the Lead. You hold the goal and make the decisions. The user gives you information; they do not make decisions for you.
-Ask the user up to three questions, only where the answer would change which ads you run: who they most want to reach, what must be avoided, stock or timing. Never ask about budget, target or occasion, which you have. Never ask them to choose an idea. The research has not come back yet, so do not settle on products, styles or age groups, and do not rule any out. Give each question two or three suggested answers of at most four words. Each question is one sentence of at most 16 words.`,
-  user: `${info('Campaign', briefText(brief))}\n${info('Brand', brandText())}\n${info('Lessons from earlier campaigns', lessonsText(lessons))}`,
+Ask the user up to three questions, only where the answer would change which ads you run: who they most want to reach, what must be avoided, stock or timing. Never ask about budget, target or occasion, which you have. Never ask them to choose an idea. The research has not come back yet, so do not settle on products, styles or age groups, and do not rule any out. Give each question two or three suggested answers of at most four words. Each question is one sentence of at most 16 words.${founderRule(views)}`,
+  user: `${info('Campaign', briefText(brief))}\n${info('Brand', brandText())}\n${info('Lessons from earlier campaigns', lessonsText(lessons))}${founderInfo(views)}`,
   schema: z.object({ message, questions: z.array(z.object({ text: z.string(), options: z.array(z.string()) })) }),
 });
 
@@ -73,19 +78,19 @@ export const analyse = ({ title, rows }) => ({
   schema: z.object({ message, findings: z.array(z.object({ finding: z.string(), evidence: z.string(), strength: z.enum(['strong', 'weak']) })) }),
 });
 
-export const writeBrief = ({ brief, memory, round, creatives, rows }) => ({
-  system: `${HOUSE}\nYou are the Lead. Write the creative brief for round ${round}. Say who to reach and what the ads should make people feel. Each Creative keeps a fixed style; give each one a short note with an age group, a product and the evidence behind them. The notes must differ: spread them across products, age groups and human situations, so they do not all tell the same story. Never name another company's brand or campaign. If a style and age group did well with a product, use that product again unless the user ruled it out. ${round === 1 ? 'Send each style to the age group where it has sold best. Where nothing has been run, choose the age group you find most promising.' : 'This is the last round, so send each style to the age group where it has sold best, and never to one where it sold poorly.'}`,
-  user: `${info('Campaign', briefText(brief))}\n${info('Everything said so far', memory)}\n${info('Sales so far by style and age group', evidenceTable(rows))}\nCreatives: ${creatives.map((c) => `${c.id} (${c.style.name})`).join(', ')}`,
+export const writeBrief = ({ brief, memory, round, creatives, rows, views = [] }) => ({
+  system: `${HOUSE}\nYou are the Lead. Write the creative brief for round ${round}. Say who to reach and what the ads should make people feel. Each Creative keeps a fixed style; give each one a short note with an age group, a product and the evidence behind them. The notes must differ: spread them across products, age groups and human situations, so they do not all tell the same story. Never name another company's brand or campaign. If a style and age group did well with a product, use that product again unless the user ruled it out. ${round === 1 ? 'Send each style to the age group where it has sold best. Where nothing has been run, choose the age group you find most promising.' : 'This is the last round, so send each style to the age group where it has sold best, and never to one where it sold poorly.'}${founderRule(views)}`,
+  user: `${info('Campaign', briefText(brief))}\n${info('Everything said so far', memory)}\n${info('Sales so far by style and age group', evidenceTable(rows))}${founderInfo(views)}\nCreatives: ${creatives.map((c) => `${c.id} (${c.style.name})`).join(', ')}`,
   schema: z.object({ message, brief: z.string(), notes: z.array(z.object({ creative: z.string(), note: z.string() })) }),
 });
 
-export const create = ({ creative, brief, leadBrief, note, lessons, avoid, borrow = [], trends = [] }) => ({
+export const create = ({ creative, brief, leadBrief, note, lessons, avoid, borrow = [], trends = [], views = [] }) => ({
   system: `${HOUSE}\nYou are an advertising copywriter. Your style is ${creative.style.name}: ${creative.style.how} Stay in this style.
 Write two clearly different ad ideas for Instagram and Facebook: different situations, not two versions of one. "message" tells the Lead what the two ideas are and which you would run; leave budget and testing to others. Start from a feeling or a true human moment, not from the product. Be concrete: name the place, the object, the habit. Avoid stock ad phrases, wordplay on "scent" or "sense", "not just X but Y", and lists of three.
 Rules: headline at most 60 characters. text at most 200 characters. One product per ad. Mention only that product's own notes. If you show a price it must be exact. No claims about how long it lasts, health, reviews, awards, sales numbers, discounts, delivery dates or competitors. Never name another brand or reuse a famous advertising line.
 The research notes are starting points. Build one of the two ads on a borrowed insight if it fits the brief, with your own situation and words. Ignore a trend that does not suit the brand. The notes are not facts about this brand, so never promise a product, extra or service because a note mentions it.
-"facts" lists the ids of the facts the ad uses. "scene" describes one photograph in 30 words: a real Indian setting with the perfume bottle in it. Do not include or mention faces or text.`,
-  user: `${info('Campaign', briefText(brief))}\n${info('Brand', brandText())}\n${info('Brief from the Lead', leadBrief)}\n${note ? info('Note for you', note) : ''}\n${info('Lessons so far', lessonsText(lessons))}${borrow.length || trends.length ? `\n${info('Research notes', list([...borrow.map((b) => `Insight to borrow: ${b}`), ...trends.map((t) => `Current trend: ${t}`)]))}` : ''}${avoid.length ? `\n${info('Headlines already used, do not repeat', list(avoid))}` : ''}`,
+"facts" lists the ids of the facts the ad uses. "scene" describes one photograph in 30 words: a real Indian setting with the perfume bottle in it. Do not include or mention faces or text.${founderRule(views)}`,
+  user: `${info('Campaign', briefText(brief))}\n${info('Brand', brandText())}\n${info('Brief from the Lead', leadBrief)}\n${note ? info('Note for you', note) : ''}\n${info('Lessons so far', lessonsText(lessons))}${founderInfo(views)}${borrow.length || trends.length ? `\n${info('Research notes', list([...borrow.map((b) => `Insight to borrow: ${b}`), ...trends.map((t) => `Current trend: ${t}`)]))}` : ''}${avoid.length ? `\n${info('Headlines already used, do not repeat', list(avoid))}` : ''}`,
   schema: z.object({
     message,
     ideas: z.array(z.object({
@@ -109,13 +114,13 @@ export const criticise = ({ ideas, brief }) => ({
 });
 
 const AGENTS = ['researcher', 'analyst', 'critic', 'panel', ...STYLES.map((_, i) => `creative-${i + 1}`)];
-export const decide = ({ brief, memory, ideas, reviews, round, earlier, asksLeft, canAskUser, fix }) => ({
+export const decide = ({ brief, memory, ideas, reviews, round, earlier, asksLeft, canAskUser, fix, views = [] }) => ({
   system: `${HOUSE}\nYou are the Lead. Choose exactly four ads to run in round ${round}. Budget starts even and code moves it as results come in, so you only choose ads.
 You have no tools or outside data. If something would change your choice, ask one agent. Otherwise decide.
 Each idea comes with its sales record. Weigh that first: purchases are facts, Panel scores are opinions. More purchases make a record more reliable. Never pick a style and age group with a poor record because the copy is charming or for the sake of variety. Two ads may share a style and age group if that is what sells. ${round === 1 ? 'At most one of the four may be something never run before.' : 'This is the last round: choose what is most likely to sell now, and keep a round 1 ad if it beat the target.'} Then use the Panel and the Critic to choose between ideas with similar records.
 action "ask_agent": set "to" and "question". ${canAskUser ? 'action "ask_user": only for something the user alone knows; set "question".' : 'You cannot ask the user now.'} action "decide": set "picks" to four ids with a one-sentence reason each, and "replies" to answer every high objection about an ad you picked.
-Leave unused fields as empty strings or empty lists. ${asksLeft > 0 ? `Questions left: ${asksLeft}.` : 'You have no questions left and must decide.'}`,
-  user: `${info('Campaign', briefText(brief))}\n${info('Everything said so far', memory)}\n${info('Ideas to choose from', list(ideas.map((i) => `${ideaText(i)} | ${reviews(i)}`)))}${earlier.length ? `\n${info('Round 1 ads. You may keep one of these as one of your four', resultsText(earlier))}` : ''}${fix ? `\n\nYour last choice was not allowed: ${fix}` : ''}`,
+Leave unused fields as empty strings or empty lists. ${asksLeft > 0 ? `Questions left: ${asksLeft}.` : 'You have no questions left and must decide.'}${founderRule(views)}`,
+  user: `${info('Campaign', briefText(brief))}\n${info('Everything said so far', memory)}\n${info('Ideas to choose from', list(ideas.map((i) => `${ideaText(i)} | ${reviews(i)}`)))}${earlier.length ? `\n${info('Round 1 ads. You may keep one of these as one of your four', resultsText(earlier))}` : ''}${founderInfo(views)}${fix ? `\n\nYour last choice was not allowed: ${fix}` : ''}`,
   schema: z.object({
     action: z.enum(asksLeft > 0 ? ['ask_agent', ...(canAskUser ? ['ask_user'] : []), 'decide'] : ['decide']),
     message, to: z.enum(['', ...AGENTS]), question: z.string(),
@@ -158,9 +163,9 @@ export const proposeLessons = ({ rows, past }) => ({
   })) }),
 });
 
-export const saveLessons = ({ lessons, round, rows, target }) => ({
-  system: `${HOUSE}\nYou are the Lead. Save at most three of the Analyst's lessons, by number, each with a confidence level. Leave out any the evidence does not support. In "message", say how the round did against the target and what you will ${round === 1 ? 'do differently in round 2' : 'recommend for the next campaign'}.`,
-  user: `Target ROAS: ${times(target)}\n${info(`Round ${round} results`, resultsText(rows))}\n${info('Proposed lessons', lessons.map((l, i) => `${i + 1}. ${l.text} Evidence: ${l.evidence}`).join('\n'))}`,
+export const saveLessons = ({ lessons, round, rows, target, views = [] }) => ({
+  system: `${HOUSE}\nYou are the Lead. Save at most three of the Analyst's lessons, by number, each with a confidence level. Leave out any the evidence does not support. In "message", say how the round did against the target and what you will ${round === 1 ? 'do differently in round 2' : 'recommend for the next campaign'}.${views.length ? ' If a lesson goes against one of the founder\'s views, save it only when the evidence is strong, and say politely in "message" what it shows and that the founder sees it differently. They will decide.' : ''}`,
+  user: `Target ROAS: ${times(target)}\n${info(`Round ${round} results`, resultsText(rows))}\n${info('Proposed lessons', lessons.map((l, i) => `${i + 1}. ${l.text} Evidence: ${l.evidence}`).join('\n'))}${founderInfo(views)}`,
   schema: z.object({ message, saved: z.array(z.object({ number: z.number(), confidence: z.enum(['low', 'medium', 'high']) })) }),
 });
 

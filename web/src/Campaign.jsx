@@ -4,6 +4,7 @@ import { api, clock, count, duration, isActive, percent, rupees, times, useRun }
 import { AdImage, Avatar, Button, Link, Loading, Notice, Problem, Status, Tag, useAgent, useMeta, useNames } from './ui.jsx';
 import { AdPanel, AgentPanel, EventDetail } from './Detail.jsx';
 import { Results, RoasChart } from './Results.jsx';
+import { Review } from './Review.jsx';
 
 export function Campaign({ id }) {
   const { run: state, events, error, offline, refresh, skew } = useRun(id);
@@ -15,6 +16,7 @@ export function Campaign({ id }) {
   const [failure, setFailure] = useState('');
   const [busy, setBusy] = useState(false);
   const [stopping, setStopping] = useState(false);
+  const [reviewed, setReviewed] = useState(null);
   useEffect(() => { if (run) document.title = `${run.brief.occasion} · Growth`; }, [run?.brief.occasion]);
   if (!run) return error ? <Problem error={error} retry={error.status === 404 ? null : refresh} /> : <Loading />;
 
@@ -28,7 +30,7 @@ export function Campaign({ id }) {
     await refresh();
     setBusy(false);
   };
-  const tabs = [['live', 'Activity'], ['ads', `Ads${run.ads.length ? ` (${run.ads.length})` : ''}`], ...(finished ? [['results', 'Results']] : [])];
+  const tabs = [['live', 'Activity'], ['ads', `Ads${run.ads.length ? ` (${run.ads.length})` : ''}`], ...(finished ? [['results', 'Results'], ['review', `Your review${reviewed ? ` (${reviewed.done} of ${reviewed.total})` : ''}`]] : [])];
 
   return (
     <div className="campaign">
@@ -63,7 +65,10 @@ export function Campaign({ id }) {
       </div>
       {current === 'live' && <Live run={run} events={events} active={active} open={setPanel} skew={skew} refresh={refresh} />}
       {current === 'ads' && <AdsTable run={run} open={setPanel} />}
+      {current === 'results' && reviewed?.lessonsLeft > 0 && <Notice action={<Button onClick={() => setTab('review')}>Review</Button>}>{reviewed.lessonsLeft === 1 ? 'The team learned 1 lesson. Do you agree with it?' : `${reviewed.lessonsLeft} of the team’s lessons are waiting for your view.`}</Notice>}
       {current === 'results' && <Results run={run} open={setPanel} />}
+      {/* Stays mounted so text that is not saved yet survives a look at another tab. */}
+      {finished && <div hidden={current !== 'review'}><Review run={run} onProgress={setReviewed} /></div>}
       {panel?.agent && <AgentPanel run={run} events={events} id={panel.agent} onClose={() => setPanel(null)} />}
       {panel?.ad && <AdPanel run={run} ad={run.ads.find((a) => a.id === panel.ad)} onClose={() => setPanel(null)} />}
     </div>

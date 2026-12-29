@@ -383,6 +383,29 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 0; 
 .heat td.num { padding-right: 16px; color: var(--ink); }
 .heat th.num { padding-right: 16px; }
 
+/* Your review */
+.campaign .tabs + .notice { margin: 16px 0 0; }
+.review { display: grid; gap: 28px; padding-top: 20px; max-width: 860px; }
+.review-intro { max-width: 72ch; }
+.review h2 { margin-bottom: 10px; }
+.verdicts { border: 1px solid var(--line); border-radius: var(--radius); }
+.verdicts > li { display: grid; gap: 8px; padding: 16px 20px; }
+.verdicts > li + li { border-top: 1px solid var(--line); }
+.verdict-main { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+.verdict-main > div:first-child { min-width: 0; }
+.verdict-main small { display: block; }
+.verdict-main small::first-letter { text-transform: uppercase; }
+.verdict-main .chips { flex: none; margin: 0; }
+.chips button.disagree[aria-pressed='true'] { border-color: var(--bad); background: var(--bad-soft); color: var(--bad); }
+.reading { font-size: 13px; }
+.reading span { margin-right: 8px; color: var(--muted); }
+.verdict-form { display: grid; gap: 8px; margin-top: 4px; }
+.verdict-form legend, .verdict-form label { font-weight: 500; color: var(--ink); }
+.verdict-form legend { margin-bottom: 8px; }
+.verdict-form fieldset .chips { margin-bottom: 4px; }
+.saved { font-size: 13px; color: var(--good); }
+@media (max-width: 560px) { .verdict-main { flex-direction: column; gap: 10px; } }
+
 /* Brand */
 .block + .block { margin-top: 40px; }
 .block > h2 { margin-bottom: 10px; }

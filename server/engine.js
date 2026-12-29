@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import { randomUUID } from 'node:crypto';
 import { AD_IMAGES, AUDIENCES, CREATIVES, LIMITS, MARKETS, PERSONAS, STYLES, brand, campaigns, competitors, styleName } from './config.js';
 import * as ask from './prompts.js';
+import { founderViews, verdictOn } from './founder.js';
 import { checkIdea, checkPicks } from './rules.js';
 import { rupees, summarise, times } from './metrics.js';
 import { budgetRule, chanceBest, checkLesson, compareWithRandom, createMarket, frequency, hash, pastAds, simulateDay, splitBudget } from './simulator.js';
@@ -13,13 +14,17 @@ class Stopped extends Error {}
 class OverLimit extends Error {}
 
 export class Run {
-  constructor({ id = randomUUID(), brief, llm, store, lessons = [], news = async () => ({ items: [] }), dayMs = 1300, questionMs = 60000, kickoffMs = 30 * 60000, seed = hash(randomUUID()) }) {
+  constructor({ id = randomUUID(), brief, llm, store, lessons = [], reviews = [], news = async () => ({ items: [] }), dayMs = 1300, questionMs = 60000, kickoffMs = 30 * 60000, seed = hash(randomUUID()) }) {
     Object.assign(this, { id, brief, llm, store, news, dayMs, questionMs, kickoffMs, seed });
     this.research = { references: [], trends: [] };
     this.marketSeed = MARKETS.find((m) => m.id === brief.market).seed;
     this.market = createMarket(this.marketSeed); // never passed to a prompt
     this.past = pastAds(this.marketSeed);
-    this.lessons = [...lessons];
+    // Passed to prompts directly, not through memory, which drops old entries in a long campaign.
+    this.views = founderViews(reviews);
+    const verdict = verdictOn(reviews);
+    this.rejected = (lesson) => verdict(lesson)?.verdict === 'disagree';
+    this.lessons = lessons.filter((l) => !this.rejected(l));
     this.newLessons = [];
     this.memory = [];
     this.events = [];
@@ -225,13 +230,14 @@ export class Run {
 
   async opening() {
     this.step('Research');
+    if (this.views.length) this.event('system', 'system', 'The team has your views from earlier campaigns.', { data: { views: this.views } });
     const market = this.studyMarket();
     const history = this.must('analyst', 'analyst', 'Reading past ads', ask.analyse({ title: 'Past ads, 14 days each', rows: this.past })).then((found) => {
       this.event('message', 'analyst', found.message, { to: 'lead', data: { findings: found.findings.slice(0, 6), rows: this.past } });
       this.memory.push(`Past ads:\n${ask.resultsText(this.past)}`);
     });
     const questions = (async () => {
-      const first = await this.must('lead', 'lead', 'Preparing questions', ask.kickoff({ brief: this.brief, lessons: this.lessons }));
+      const first = await this.must('lead', 'lead', 'Preparing questions', ask.kickoff({ brief: this.brief, lessons: this.lessons, views: this.views }));
       if (this.lessons.length) this.memory.push(`Lessons from earlier campaigns:\n${ask.lessonsText(this.lessons)}`);
       const items = first.questions.slice(0, 3).map((q) => ({ text: clip(q.text, 180), options: q.options.slice(0, 3).map((o) => clip(o, 60)) }));
       if (!items.length) return this.event('message', 'lead', first.message, { to: 'team' });
@@ -292,7 +298,7 @@ export class Run {
 
   async createIdeas(n) {
     this.step('Ideas');
-    const plan = await this.must('lead', 'lead', 'Writing the brief', ask.writeBrief({ brief: this.brief, memory: this.memoryText(), round: n, creatives: CREATIVES, rows: this.allRows() }));
+    const plan = await this.must('lead', 'lead', 'Writing the brief', ask.writeBrief({ brief: this.brief, memory: this.memoryText(), round: n, creatives: CREATIVES, rows: this.allRows(), views: this.views }));
     this.event('message', 'lead', plan.message, { to: 'creatives', data: { brief: clip(plan.brief, 1500), notes: plan.notes.slice(0, 7) } });
     const used = this.rounds.flatMap((r) => r.pool.map((i) => i.headline));
     let count = 0;
@@ -300,7 +306,7 @@ export class Run {
     const pool = [];
     await Promise.all(CREATIVES.map(async (creative) => {
       const request = ask.create({
-        creative, brief: this.brief, leadBrief: plan.brief, lessons: this.lessons, avoid: used,
+        creative, brief: this.brief, leadBrief: plan.brief, lessons: this.lessons, avoid: used, views: this.views,
         borrow: this.research.references.filter((r) => r.style === creative.style.id).map((r) => r.idea), trends: this.research.trends.map((t) => `${t.trend}. ${t.use}`),
         note: plan.notes.find((x) => x.creative === creative.id)?.note,
       });
@@ -376,7 +382,7 @@ export class Run {
       let invalid = 0;
       for (;;) {
         const reply = await this.must('lead', 'lead', task, ask.decide({
-          brief: this.brief, memory: this.memoryText(), ideas, reviews: reviewText, round: n, earlier, fix,
+          brief: this.brief, memory: this.memoryText(), ideas, reviews: reviewText, round: n, earlier, fix, views: this.views,
           asksLeft: final ? 0 : asks, canAskUser: !askedUser,
         }));
         if (reply.action === 'ask_agent' && asks > 0) {
@@ -538,7 +544,7 @@ export class Run {
     const found = await this.must('analyst', 'analyst', 'Drawing lessons', ask.proposeLessons({ rows, past: this.past }));
     const proposed = found.lessons.slice(0, 5);
     this.event('message', 'analyst', found.message, { to: 'lead', data: { proposed } });
-    const reply = await this.must('lead', 'lead', 'Saving lessons', ask.saveLessons({ lessons: proposed, round: n, rows: this.adRows(n), target: this.brief.targetRoas }));
+    const reply = await this.must('lead', 'lead', 'Saving lessons', ask.saveLessons({ lessons: proposed, round: n, rows: this.adRows(n), target: this.brief.targetRoas, views: this.views }));
     const saved = [];
     for (const { number, confidence } of reply.saved) {
       const lesson = proposed[Math.round(number) - 1];
@@ -546,14 +552,15 @@ export class Run {
       if (!lesson || saved.length === 3 || saved.some(same)) continue;
       const entry = { id: randomUUID(), runId: this.id, market: this.brief.market, round: n, at: Date.now(), ...lesson, text: clip(lesson.text, 240), evidence: clip(lesson.evidence, 300), confidence };
       this.lessons = this.lessons.filter((l) => !same(l));
-      this.lessons.push(entry);
+      // Kept on record so the founder can look again, but not used while they disagree with it.
+      if (!this.rejected(entry)) this.lessons.push(entry);
       this.newLessons = this.newLessons.filter((l) => !same(l));
       this.newLessons.push(entry);
       saved.push(entry);
     }
     this.view.lessons = this.newLessons;
     this.event('lessons', 'lead', reply.message, { to: 'team', data: { lessons: saved } });
-    this.memory.push(`Lead after round ${n}: ${reply.message}\nLessons saved:\n${ask.lessonsText(saved)}`);
+    this.memory.push(`Lead after round ${n}: ${reply.message}\nLessons saved:\n${ask.lessonsText(saved.filter((l) => !this.rejected(l)))}`);
     this.save();
   }
 
